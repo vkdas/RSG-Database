@@ -1,0 +1,252 @@
+/* templates.js — ১০০ রেজাল্ট ডিজাইন: জেনারেটর + A4 রেন্ডারার + প্রিন্ট + PDF */
+(function () {
+  'use strict';
+  var R = window.RSG = window.RSG || {};
+
+  var FONT_URL = 'https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Tiro+Bangla&display=swap';
+  function loadFonts() {
+    if (document.getElementById('rsg-fonts')) return;
+    var l = document.createElement('link');
+    l.id = 'rsg-fonts'; l.rel = 'stylesheet'; l.href = FONT_URL;
+    document.head.appendChild(l);
+  }
+
+  var FONTS = {
+    sans: "'Poppins','Noto Sans Bengali',sans-serif",
+    elegant: "'Cormorant Garamond','Noto Serif Bengali',serif",
+    serif: "'Playfair Display','Noto Serif Bengali',serif",
+    baskerville: "'Libre Baskerville','Noto Serif Bengali',serif",
+    lora: "'Lora','Noto Serif Bengali',serif",
+    roboto: "'Roboto','Hind Siliguri',sans-serif",
+    round: "'Baloo Da 2','Noto Sans Bengali',sans-serif",
+    bnserif: "'Tiro Bangla','Noto Serif Bengali',serif"
+  };
+
+  var LB = {
+    bn: { sl: 'ক্রম', subject: 'বিষয়', full: 'পূর্ণমান', pass: 'পাস নম্বর', got: 'প্রাপ্ত নম্বর', high: 'সর্বোচ্চ নম্বর', grade: 'গ্রেড', gp: 'পয়েন্ট', total: 'মোট নম্বর', gpa: 'জিপিএ', rank: 'মেধাক্রম', result: 'ফলাফল', passed: 'উত্তীর্ণ', failed: 'অকৃতকার্য', comment: 'মন্তব্য', ct: 'শ্রেণিশিক্ষকের স্বাক্ষর', ht: 'প্রধান শিক্ষকের স্বাক্ষর', name: 'শিক্ষার্থীর নাম', cls: 'শ্রেণি', roll: 'রোল', sec: 'শাখা', year: 'শিক্ষাবর্ষ', guard: 'অভিভাবক', exam: 'পরীক্ষা', eiin: 'EIIN', scale: 'গ্রেডিং স্কেল', opt: 'ঐচ্ছিক', title: 'একাডেমিক ফলাফল শিট', cert: 'মেধা সনদপত্র', absent: 'অনুপস্থিত' },
+    en: { sl: 'SL', subject: 'Subject', full: 'Full Marks', pass: 'Pass Marks', got: 'Obtained', high: 'Highest', grade: 'Grade', gp: 'Point', total: 'Total Marks', gpa: 'GPA', rank: 'Merit Position', result: 'Result', passed: 'Passed', failed: 'Failed', comment: 'Remarks', ct: "Class Teacher's Signature", ht: "Head Teacher's Signature", name: 'Student Name', cls: 'Class', roll: 'Roll', sec: 'Section', year: 'Session', guard: 'Guardian', exam: 'Examination', eiin: 'EIIN', scale: 'Grading Scale', opt: 'Optional', title: 'Academic Result Sheet', cert: 'Certificate of Merit', absent: 'Absent' }
+  };
+  var AUTO = {
+    bn: { 'A+': 'অসাধারণ ফলাফল। চালিয়ে যাও।', 'A': 'অত্যন্ত ভালো ফলাফল।', 'A-': 'ভালো ফলাফল, আরও চেষ্টা করো।', 'B': 'সন্তোষজনক। আরও মনোযোগী হও।', 'C': 'মোটামুটি। নিয়মিত পড়াশোনা করো।', 'D': 'উন্নতির সুযোগ আছে।', 'F': 'আরও মনোযোগ ও অনুশীলন প্রয়োজন।' },
+    en: { 'A+': 'Outstanding result. Keep it up.', 'A': 'Excellent performance.', 'A-': 'Good result; aim even higher.', 'B': 'Satisfactory. Be more attentive.', 'C': 'Fair. Study regularly.', 'D': 'There is room for improvement.', 'F': 'Needs more attention and practice.' }
+  };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function N(v, lang) { var s = String(v); if (lang === 'bn') s = s.replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); return s; }
+  function M(v) { return +(+v).toFixed(2); }
+  function pick(bn, en, lang) { return lang === 'en' ? (en || bn || '') : (bn || en || ''); }
+
+  /* ---------------- ১০০ ডিজাইন জেনারেটর ---------------- */
+  var CATS = [
+    { id: 'classic', name: 'Classic', bn: 'ক্লাসিক', font: 'baskerville', hue: 220, sat: 50, lig: 28 },
+    { id: 'modern', name: 'Modern', bn: 'মডার্ন', font: 'sans', hue: 200, sat: 80, lig: 40 },
+    { id: 'premium', name: 'Premium', bn: 'প্রিমিয়াম', font: 'elegant', hue: 42, sat: 70, lig: 30, gold: true },
+    { id: 'kids', name: 'Kids', bn: 'কিডস', font: 'round', hue: 340, sat: 85, lig: 50, kids: true },
+    { id: 'academic', name: 'Academic', bn: 'একাডেমিক', font: 'lora', hue: 150, sat: 45, lig: 28 },
+    { id: 'professional', name: 'Professional', bn: 'প্রফেশনাল', font: 'roboto', hue: 210, sat: 25, lig: 30 },
+    { id: 'bengali', name: 'Bengali', bn: 'বাংলা', font: 'bnserif', hue: 5, sat: 65, lig: 36 },
+    { id: 'elegant', name: 'Elegant', bn: 'এলিগ্যান্ট', font: 'serif', hue: 280, sat: 35, lig: 32 },
+    { id: 'certificate', name: 'Certificate', bn: 'সার্টিফিকেট', font: 'elegant', hue: 30, sat: 60, lig: 30, cert: true },
+    { id: 'special', name: 'Special', bn: 'স্পেশাল', font: 'sans', hue: 170, sat: 70, lig: 34 }
+  ];
+  var HEADERS = ['center', 'left', 'split', 'banner', 'boxed', 'stacked'];
+  var BORDERS = ['solid', 'double', 'dashed', 'thick', 'ornate', 'corner', 'shadow', 'none'];
+  var TABLES = ['grid', 'striped', 'minimal', 'fill', 'rounded', 'underline'];
+  var INFOS = ['table', 'cards', 'strip', 'twocol', 'side'];
+  var TITLES = ['plain', 'pill', 'ribbon', 'underline', 'box'];
+  var DECOS = ['none', 'stripe', 'dots', 'wave', 'corner'];
+
+  function hsl(h, s, l) { return 'hsl(' + ((h % 360 + 360) % 360) + ',' + s + '%,' + l + '%)'; }
+
+  function defaults() {
+    var out = [];
+    CATS.forEach(function (c, ci) {
+      for (var i = 0; i < 10; i++) {
+        var h = (c.hue + i * 36) % 360;
+        var pal;
+        if (c.gold) pal = { p: hsl(h, 25, 16), s: hsl(43, 60, 96), s2: hsl(43, 45, 88), a: hsl(40 + i * 2, 72, 44), paper: '#fffdf7', ink: '#1d1a14' };
+        else pal = { p: hsl(h, c.sat, c.lig), s: hsl(h, 60, 96), s2: hsl(h, 40, 88), a: hsl(h + 35, 75, c.kids ? 52 : 46), paper: '#ffffff', ink: '#1c1c28' };
+        var cfg = {
+          pal: pal, font: c.font,
+          header: HEADERS[(i + ci) % 6],
+          border: BORDERS[(i * 3 + ci) % 8],
+          table: TABLES[(i * 5 + ci) % 6],
+          info: INFOS[(i + ci * 2) % 5],
+          title: TITLES[(i * 2 + ci) % 5],
+          deco: DECOS[(i * 3 + ci) % 5],
+          wm: i % 2 === 0,
+          cert: !!c.cert,
+          radius: c.kids ? 14 : ((i % 3) * 3)
+        };
+        if (c.kids) { cfg.border = ['dashed', 'thick', 'solid', 'ornate', 'double'][i % 5]; cfg.deco = ['dots', 'wave', 'corner', 'stripe', 'dots'][i % 5]; }
+        if (c.cert) cfg.border = ['ornate', 'double', 'thick', 'corner', 'ornate'][i % 5];
+        if (c.id === 'bengali') cfg.deco = ['corner', 'stripe', 'wave', 'corner', 'dots'][i % 5];
+        var n = ci * 10 + i + 1;
+        out.push({
+          id: 'T' + String(n).padStart(3, '0'),
+          name: c.name + ' ' + String(i + 1).padStart(2, '0'),
+          category: c.name, sortOrder: n, config: cfg
+        });
+      }
+    });
+    return out;
+  }
+
+  /* ---------------- নমুনা ডেটা ---------------- */
+  function sample(lang) {
+    var subs = [['বাংলা', 'Bangla', 100, 33, 86, 92], ['ইংরেজি', 'English', 100, 33, 78, 90], ['গণিত', 'Mathematics', 100, 33, 91, 98], ['বিজ্ঞান', 'Science', 100, 33, 74, 88], ['সামাজিক বিজ্ঞান', 'Social Science', 100, 33, 69, 85], ['ধর্ম ও নৈতিক শিক্ষা', 'Religion', 100, 33, 82, 94], ['তথ্য ও যোগাযোগ প্রযুক্তি', 'ICT', 50, 17, 41, 47]];
+    var lines = subs.map(function (s, i) {
+      var pct = s[4] / s[2] * 100;
+      var g = pct >= 80 ? ['A+', 5] : pct >= 70 ? ['A', 4] : pct >= 60 ? ['A-', 3.5] : ['B', 3];
+      return { subjectId: 's' + i, name: lang === 'en' ? s[1] : s[0], full: s[2], pass: s[3], optional: false, obtained: s[4], high: s[5], grade: g[0], point: g[1], fail: false, absent: false };
+    });
+    var total = lines.reduce(function (a, l) { return a + l.obtained; }, 0);
+    return {
+      school: { nameBn: 'আদর্শ উচ্চ বিদ্যালয়', nameEn: 'Adarsha High School', address: 'মিরপুর, ঢাকা-১২১৬', logo: '', eiin: '123456', head: '' },
+      exam: { id: 'e1', name: lang === 'en' ? 'Half Yearly Examination' : 'অর্ধবার্ষিক পরীক্ষা', year: '2026' },
+      cls: { id: 'c1', name: lang === 'en' ? 'Class Six' : 'ষষ্ঠ শ্রেণি' },
+      scale: [{ min: 80, grade: 'A+', point: 5 }, { min: 70, grade: 'A', point: 4 }, { min: 60, grade: 'A-', point: 3.5 }, { min: 50, grade: 'B', point: 3 }, { min: 40, grade: 'C', point: 2 }, { min: 33, grade: 'D', point: 1 }, { min: 0, grade: 'F', point: 0 }],
+      students: [{
+        studentId: 'x1', nameBn: 'আরিফ হোসেন', nameEn: 'Arif Hossain', photo: '', className: lang === 'en' ? 'Class Six' : 'ষষ্ঠ শ্রেণি',
+        section: lang === 'en' ? 'A' : 'ক', roll: 5, year: '2026', guardian: lang === 'en' ? 'Abdul Karim' : 'আব্দুল করিম',
+        lines: lines, total: total, fullTotal: 650, gpa: 4.57, grade: 'A', passed: true, rank: 3, comment: ''
+      }]
+    };
+  }
+
+  /* ---------------- রেন্ডারার ---------------- */
+  var PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100"><rect width="80" height="100" fill="#e5e7eb"/><circle cx="40" cy="36" r="16" fill="#9ca3af"/><path d="M8 100c0-22 14-36 32-36s32 14 32 36z" fill="#9ca3af"/></svg>');
+  var PHL = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/><path d="M50 22l8 18h20l-16 12 6 20-18-12-18 12 6-20-16-12h20z" fill="#9ca3af"/></svg>');
+
+  function render(cfg, d, st, lang) {
+    lang = lang === 'en' ? 'en' : 'bn';
+    cfg = cfg || {};
+    var L = LB[lang], pal = cfg.pal || {};
+    var sc = d.school;
+    var schoolName = pick(sc.nameBn, sc.nameEn, lang);
+    var stName = pick(st.nameBn, st.nameEn, lang);
+    var comment = st.comment || (AUTO[lang][st.grade] || '');
+    var logo = sc.logo || PHL, photo = st.photo || PH;
+    var dense = st.lines.length > 12 ? ' rt-dense' : '';
+    var style = '--p:' + pal.p + ';--s:' + pal.s + ';--s2:' + pal.s2 + ';--a:' + pal.a + ';--paper:' + (pal.paper || '#fff') + ';--ink:' + (pal.ink || '#111') + ';--font:' + (FONTS[cfg.font] || FONTS.sans) + ';--r:' + (cfg.radius || 0) + 'px';
+
+    var fields = [
+      [L.name, stName], [L.cls, st.className], [L.roll, N(st.roll, lang)], [L.sec, st.section || '-'],
+      [L.year, N(st.year || d.exam.year, lang)], [L.guard, st.guardian || '-']
+    ];
+    var finfo = fields.map(function (f) { return '<div class="rt-f"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('');
+
+    var rowsHtml = st.lines.map(function (l, i) {
+      var nm = esc(l.name) + (l.optional ? ' <i>(' + L.opt + ')</i>' : '');
+      var got = l.absent ? L.absent : N(M(l.obtained), lang);
+      return '<tr' + (l.fail ? ' class="rt-fail"' : '') + '><td>' + N(i + 1, lang) + '</td><td class="l">' + nm + '</td><td>' + N(M(l.full), lang) + '</td><td>' + N(M(l.pass), lang) + '</td><td><b>' + got + '</b></td><td>' + N(M(l.high), lang) + '</td><td>' + esc(l.grade) + '</td><td>' + N(l.point, lang) + '</td></tr>';
+    }).join('');
+
+    var scale = (d.scale || []).slice().sort(function (a, b) { return b.min - a.min; }).map(function (r, i, arr) {
+      var hi = i === 0 ? 100 : arr[i - 1].min - 1;
+      return N(r.min, lang) + '-' + N(hi, lang) + ': ' + esc(r.grade) + ' (' + N(r.point, lang) + ')';
+    }).join(' &nbsp;|&nbsp; ');
+
+    var rankTxt = st.rank ? N(st.rank, lang) : '—';
+    var res = st.passed ? L.passed : L.failed;
+
+    return '<div class="rt-page' + dense + '" style="' + style + '" data-header="' + cfg.header + '" data-border="' + cfg.border + '" data-table="' + cfg.table + '" data-info="' + cfg.info + '" data-title="' + cfg.title + '" data-deco="' + cfg.deco + '">' +
+      (cfg.wm ? '<img class="rt-wm" src="' + esc(logo) + '" alt="">' : '') +
+      '<div class="rt-in">' +
+      (cfg.cert ? '<div class="rt-cert">' + L.cert + '</div>' : '') +
+      '<div class="rt-head"><div class="rt-logo"><img src="' + esc(logo) + '" alt=""></div>' +
+      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + '</p>' + (sc.eiin ? '<p class="rt-eiin">' + L.eiin + ': ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
+      '<div class="rt-hr"><b>' + N(esc(d.exam.year), lang) + '</b></div></div>' +
+      '<div class="rt-titlewrap"><div class="rt-title">' + esc(d.exam.name) + ' — ' + L.title + '</div></div>' +
+      '<div class="rt-info"><div class="rt-photo"><img src="' + esc(photo) + '" alt=""></div><div class="rt-fs">' + finfo + '</div></div>' +
+      '<table class="rt-tbl"><thead><tr><th>' + L.sl + '</th><th class="l">' + L.subject + '</th><th>' + L.full + '</th><th>' + L.pass + '</th><th>' + L.got + '</th><th>' + L.high + '</th><th>' + L.grade + '</th><th>' + L.gp + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="rt-sum">' +
+      '<div><span>' + L.total + '</span><b>' + N(M(st.total), lang) + ' / ' + N(M(st.fullTotal), lang) + '</b></div>' +
+      '<div><span>' + L.gpa + '</span><b>' + N(st.gpa.toFixed(2), lang) + '</b></div>' +
+      '<div><span>' + L.grade + '</span><b>' + esc(st.grade) + '</b></div>' +
+      '<div><span>' + L.rank + '</span><b>' + rankTxt + '</b></div>' +
+      '<div class="' + (st.passed ? 'rt-ok' : 'rt-no') + '"><span>' + L.result + '</span><b>' + res + '</b></div></div>' +
+      '<div class="rt-cm"><span>' + L.comment + ':</span> ' + esc(comment) + '</div>' +
+      '<div class="rt-scale"><b>' + L.scale + ':</b> ' + scale + '</div>' +
+      '<div class="rt-sigs"><div><i></i><span>' + L.ct + '</span></div><div><i></i><span>' + L.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
+      '</div></div>';
+  }
+
+  /* স্কেল করে প্রিভিউ দেখানোর র‍্যাপার */
+  function scaled(html) { return '<div class="rt-scaler">' + html + '</div>'; }
+  function fit(root) {
+    (root || document).querySelectorAll('.rt-scaler').forEach(function (sc) {
+      var w = sc.clientWidth || 300, k = Math.min(1, w / 794), pg = sc.firstElementChild;
+      if (!pg) return;
+      pg.style.transformOrigin = '0 0'; pg.style.transform = 'scale(' + k + ')';
+      sc.style.height = (1123 * k) + 'px';
+    });
+  }
+  window.addEventListener('resize', function () { fit(document); });
+
+  /* ---------------- প্রিন্ট ---------------- */
+  function waitFonts() { return (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve(); }
+  function waitImages(root) {
+    var imgs = [].slice.call(root.querySelectorAll('img'));
+    return Promise.all(imgs.map(function (im) { return im.complete ? 1 : new Promise(function (r) { im.onload = im.onerror = r; }); }));
+  }
+
+  function doPrint(pagesHtml) {
+    loadFonts();
+    var old = document.getElementById('rsg-print'); if (old) old.remove();
+    var box = document.createElement('div'); box.id = 'rsg-print'; box.innerHTML = pagesHtml;
+    document.body.appendChild(box);
+    return Promise.all([waitFonts(), waitImages(box)]).then(function () {
+      var cleanup = function () { box.remove(); window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(function () { window.print(); }, 150);
+    });
+  }
+
+  /* ---------------- PDF ---------------- */
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('লাইব্রেরি লোড হয়নি: ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function libs() {
+    var p = [];
+    if (!window.html2canvas) p.push(loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'));
+    if (!window.jspdf) p.push(loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));
+    return Promise.all(p);
+  }
+
+  /** pagesList: প্রতিটি আইটেম একটি পূর্ণ .rt-page HTML স্ট্রিং */
+  function makePdf(pagesList, filename, onProgress) {
+    loadFonts();
+    var stage = document.createElement('div');
+    stage.style.cssText = 'position:fixed;left:-20000px;top:0;width:210mm;z-index:-1';
+    document.body.appendChild(stage);
+    var pdf;
+    return libs().then(waitFonts).then(function () {
+      pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+      var chain = Promise.resolve();
+      pagesList.forEach(function (html, i) {
+        chain = chain.then(function () {
+          stage.innerHTML = html;
+          var el = stage.firstElementChild;
+          return waitImages(stage).then(function () {
+            return window.html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+          }).then(function (canvas) {
+            if (i > 0) pdf.addPage();
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.93), 'JPEG', 0, 0, 210, 297);
+            if (onProgress) onProgress(i + 1, pagesList.length);
+            return new Promise(function (r) { setTimeout(r, 20); });
+          });
+        });
+      });
+      return chain;
+    }).then(function () { stage.remove(); pdf.save(filename); }, function (e) { stage.remove(); throw e; });
+  }
+
+  R.TemplateLib = {
+    defaults: defaults, sample: sample, render: render, scaled: scaled, fit: fit,
+    print: doPrint, pdf: makePdf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
+  };
+})();

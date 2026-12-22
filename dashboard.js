@@ -1,0 +1,397 @@
+/* dashboard.js — স্কুল ড্যাশবোর্ড (বাংলা/ইংরেজি), নম্বর এন্ট্রি, রেজাল্ট জেনারেটর */
+(function () {
+  'use strict';
+  var R = window.RSG, TL = R.TemplateLib, esc = R.esc, $ = R.$, $$ = R.$$;
+
+  R.addI18n({
+    bn: {
+      m_home: 'ড্যাশবোর্ড', m_profile: 'প্রতিষ্ঠানের প্রোফাইল', m_lang: 'ভাষা নির্বাচন', m_classes: 'শ্রেণি ব্যবস্থাপনা', m_students: 'শিক্ষার্থী ব্যবস্থাপনা', m_exams: 'পরীক্ষা ব্যবস্থাপনা', m_subjects: 'বিষয় ব্যবস্থাপনা', m_marks: 'নম্বর এন্ট্রি', m_results: 'রেজাল্ট তৈরি', m_templates: 'ডিজাইন টেমপ্লেট', m_grading: 'গ্রেডিং নিয়ম', m_sub: 'সাবস্ক্রিপশন ও পেমেন্ট', m_pass: 'পাসওয়ার্ড পরিবর্তন', m_logout: 'লগআউট',
+      welcome: 'স্বাগতম', save: 'সংরক্ষণ', add: 'যোগ করুন', edit: 'সম্পাদনা', del: 'মুছুন', cancel: 'বাতিল', search: 'খুঁজুন', all: 'সব', cls: 'শ্রেণি', exam: 'পরীক্ষা', year: 'শিক্ষাবর্ষ', name: 'নাম', act: 'কাজ', sure: 'নিশ্চিত?', none: 'কিছু নেই', pick: 'নির্বাচন করুন',
+      c_classes: 'শ্রেণি', c_students: 'শিক্ষার্থী', c_exams: 'পরীক্ষা', c_days: 'সাবস্ক্রিপশনের বাকি দিন',
+      sub_active: 'সক্রিয়', sub_expired: 'মেয়াদ শেষ', sub_suspended: 'স্থগিত', sub_none: 'সাবস্ক্রিপশন নেই',
+      sub_warn: 'আপনার সাবস্ক্রিপশন সক্রিয় নেই। নম্বর এন্ট্রি ও নতুন রেজাল্ট তৈরি বন্ধ; আগের সংরক্ষিত রেজাল্ট দেখা/প্রিন্ট করা যাবে।',
+      p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN',
+      lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
+      s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
+      sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
+      mk_load: 'লোড করুন', mk_hint: 'নম্বর ফাঁকা রাখলে "অনুপস্থিত" ধরা হবে।', mk_total: 'মোট',
+      r_gen: 'রেজাল্ট তৈরি করুন', r_view: 'সংরক্ষিত রেজাল্ট দেখুন', r_save: 'রেজাল্ট সংরক্ষণ', r_print_sel: 'নির্বাচিত প্রিন্ট', r_print_all: 'সব প্রিন্ট', r_pdf_one: 'এই শিক্ষার্থীর PDF', r_pdf_sel: 'নির্বাচিতদের PDF', r_pdf_all: 'পুরো শ্রেণির PDF', r_design: 'ডিজাইন', r_comment: 'মন্তব্য', r_nostu: 'এই শ্রেণিতে কোনো শিক্ষার্থী নেই', r_prog: 'PDF তৈরি হচ্ছে', r_saved: 'রেজাল্ট সংরক্ষিত হয়েছে',
+      g_title: 'গ্রেডিং নিয়ম', g_min: 'সর্বনিম্ন %', g_grade: 'গ্রেড', g_point: 'পয়েন্ট', g_reset: 'ডিফল্টে ফেরান', g_note: 'শ্রেণি ও পরীক্ষা অনুযায়ী আলাদা নিয়ম দিতে পারেন। কোনো আবশ্যিক বিষয়ে ফেল করলে GPA ০ ও গ্রেড F হয়।',
+      pay_title: 'পেমেন্ট করুন', pay_how: '১০০ টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID জমা দিন।', pay_method: 'মাধ্যম', pay_trx: 'Transaction ID', pay_submit: 'জমা দিন', pay_hist: 'পেমেন্ট ইতিহাস', st_pending: 'যাচাই চলছে', st_approved: 'অনুমোদিত', st_rejected: 'বাতিল', pay_ok: 'জমা হয়েছে। অ্যাডমিন যাচাই করবেন।', sub_end: 'মেয়াদ শেষ', sub_left: 'বাকি দিন',
+      pw_old: 'বর্তমান পাসওয়ার্ড', pw_new: 'নতুন পাসওয়ার্ড (কমপক্ষে ৮)', tpl_note: 'ডিজাইন বেছে নিলে সেটি আপনার ডিফল্ট হবে। রেজাল্ট তৈরির সময়ও বদলানো যায়।'
+    },
+    en: {
+      m_home: 'Dashboard', m_profile: 'School Profile', m_lang: 'Language', m_classes: 'Classes', m_students: 'Students', m_exams: 'Examinations', m_subjects: 'Subjects', m_marks: 'Marks Entry', m_results: 'Generate Results', m_templates: 'Design Templates', m_grading: 'Grading Rules', m_sub: 'Subscription & Payment', m_pass: 'Change Password', m_logout: 'Logout',
+      welcome: 'Welcome', save: 'Save', add: 'Add', edit: 'Edit', del: 'Delete', cancel: 'Cancel', search: 'Search', all: 'All', cls: 'Class', exam: 'Examination', year: 'Session', name: 'Name', act: 'Actions', sure: 'Are you sure?', none: 'Nothing here', pick: 'Select',
+      c_classes: 'Classes', c_students: 'Students', c_exams: 'Exams', c_days: 'Subscription days left',
+      sub_active: 'Active', sub_expired: 'Expired', sub_suspended: 'Suspended', sub_none: 'No subscription',
+      sub_warn: 'Your subscription is not active. Marks entry and new results are disabled; previously saved results can still be viewed and printed.',
+      p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN',
+      lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
+      s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
+      sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
+      mk_load: 'Load', mk_hint: 'Blank marks are treated as absent.', mk_total: 'Total',
+      r_gen: 'Generate Results', r_view: 'View Saved Results', r_save: 'Save Results', r_print_sel: 'Print Selected', r_print_all: 'Print All', r_pdf_one: 'PDF (this student)', r_pdf_sel: 'PDF (selected)', r_pdf_all: 'PDF (whole class)', r_design: 'Design', r_comment: 'Remarks', r_nostu: 'No students in this class', r_prog: 'Creating PDF', r_saved: 'Results saved',
+      g_title: 'Grading Rules', g_min: 'Min %', g_grade: 'Grade', g_point: 'Point', g_reset: 'Reset to default', g_note: 'You may set different rules per class and exam. Failing any compulsory subject gives GPA 0 and grade F.',
+      pay_title: 'Make Payment', pay_how: 'Send BDT 100 to any number below, then submit the Transaction ID.', pay_method: 'Method', pay_trx: 'Transaction ID', pay_submit: 'Submit', pay_hist: 'Payment History', st_pending: 'Pending', st_approved: 'Approved', st_rejected: 'Rejected', pay_ok: 'Submitted. Admin will verify it.', sub_end: 'Expires', sub_left: 'Days left',
+      pw_old: 'Current password', pw_new: 'New password (min 8)', tpl_note: 'The chosen design becomes your default. You can still change it while generating.'
+    }
+  });
+  var t = function (k) { return R.t(k); };
+
+  var B = null, cur = 'home', root = null;
+  var MENU = ['home', 'profile', 'lang', 'classes', 'students', 'exams', 'subjects', 'marks', 'results', 'templates', 'grading', 'sub', 'pass'];
+
+  function start(el, section) {
+    root = el;
+    if (!R.token(false)) { location.href = R.link('login'); return; }
+    TL.loadFonts();
+    R.api('bootstrap', {}, 'school').then(function (b) {
+      B = b; R.lang = b.school.lang === 'en' ? 'en' : 'bn';
+      var h = (location.hash || '').replace('#/', '');
+      layout(MENU.indexOf(h) >= 0 ? h : section);
+    }, function (e) { R.toast(R.errMsg(e), 'no'); });
+  }
+  R.pages.dashboard = function (el) { start(el, 'home'); };
+  R.pages.generator = function (el) { start(el, 'results'); };
+
+  function reload(then) {
+    return R.api('bootstrap', {}, 'school').then(function (b) { B = b; R.lang = b.school.lang === 'en' ? 'en' : 'bn'; if (then) then(); });
+  }
+
+  function layout(sec) {
+    root.innerHTML = '<div class="topbar"><button id="mb">☰</button><b>' + esc(schoolName()) + '</b></div><div class="dash"><aside class="side" id="side"></aside><main class="main" id="sec"></main></div>';
+    $('#mb', root).onclick = function () { $('#side', root).classList.toggle('open'); };
+    menu(); go(sec);
+  }
+  function schoolName() { return R.lang === 'en' ? (B.school.nameEn || B.school.nameBn) : (B.school.nameBn || B.school.nameEn); }
+  function menu() {
+    $('#side', root).innerHTML = '<div class="sn">' + (B.school.logo ? '<img src="' + esc(B.school.logo) + '" alt="">' : '📄') + '<span>' + esc(schoolName()) + '</span></div>' +
+      MENU.map(function (m) { return '<a data-s="' + m + '" class="' + (m === cur ? 'on' : '') + '">' + t('m_' + m) + '</a>'; }).join('') +
+      '<a data-s="logout">' + t('m_logout') + '</a><a href="' + R.link('home') + '" style="margin-top:10px;font-size:13px">← ' + (R.lang === 'en' ? 'Website' : 'ওয়েবসাইট') + '</a>';
+    $$('#side a[data-s]', root).forEach(function (a) {
+      a.onclick = function () {
+        var s = a.getAttribute('data-s');
+        if (s === 'logout') return logout();
+        $('#side', root).classList.remove('open'); go(s);
+      };
+    });
+  }
+  function logout() {
+    R.api('logout', {}, 'school', true).finally(function () { R.setToken(''); location.href = R.link('login'); });
+  }
+  function go(s) {
+    cur = s; try { history.replaceState(null, '', '#/' + s); } catch (e) { /* ignore */ }
+    $$('#side a[data-s]', root).forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-s') === s); });
+    var box = $('#sec', root);
+    var warn = (s !== 'sub' && B.sub.status !== 'active') ? '<div class="alert">' + t('sub_warn') + ' <a data-go="sub" style="cursor:pointer;font-weight:700">' + t('m_sub') + '</a></div>' : '';
+    box.innerHTML = '<h2>' + t('m_' + s) + '</h2>' + warn + '<div id="body"></div>';
+    var g = $('[data-go]', box); if (g) g.onclick = function () { go('sub'); };
+    (SEC[s] || SEC.home)($('#body', box));
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- হেল্পার ---------- */
+  function opts(list, sel, blank) {
+    return (blank !== undefined ? '<option value="">' + esc(blank) + '</option>' : '') + list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.name + (x.year ? ' (' + x.year + ')' : '')) + '</option>'; }).join('');
+  }
+  function fld(label, inner, full) { return '<div class="fld' + (full ? ' full' : '') + '"><label>' + label + '</label>' + inner + '</div>'; }
+  function ask(title, html, cb, big) {
+    var m = R.modal('<h3>' + title + '</h3><form class="form cols" id="mf">' + html + '<div class="fld full row"><button class="btn">' + t('save') + '</button><button type="button" class="btn sec" data-close>' + t('cancel') + '</button></div></form>', big);
+    R.bindImagePickers(m.el);
+    $('#mf', m.el).onsubmit = function (ev) {
+      ev.preventDefault();
+      var d = R.formData(ev.target); $$('input[type=checkbox]', ev.target).forEach(function (c) { d[c.name] = c.checked; });
+      cb(d).then(function () { m.close(); }, function () { });
+    };
+    return m;
+  }
+  function badge(st) { var m = { active: 'ok', expired: 'no', suspended: 'wait', none: '' }; return '<span class="badge ' + (m[st] || '') + '">' + t('sub_' + st) + '</span>'; }
+  function table(head, body) { return '<div class="tblw"><table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + (body || '<tr><td colspan="' + head.length + '">' + t('none') + '</td></tr>') + '</tbody></table></div>'; }
+  function year() { return String(new Date().getFullYear()); }
+  function clsName(id) { var c = B.classes.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ''; }
+  function examName(id) { var c = B.exams.filter(function (x) { return x.id === id; })[0]; return c ? c.name + ' (' + c.year + ')' : (id ? '?' : t('sj_allexams')); }
+  function needSetup(box, what) { box.innerHTML = '<div class="alert">' + what + '</div>'; }
+
+  var SEC = {};
+
+  /* ---------- হোম ---------- */
+  SEC.home = function (box) {
+    box.innerHTML = '<p style="font-size:18px">' + t('welcome') + ', <b>' + esc(schoolName()) + '</b></p><div class="grid g4">' +
+      [[B.classes.length, 'c_classes'], [B.studentCount, 'c_students'], [B.exams.length, 'c_exams'], [B.sub.daysLeft, 'c_days']].map(function (c) { return '<div class="card stat"><b>' + TL.N(c[0], R.lang) + '</b><span>' + t(c[1]) + '</span></div>'; }).join('') +
+      '</div><div class="card" style="margin-top:16px"><p>' + t('m_sub') + ': ' + badge(B.sub.status) + (B.sub.endDate ? ' — ' + t('sub_end') + ': ' + R.fmtDate(B.sub.endDate) : '') + '</p>' +
+      '<div class="row">' + ['classes', 'students', 'exams', 'subjects', 'marks', 'results'].map(function (m, i) { return '<button class="btn sm ' + (i < 5 ? 'sec' : '') + '" data-q="' + m + '">' + (i + 1) + '. ' + t('m_' + m) + '</button>'; }).join('') + '</div></div>';
+    $$('[data-q]', box).forEach(function (b) { b.onclick = function () { go(b.getAttribute('data-q')); }; });
+  };
+
+  /* ---------- প্রোফাইল ---------- */
+  SEC.profile = function (box) {
+    var s = B.school;
+    box.innerHTML = '<form class="form cols card" id="f">' +
+      fld(t('p_nameBn'), '<input name="nameBn" required value="' + esc(s.nameBn) + '">') + fld(t('p_nameEn'), '<input name="nameEn" required value="' + esc(s.nameEn) + '">') +
+      fld(t('p_addr'), '<input name="address" required value="' + esc(s.address) + '">', true) +
+      fld(t('p_head'), '<input name="head" required value="' + esc(s.head) + '">') + fld(t('p_mobile'), '<input name="mobile" required value="' + esc(s.mobile) + '">') +
+      fld(t('p_email'), '<input name="email" type="email" value="' + esc(s.email) + '">') + fld(t('p_eiin'), '<input value="' + esc(s.eiin) + '" disabled>') +
+      fld(t('p_logo'), '<input type="file" accept="image/*" data-img="logo" data-max="240"><input type="hidden" name="logo" value="' + esc(s.logo) + '"><img class="imgprev" data-prev="logo" src="' + esc(s.logo) + '" style="' + (s.logo ? '' : 'display:none') + '">', true) +
+      '<div class="fld full"><button class="btn">' + t('save') + '</button></div></form>';
+    R.bindImagePickers(box);
+    $('#f', box).onsubmit = function (ev) {
+      ev.preventDefault();
+      R.run(R.api('updateProfile', R.formData(ev.target), 'school'), t('ok_saved')).then(function () { return reload(function () { menu(); }); });
+    };
+  };
+
+  /* ---------- ভাষা ---------- */
+  SEC.lang = function (box) {
+    box.innerHTML = '<div class="card"><p>' + t('lang_note') + '</p><form id="f" class="form"><label><input type="radio" name="lang" value="bn" ' + (R.lang === 'bn' ? 'checked' : '') + '> বাংলা (Bangla)</label><label><input type="radio" name="lang" value="en" ' + (R.lang === 'en' ? 'checked' : '') + '> English</label><button class="btn" style="width:160px">' + t('save') + '</button></form></div>';
+    $('#f', box).onsubmit = function (ev) {
+      ev.preventDefault();
+      var v = R.formData(ev.target).lang;
+      R.run(R.api('setLang', { lang: v }, 'school')).then(function () { return reload(function () { menu(); go('lang'); R.toast(t('ok_saved'), 'ok'); }); });
+    };
+  };
+
+  /* ---------- শ্রেণি ---------- */
+  SEC.classes = function (box) {
+    function draw() {
+      box.innerHTML = '<p><button class="btn" id="add">+ ' + t('add') + '</button></p>' + table([t('name'), t('sj_order'), t('act')], B.classes.map(function (c) {
+        return '<tr><td>' + esc(c.name) + '</td><td>' + TL.N(c.order, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + c.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + c.id + '">' + t('del') + '</button></td></tr>';
+      }).join(''));
+      $('#add', box).onclick = function () { form(null); };
+      $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(B.classes.filter(function (c) { return c.id === b.getAttribute('data-e'); })[0]); }; });
+      $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteClass', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { return reload(draw); }); }); }; });
+    }
+    function form(c) {
+      ask(t('m_classes'), fld(t('name'), '<input name="name" required value="' + esc(c ? c.name : '') + '">') + fld(t('sj_order'), '<input name="order" type="number" min="1" value="' + (c ? c.order : B.classes.length + 1) + '">'), function (d) {
+        d.id = c ? c.id : ''; return R.run(R.api('saveClass', d, 'school'), t('ok_saved')).then(function () { return reload(draw); });
+      });
+    }
+    draw();
+  };
+
+  /* ---------- শিক্ষার্থী ---------- */
+  SEC.students = function (box) {
+    if (!B.classes.length) return needSetup(box, t('m_classes') + ' →');
+    var list = [];
+    box.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="fc" class="fld">' + opts(B.classes, '', t('all')) + '</select><input id="q" placeholder="' + t('search') + '"><button class="btn" id="add">+ ' + t('add') + '</button></div><div id="tb"></div>';
+    $$('#fc,#q', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit'; });
+    function load() {
+      R.api('listStudents', { classId: $('#fc', box).value, q: $('#q', box).value }, 'school').then(function (l) { list = l; draw(); });
+    }
+    function draw() {
+      $('#tb', box).innerHTML = table(['', t('name'), t('cls'), t('s_sec'), t('s_roll'), t('year'), t('act')], list.map(function (s) {
+        return '<tr><td>' + (s.photo ? '<img class="imgprev" style="margin:0;width:40px;height:48px" src="' + esc(s.photo) + '">' : '') + '</td><td>' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</td><td>' + esc(clsName(s.classId)) + '</td><td>' + esc(s.section) + '</td><td>' + TL.N(s.roll, R.lang) + '</td><td>' + TL.N(s.year, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + s.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + s.id + '">' + t('del') + '</button></td></tr>';
+      }).join(''));
+      $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(list.filter(function (s) { return s.id === b.getAttribute('data-e'); })[0]); }; });
+      $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteStudent', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { reload().then(load); }); }); }; });
+    }
+    function form(s) {
+      s = s || {};
+      ask(t('m_students'),
+        fld(t('s_nameBn'), '<input name="nameBn" required value="' + esc(s.nameBn || '') + '">') + fld(t('s_nameEn'), '<input name="nameEn" required value="' + esc(s.nameEn || '') + '">') +
+        fld(t('cls'), '<select name="classId" required>' + opts(B.classes, s.classId || $('#fc', box).value, t('pick')) + '</select>') + fld(t('s_sec'), '<input name="section" value="' + esc(s.section || '') + '">') +
+        fld(t('s_roll'), '<input name="roll" type="number" min="1" required value="' + esc(s.roll || '') + '">') + fld(t('year'), '<input name="year" required value="' + esc(s.year || year()) + '">') +
+        fld(t('s_guard'), '<input name="guardian" value="' + esc(s.guardian || '') + '">') + fld(t('s_extra'), '<input name="extra" value="' + esc(s.extra || '') + '">') +
+        fld(t('s_photo'), '<input type="file" accept="image/*" data-img="photo" data-max="200"><input type="hidden" name="photo" value="' + esc(s.photo || '') + '"><img class="imgprev" data-prev="photo" src="' + esc(s.photo || '') + '" style="' + (s.photo ? '' : 'display:none') + '">', true),
+        function (d) { d.id = s.id || ''; return R.run(R.api('saveStudent', d, 'school'), t('ok_saved')).then(function () { return reload().then(load); }); });
+    }
+    $('#add', box).onclick = function () { form(null); };
+    $('#fc', box).onchange = load; $('#q', box).oninput = (function () { var h; return function () { clearTimeout(h); h = setTimeout(load, 350); }; })();
+    load();
+  };
+
+  /* ---------- পরীক্ষা ---------- */
+  var EXAMS = { bn: ['প্রথম সাময়িক পরীক্ষা', 'দ্বিতীয় সাময়িক পরীক্ষা', 'অর্ধবার্ষিক পরীক্ষা', 'বার্ষিক পরীক্ষা', 'নির্বাচনী পরীক্ষা', 'মডেল টেস্ট'], en: ['First Terminal Examination', 'Second Terminal Examination', 'Half Yearly Examination', 'Annual Examination', 'Test Examination', 'Model Test'] };
+  SEC.exams = function (box) {
+    function draw() {
+      box.innerHTML = '<p><button class="btn" id="add">+ ' + t('add') + '</button></p>' + table([t('exam'), t('year'), t('act')], B.exams.map(function (e) {
+        return '<tr><td>' + esc(e.name) + '</td><td>' + TL.N(e.year, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + e.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + e.id + '">' + t('del') + '</button></td></tr>';
+      }).join(''));
+      $('#add', box).onclick = function () { form(null); };
+      $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(B.exams.filter(function (c) { return c.id === b.getAttribute('data-e'); })[0]); }; });
+      $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteExam', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { return reload(draw); }); }); }; });
+    }
+    function form(e) {
+      ask(t('m_exams'), fld(t('exam'), '<input name="name" list="dl" required value="' + esc(e ? e.name : '') + '"><datalist id="dl">' + EXAMS[R.lang].concat(EXAMS[R.lang === 'bn' ? 'en' : 'bn']).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') + fld(t('year'), '<input name="year" required value="' + esc(e ? e.year : year()) + '">'), function (d) {
+        d.id = e ? e.id : ''; return R.run(R.api('saveExam', d, 'school'), t('ok_saved')).then(function () { return reload(draw); });
+      });
+    }
+    draw();
+  };
+
+  /* ---------- বিষয় ---------- */
+  SEC.subjects = function (box) {
+    if (!B.classes.length) return needSetup(box, t('m_classes') + ' →');
+    var cid = B.classes[0].id;
+    function draw() {
+      var list = B.subjects.filter(function (s) { return s.classId === cid; });
+      box.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="c" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px">' + opts(B.classes, cid) + '</select><button class="btn" id="add">+ ' + t('add') + '</button></div>' +
+        table([t('sj_order'), t('sj_name'), t('sj_full'), t('sj_pass'), t('sj_opt'), t('exam'), t('act')], list.map(function (s) {
+          return '<tr><td>' + TL.N(s.order, R.lang) + '</td><td>' + esc(s.name) + '</td><td>' + TL.N(s.full, R.lang) + '</td><td>' + TL.N(s.pass, R.lang) + '</td><td>' + (s.optional ? '✔' : '') + '</td><td>' + esc(examName(s.examId)) + '</td><td class="row"><button class="btn sm sec" data-e="' + s.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + s.id + '">' + t('del') + '</button></td></tr>';
+        }).join(''));
+      $('#c', box).onchange = function () { cid = this.value; draw(); };
+      $('#add', box).onclick = function () { form(null); };
+      $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(B.subjects.filter(function (c) { return c.id === b.getAttribute('data-e'); })[0]); }; });
+      $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteSubject', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { return reload(draw); }); }); }; });
+    }
+    function form(s) {
+      s = s || {};
+      ask(t('m_subjects') + ' — ' + clsName(cid),
+        fld(t('sj_name'), '<input name="name" required value="' + esc(s.name || '') + '">', true) + fld(t('sj_full'), '<input name="full" type="number" min="1" step="any" required value="' + (s.full || 100) + '">') + fld(t('sj_pass'), '<input name="pass" type="number" min="0" step="any" required value="' + (s.pass === undefined ? 33 : s.pass) + '">') +
+        fld(t('sj_exam'), '<select name="examId">' + opts(B.exams, s.examId || '', t('sj_allexams')) + '</select>') + fld(t('sj_order'), '<input name="order" type="number" min="1" value="' + (s.order || B.subjects.filter(function (x) { return x.classId === cid; }).length + 1) + '">') +
+        '<div class="fld full"><label><input type="checkbox" name="optional" style="width:auto" ' + (s.optional ? 'checked' : '') + '> ' + t('sj_opt') + '</label></div>',
+        function (d) { d.id = s.id || ''; d.classId = cid; return R.run(R.api('saveSubject', d, 'school'), t('ok_saved')).then(function () { return reload(draw); }); });
+    }
+    draw();
+  };
+
+  /* ---------- নম্বর এন্ট্রি ---------- */
+  SEC.marks = function (box) {
+    if (!B.classes.length || !B.exams.length) return needSetup(box, t('m_classes') + ' / ' + t('m_exams') + ' →');
+    var inactive = B.sub.status !== 'active', cache = null;
+    box.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="e">' + opts(B.exams, '') + '</select><select id="c">' + opts(B.classes, '') + '</select><button class="btn" id="ld">' + t('mk_load') + '</button></div><p style="color:#64748b">' + t('mk_hint') + '</p><div id="g"></div>';
+    $$('select', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit'; });
+    $('#ld', box).onclick = function () {
+      var examId = $('#e', box).value, classId = $('#c', box).value;
+      R.api('getMarks', { examId: examId, classId: classId }, 'school').then(function (d) {
+        cache = { d: d, examId: examId, classId: classId };
+        if (!d.subjects.length || !d.students.length) { $('#g', box).innerHTML = '<div class="alert">' + (!d.subjects.length ? t('m_subjects') : t('m_students')) + ' →</div>'; return; }
+        $('#g', box).innerHTML = '<div class="tblw"><table class="dt"><thead><tr><th>' + t('s_roll') + '</th><th>' + t('name') + '</th>' + d.subjects.map(function (s) { return '<th>' + esc(s.name) + '<br><small>/' + TL.N(s.full, R.lang) + (s.optional ? ' *' : '') + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+          d.students.map(function (st) {
+            return '<tr><td>' + TL.N(st.roll, R.lang) + '</td><td>' + esc(R.lang === 'en' ? st.nameEn : st.nameBn) + '</td>' + d.subjects.map(function (sb) {
+              var v = d.marks[st.id + '|' + sb.id]; return '<td><input class="mk" type="number" min="0" max="' + sb.full + '" step="any" data-st="' + st.id + '" data-sb="' + sb.id + '" value="' + esc(v === undefined ? '' : v) + '"' + (inactive ? ' disabled' : '') + '></td>';
+            }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div><p><button class="btn" id="sv"' + (inactive ? ' disabled' : '') + '>' + t('save') + '</button></p>';
+        $('#sv', box).onclick = save;
+      });
+    };
+    function save() {
+      var entries = $$('input.mk', box).map(function (i) { return { studentId: i.getAttribute('data-st'), subjectId: i.getAttribute('data-sb'), obtained: i.value }; });
+      R.run(R.api('saveMarks', { examId: cache.examId, classId: cache.classId, entries: entries }, 'school'), t('ok_saved'));
+    }
+  };
+
+  /* ---------- রেজাল্ট জেনারেটর ---------- */
+  function safeName(s) { return String(s).replace(/[^\w\u0980-\u09FF-]+/g, '_').slice(0, 60); }
+  SEC.results = function (box) {
+    if (!B.classes.length || !B.exams.length) return needSetup(box, t('m_classes') + ' / ' + t('m_exams') + ' →');
+    var inactive = B.sub.status !== 'active';
+    var data = null, tpls = [], active = 0, comments = {}, checked = {};
+    R.getTemplates().then(function (l) { tpls = l; init(); });
+    function init() {
+      box.innerHTML = '<div class="card"><div class="row"><select id="e">' + opts(B.exams, '') + '</select><select id="c">' + opts(B.classes, '') + '</select><select id="t">' + tpls.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === B.school.templateId ? ' selected' : '') + '>' + esc(x.name) + ' (' + esc(x.id) + ')</option>'; }).join('') + '</select></div><div class="row" style="margin-top:10px"><button class="btn" id="gen"' + (inactive ? ' disabled' : '') + '>' + t('r_gen') + '</button><button class="btn sec" id="vw">' + t('r_view') + '</button></div></div><div id="out" style="margin-top:16px"></div>';
+      $$('select', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;max-width:100%'; });
+      $('#gen', box).onclick = function () { load('generateResults'); };
+      $('#vw', box).onclick = function () { load('viewResults'); };
+      $('#t', box).onchange = function () { if (data) draw(); };
+    }
+    function load(action) {
+      R.api(action, { examId: $('#e', box).value, classId: $('#c', box).value }, 'school').then(function (d) {
+        data = d; active = 0; comments = {}; checked = {};
+        d.students.forEach(function (s) { comments[s.studentId] = s.comment || ''; checked[s.studentId] = true; });
+        if (!d.students.length) { $('#out', box).innerHTML = '<div class="alert">' + t('r_nostu') + '</div>'; return; }
+        draw();
+      }, function (e) { R.toast(R.errMsg(e), 'no'); });
+    }
+    function cfg() { var id = $('#t', box).value; var x = tpls.filter(function (y) { return y.id === id; })[0]; return x ? x.config : tpls[0].config; }
+    function pageHtml(st) { var c = Object.assign({}, st, { comment: comments[st.studentId] || '' }); return TL.render(cfg(), data, c, R.lang); }
+    function draw() {
+      var st = data.students[active];
+      $('#out', box).innerHTML = '<div class="row" style="margin-bottom:10px">' +
+        (inactive ? '' : '<button class="btn ok" id="sv">' + t('r_save') + '</button>') +
+        '<button class="btn sec" id="ps">' + t('r_print_sel') + '</button><button class="btn sec" id="pa">' + t('r_print_all') + '</button>' +
+        '<button class="btn" id="d1">' + t('r_pdf_one') + '</button><button class="btn" id="ds">' + t('r_pdf_sel') + '</button><button class="btn" id="da">' + t('r_pdf_all') + '</button></div><div id="pg" class="alert ok" style="display:none"></div>' +
+        '<div class="rv"><div class="card rvl">' + data.students.map(function (s, i) {
+          return '<div class="it ' + (i === active ? 'on' : '') + '" data-i="' + i + '"><input type="checkbox" data-k="' + s.studentId + '" ' + (checked[s.studentId] ? 'checked' : '') + '><span class="sp">' + TL.N(s.roll, R.lang) + '. ' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</span><span class="badge ' + (s.passed ? 'ok' : 'no') + '">' + TL.N(s.gpa.toFixed(2), R.lang) + '</span></div>';
+        }).join('') + '</div><div><div class="card" style="margin-bottom:10px"><label><b>' + t('r_comment') + '</b></label><input id="cm" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit" maxlength="200" value="' + esc(comments[st.studentId]) + '"></div>' + TL.scaled(pageHtml(st)) + '</div></div>';
+      TL.fit($('#out', box));
+      $$('.it', box).forEach(function (it) {
+        it.onclick = function (ev) {
+          if (ev.target.tagName === 'INPUT') { checked[ev.target.getAttribute('data-k')] = ev.target.checked; return; }
+          active = Number(it.getAttribute('data-i')); draw();
+        };
+      });
+      $('#cm', box).oninput = function () { comments[st.studentId] = this.value; var sc = $('.rt-scaler', box); sc.innerHTML = pageHtml(st); TL.fit($('#out', box)); };
+      var sv = $('#sv', box); if (sv) sv.onclick = save;
+      $('#ps', box).onclick = function () { TL.print(sel().map(pageHtml).join('')); };
+      $('#pa', box).onclick = function () { TL.print(data.students.map(pageHtml).join('')); };
+      $('#d1', box).onclick = function () { pdf([st], safeName(st.nameEn || st.nameBn) + '-' + data.exam.name); };
+      $('#ds', box).onclick = function () { pdf(sel(), safeName(data.cls.name + '-' + data.exam.name) + '-selected'); };
+      $('#da', box).onclick = function () { pdf(data.students, safeName(data.cls.name + '-' + data.exam.name)); };
+    }
+    function sel() { var l = data.students.filter(function (s) { return checked[s.studentId]; }); if (!l.length) R.toast(t('none'), 'no'); return l; }
+    function save() {
+      R.run(R.api('saveResults', { examId: $('#e', box).value, classId: $('#c', box).value, templateId: $('#t', box).value, comments: comments }, 'school'), t('r_saved')).then(function (d) { data = d; draw(); });
+    }
+    function pdf(list, name) {
+      if (!list.length) return;
+      var pg = $('#pg', box); pg.style.display = 'block';
+      TL.pdf(list.map(pageHtml), name + '.pdf', function (i, n) { pg.textContent = t('r_prog') + ': ' + TL.N(i, R.lang) + '/' + TL.N(n, R.lang); })
+        .then(function () { pg.style.display = 'none'; }, function (e) { pg.style.display = 'none'; R.toast(e.message, 'no'); });
+    }
+  };
+
+  /* ---------- টেমপ্লেট ---------- */
+  SEC.templates = function (box) {
+    box.innerHTML = '<p>' + t('tpl_note') + '</p><div id="g"></div>';
+    var d = TL.sample(R.lang);
+    d.school = { nameBn: B.school.nameBn, nameEn: B.school.nameEn, address: B.school.address, logo: B.school.logo, eiin: B.school.eiin, head: B.school.head };
+    R.gallery($('#g', box), {
+      lang: R.lang, data: d, selectedId: B.school.templateId,
+      onSelect: function (id) { return R.run(R.api('setTemplate', { templateId: id }, 'school'), t('ok_saved')).then(function () { B.school.templateId = id; }); }
+    });
+  };
+
+  /* ---------- গ্রেডিং ---------- */
+  SEC.grading = function (box) {
+    var rules = [];
+    box.innerHTML = '<div class="card"><p>' + t('g_note') + '</p><div class="row"><select id="c">' + opts(B.classes, '', t('all')) + '</select><select id="e">' + opts(B.exams, '', t('all')) + '</select></div></div><div id="r" style="margin-top:14px"></div>';
+    $$('select', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit'; });
+    function keys() { return { classId: $('#c', box).value || '*', examId: $('#e', box).value || '*' }; }
+    function find() {
+      var k = keys(), g = B.grading, key = k.classId + '|' + k.examId;
+      return JSON.parse(JSON.stringify((k.classId === '*' && k.examId === '*') ? g.default : (g.custom && g.custom[key]) || g.default));
+    }
+    function draw(keep) {
+      rules = keep || find();
+      $('#r', box).innerHTML = '<div class="card">' + table([t('g_min'), t('g_grade'), t('g_point'), ''], rules.map(function (r, i) {
+        return '<tr><td><input data-f="min" data-i="' + i + '" type="number" min="0" max="100" step="any" value="' + r.min + '" style="width:90px"></td><td><input data-f="grade" data-i="' + i + '" value="' + esc(r.grade) + '" style="width:70px"></td><td><input data-f="point" data-i="' + i + '" type="number" min="0" max="5" step="any" value="' + r.point + '" style="width:80px"></td><td><button class="btn sm no" data-rm="' + i + '">✕</button></td></tr>';
+      }).join('')) + '<div class="row" style="margin-top:12px"><button class="btn sec" id="ad">+ ' + t('add') + '</button><button class="btn" id="sv">' + t('save') + '</button><button class="btn sec" id="rs">' + t('g_reset') + '</button></div></div>';
+      $$('input[data-f]', box).forEach(function (i) { i.oninput = function () { rules[Number(i.getAttribute('data-i'))][i.getAttribute('data-f')] = i.getAttribute('data-f') === 'grade' ? i.value : Number(i.value); }; });
+      $$('[data-rm]', box).forEach(function (b) { b.onclick = function () { rules.splice(Number(b.getAttribute('data-rm')), 1); redraw(); }; });
+      $('#ad', box).onclick = function () { rules.push({ min: 0, grade: '', point: 0 }); redraw(); };
+      $('#sv', box).onclick = function () { send(rules); };
+      $('#rs', box).onclick = function () { send(null); };
+    }
+    function redraw() { draw(rules); }
+    function send(r) {
+      var k = keys();
+      R.run(R.api('setGrading', { classId: k.classId, examId: k.examId, rules: r }, 'school'), t('ok_saved')).then(function (g) { B.grading = g; draw(); });
+    }
+    $('#c', box).onchange = function () { draw(); }; $('#e', box).onchange = function () { draw(); };
+    draw();
+  };
+
+  /* ---------- সাবস্ক্রিপশন ---------- */
+  SEC.sub = function (box) {
+    Promise.all([R.api('publicInfo', {}, null, true), R.api('myPayments', {}, 'school')]).then(function (r) {
+      var info = r[0], pays = r[1];
+      var pend = pays.some(function (p) { return p.status === 'pending'; });
+      var stMap = { pending: ['wait', 'st_pending'], approved: ['ok', 'st_approved'], rejected: ['no', 'st_rejected'] };
+      box.innerHTML = '<div class="card"><p>' + t('m_sub') + ': ' + badge(B.sub.status) + '</p>' + (B.sub.endDate ? '<p>' + t('sub_end') + ': <b>' + R.fmtDate(B.sub.endDate) + '</b> — ' + t('sub_left') + ': <b>' + TL.N(B.sub.daysLeft, R.lang) + '</b></p>' : '') + '</div>' +
+        '<div class="card" style="margin-top:14px"><h3>' + t('pay_title') + ' — ৳' + TL.N(info.price, R.lang) + '</h3><p>' + t('pay_how') + '</p><ul>' +
+        [['bkash', 'বিকাশ / bKash'], ['nagad', 'নগদ / Nagad'], ['rocket', 'রকেট / Rocket']].map(function (m) { return '<li>' + m[1] + ': <b>' + esc(info.pay[m[0]] || '—') + '</b></li>'; }).join('') + '</ul>' +
+        (pend ? '<div class="alert">' + t('st_pending') + '</div>' : '<form class="form cols" id="f">' + fld(t('pay_method'), '<select name="method"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option></select>') + fld(t('pay_trx'), '<input name="trxId" required minlength="6" maxlength="20" style="text-transform:uppercase">') + '<div class="fld full"><button class="btn">' + t('pay_submit') + '</button></div></form>') + '</div>' +
+        '<h3 style="margin-top:20px">' + t('pay_hist') + '</h3>' + table([t('year'), t('pay_method'), t('pay_trx'), '৳', ''], pays.map(function (p) {
+          return '<tr><td>' + R.fmtDate(p.at) + '</td><td>' + esc(p.method) + '</td><td>' + esc(p.trxId) + '</td><td>' + TL.N(p.amount, R.lang) + '</td><td><span class="badge ' + stMap[p.status][0] + '">' + t(stMap[p.status][1]) + '</span>' + (p.note ? ' <small>' + esc(p.note) + '</small>' : '') + '</td></tr>';
+        }).join(''));
+      var f = $('#f', box); if (f) f.onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('submitPayment', R.formData(ev.target), 'school'), t('pay_ok')).then(function () { SEC.sub(box); }); };
+    });
+  };
+
+  /* ---------- পাসওয়ার্ড ---------- */
+  SEC.pass = function (box) {
+    box.innerHTML = '<form class="form card" id="f" style="max-width:420px">' + fld(t('pw_old'), '<input type="password" name="oldPassword" required autocomplete="current-password">') + fld(t('pw_new'), '<input type="password" name="newPassword" required minlength="8" autocomplete="new-password">') + '<button class="btn">' + t('save') + '</button></form>';
+    $('#f', box).onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('changePassword', R.formData(ev.target), 'school'), t('ok_saved')).then(function () { ev.target.reset(); }); };
+  };
+})();
