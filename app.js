@@ -253,7 +253,11 @@
     document.body.classList.add('rsg');
     var el = document.getElementById('rsg-app');
     if (!el) return;
-    var page = el.getAttribute('data-page') || 'home';
+    var page = el.getAttribute('data-page');
+    if (!page) {
+      var m = location.pathname.match(/\/p\/([A-Za-z0-9_-]+)\.html$/);
+      page = m ? m[1] : 'home';
+    }
     var fn = R.pages[page];
     if (!fn) { el.innerHTML = '<div class="wrap page"><p>পেজ পাওয়া যায়নি: ' + esc(page) + '</p></div>'; return; }
     try { fn(el); } catch (e) { console.error(e); el.innerHTML = '<div class="wrap page"><div class="err">ত্রুটি: ' + esc(e.message) + '</div></div>'; }
