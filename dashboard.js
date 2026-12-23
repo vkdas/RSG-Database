@@ -11,6 +11,7 @@
       sub_active: 'সক্রিয়', sub_expired: 'মেয়াদ শেষ', sub_suspended: 'স্থগিত', sub_none: 'সাবস্ক্রিপশন নেই',
       sub_warn: 'আপনার সাবস্ক্রিপশন সক্রিয় নেই। নম্বর এন্ট্রি ও নতুন রেজাল্ট তৈরি বন্ধ; আগের সংরক্ষিত রেজাল্ট দেখা/প্রিন্ট করা যাবে।',
       p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
+      sh_btn: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল (বোর্ড)', sh_title: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল', sh_sort: 'সাজানো', sh_roll: 'রোল অনুযায়ী', sh_merit: 'মেধাক্রম অনুযায়ী', sh_orient: 'পৃষ্ঠার দিক', sh_land: 'আড়াআড়ি (Landscape)', sh_port: 'লম্বালম্বি (Portrait)', sh_detail: 'কী কী দেখাবে', sh_marks: 'বিষয়ভিত্তিক নম্বরসহ', sh_summary: 'শুধু মোট নম্বর, GPA ও ফলাফল', sh_date: 'প্রকাশের তারিখ (ঐচ্ছিক)', sh_prev: 'প্রিভিউ', sh_pages: 'পৃষ্ঠা', sh_print: 'প্রিন্ট', sh_pdf: 'PDF ডাউনলোড', sh_close: 'বন্ধ করুন',
       lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
       s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
       sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
@@ -27,6 +28,7 @@
       sub_active: 'Active', sub_expired: 'Expired', sub_suspended: 'Suspended', sub_none: 'No subscription',
       sub_warn: 'Your subscription is not active. Marks entry and new results are disabled; previously saved results can still be viewed and printed.',
       p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
+      sh_btn: 'Class-wise Short Result (Notice Board)', sh_title: 'Class-wise Short Result', sh_sort: 'Order', sh_roll: 'By roll', sh_merit: 'By merit position', sh_orient: 'Page orientation', sh_land: 'Landscape', sh_port: 'Portrait', sh_detail: 'Contents', sh_marks: 'With subject-wise marks', sh_summary: 'Total, GPA and result only', sh_date: 'Date of publication (optional)', sh_prev: 'Preview', sh_pages: 'pages', sh_print: 'Print', sh_pdf: 'Download PDF', sh_close: 'Close',
       lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
       s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
       sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
@@ -305,7 +307,7 @@
       $('#out', box).innerHTML = '<div class="row" style="margin-bottom:10px">' +
         (inactive ? '' : '<button class="btn ok" id="sv">' + t('r_save') + '</button>') +
         '<button class="btn sec" id="ps">' + t('r_print_sel') + '</button><button class="btn sec" id="pa">' + t('r_print_all') + '</button>' +
-        '<button class="btn" id="d1">' + t('r_pdf_one') + '</button><button class="btn" id="ds">' + t('r_pdf_sel') + '</button><button class="btn" id="da">' + t('r_pdf_all') + '</button></div><div id="pg" class="alert ok" style="display:none"></div>' +
+        '<button class="btn" id="d1">' + t('r_pdf_one') + '</button><button class="btn" id="ds">' + t('r_pdf_sel') + '</button><button class="btn" id="da">' + t('r_pdf_all') + '</button><button class="btn ok" id="sh">' + t('sh_btn') + '</button></div><div id="pg" class="alert ok" style="display:none"></div>' +
         '<div class="rv"><div class="card rvl">' + data.students.map(function (s, i) {
           return '<div class="it ' + (i === active ? 'on' : '') + '" data-i="' + i + '"><input type="checkbox" data-k="' + s.studentId + '" ' + (checked[s.studentId] ? 'checked' : '') + '><span class="sp">' + TL.N(s.roll, R.lang) + '. ' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</span><span class="badge ' + (s.passed ? 'ok' : 'no') + '">' + TL.N(s.gpa.toFixed(2), R.lang) + '</span></div>';
         }).join('') + '</div><div><div class="card" style="margin-bottom:10px"><label><b>' + t('r_comment') + '</b></label><input id="cm" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit" maxlength="200" value="' + esc(comments[st.studentId]) + '"></div>' + TL.scaled(pageHtml(st)) + '</div></div>';
@@ -323,6 +325,33 @@
       $('#d1', box).onclick = function () { pdf([st], safeName(st.nameEn || st.nameBn) + '-' + data.exam.name); };
       $('#ds', box).onclick = function () { pdf(sel(), safeName(data.cls.name + '-' + data.exam.name) + '-selected'); };
       $('#da', box).onclick = function () { pdf(data.students, safeName(data.cls.name + '-' + data.exam.name)); };
+      $('#sh', box).onclick = shortModal;
+    }
+    function shortModal() {
+      var o = { sort: 'merit', orient: 'landscape', detail: 'marks', date: '' };
+      var m = R.modal('<h3>' + t('sh_title') + ' — ' + esc(data.cls.name) + '</h3><div class="form cols">' +
+        fld(t('sh_sort'), '<select id="o1"><option value="merit">' + t('sh_merit') + '</option><option value="roll">' + t('sh_roll') + '</option></select>') +
+        fld(t('sh_orient'), '<select id="o2"><option value="landscape">' + t('sh_land') + '</option><option value="portrait">' + t('sh_port') + '</option></select>') +
+        fld(t('sh_detail'), '<select id="o3"><option value="marks">' + t('sh_marks') + '</option><option value="summary">' + t('sh_summary') + '</option></select>') +
+        fld(t('sh_date'), '<input id="o4" maxlength="30" placeholder="' + esc(new Date().toLocaleDateString('en-GB')) + '">') +
+        '</div><p class="row"><button class="btn ok" id="shp">' + t('sh_print') + '</button><button class="btn" id="shd">' + t('sh_pdf') + '</button><button class="btn sec" data-close>' + t('sh_close') + '</button><span id="shn" style="color:#64748b"></span></p><div id="shv"></div>', true);
+      var el = m.el;
+      function pages() { o.sort = $('#o1', el).value; o.orient = $('#o2', el).value; o.detail = $('#o3', el).value; o.date = $('#o4', el).value.trim(); return TL.renderShort(cfg(), data, o, R.lang); }
+      function prev() {
+        var pg = pages();
+        $('#shn', el).textContent = TL.N(pg.length, R.lang) + ' ' + t('sh_pages');
+        $('#shv', el).innerHTML = '<h4>' + t('sh_prev') + '</h4>' + TL.scaled(pg[0]);
+        TL.fit(el);
+      }
+      $$('select,input', el).forEach(function (x) { x.addEventListener('change', prev); });
+      $('#o4', el).addEventListener('input', prev);
+      $('#shp', el).onclick = function () { TL.print(pages().join('')); };
+      $('#shd', el).onclick = function () {
+        var pgs = pages(), bar = $('#shn', el);
+        TL.pdf(pgs, safeName(data.cls.name + '-' + data.exam.name) + '-short.pdf', function (i, n) { bar.textContent = t('r_prog') + ': ' + TL.N(i, R.lang) + '/' + TL.N(n, R.lang); })
+          .then(function () { bar.textContent = TL.N(pgs.length, R.lang) + ' ' + t('sh_pages'); }, function (e) { R.toast(e.message, 'no'); });
+      };
+      TL.loadFonts(); setTimeout(prev, 20);
     }
     function sel() { var l = data.students.filter(function (s) { return checked[s.studentId]; }); if (!l.length) R.toast(t('none'), 'no'); return l; }
     function save() {
