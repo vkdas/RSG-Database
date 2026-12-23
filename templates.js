@@ -205,7 +205,7 @@
     else rpp = ns === 0 ? 30 : (ns <= 5 ? 28 : 26);
     var bounds = [], pos = 0;
     while (list.length - pos > rpp - FOOT) {
-      if (list.length - pos <= rpp) { bounds.push([pos, pos + Math.ceil((list.length - pos) / 2)]); pos += Math.ceil((list.length - pos) / 2); }
+      if (list.length - pos <= rpp) { var cut = list.length - pos - 3; bounds.push([pos, pos + cut]); pos += cut; } // fill this page, keep a few rows for the last page
       else { bounds.push([pos, pos + rpp]); pos += rpp; }
     }
     bounds.push([pos, list.length]);
