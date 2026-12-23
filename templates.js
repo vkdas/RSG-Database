@@ -102,7 +102,7 @@
     });
     var total = lines.reduce(function (a, l) { return a + l.obtained; }, 0);
     return {
-      school: { nameBn: 'আদর্শ উচ্চ বিদ্যালয়', nameEn: 'Adarsha High School', address: 'মিরপুর, ঢাকা-১২১৬', logo: '', eiin: '123456', head: '' },
+      school: { nameBn: 'আদর্শ উচ্চ বিদ্যালয়', nameEn: 'Adarsha High School', address: 'মিরপুর, ঢাকা-১২১৬', logo: '', eiin: '123456', head: '', showPhoto: true },
       exam: { id: 'e1', name: lang === 'en' ? 'Half Yearly Examination' : 'অর্ধবার্ষিক পরীক্ষা', year: '2026' },
       cls: { id: 'c1', name: lang === 'en' ? 'Class Six' : 'ষষ্ঠ শ্রেণি' },
       scale: [{ min: 80, grade: 'A+', point: 5 }, { min: 70, grade: 'A', point: 4 }, { min: 60, grade: 'A-', point: 3.5 }, { min: 50, grade: 'B', point: 3 }, { min: 40, grade: 'C', point: 2 }, { min: 33, grade: 'D', point: 1 }, { min: 0, grade: 'F', point: 0 }],
@@ -126,8 +126,8 @@
     var schoolName = pick(sc.nameBn, sc.nameEn, lang);
     var stName = pick(st.nameBn, st.nameEn, lang);
     var comment = st.comment || (AUTO[lang][st.grade] || '');
-    var logo = sc.logo || PHL, photo = st.photo || PH;
-    var dense = st.lines.length > 12 ? ' rt-dense' : '';
+    var logo = sc.logo || PHL, photo = st.photo || PH, showPhoto = sc.showPhoto !== false;
+    var dense = st.lines.length > 14 ? ' rt-dense rt-dense2' : (st.lines.length > 9 ? ' rt-dense' : '');
     var style = '--p:' + pal.p + ';--s:' + pal.s + ';--s2:' + pal.s2 + ';--a:' + pal.a + ';--paper:' + (pal.paper || '#fff') + ';--ink:' + (pal.ink || '#111') + ';--font:' + (FONTS[cfg.font] || FONTS.sans) + ';--r:' + (cfg.radius || 0) + 'px';
 
     var fields = [
@@ -158,7 +158,7 @@
       '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + '</p>' + (sc.eiin ? '<p class="rt-eiin">' + L.eiin + ': ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
       '<div class="rt-hr"><b>' + N(esc(d.exam.year), lang) + '</b></div></div>' +
       '<div class="rt-titlewrap"><div class="rt-title">' + esc(d.exam.name) + ' — ' + L.title + '</div></div>' +
-      '<div class="rt-info"><div class="rt-photo"><img src="' + esc(photo) + '" alt=""></div><div class="rt-fs">' + finfo + '</div></div>' +
+      '<div class="rt-info' + (showPhoto ? '' : ' rt-nophoto') + '">' + (showPhoto ? '<div class="rt-photo"><img src="' + esc(photo) + '" alt=""></div>' : '') + '<div class="rt-fs">' + finfo + '</div></div>' +
       '<table class="rt-tbl"><thead><tr><th>' + L.sl + '</th><th class="l">' + L.subject + '</th><th>' + L.full + '</th><th>' + L.pass + '</th><th>' + L.got + '</th><th>' + L.high + '</th><th>' + L.grade + '</th><th>' + L.gp + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
       '<div class="rt-sum">' +
       '<div><span>' + L.total + '</span><b>' + N(M(st.total), lang) + ' / ' + N(M(st.fullTotal), lang) + '</b></div>' +

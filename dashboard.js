@@ -10,7 +10,7 @@
       c_classes: 'শ্রেণি', c_students: 'শিক্ষার্থী', c_exams: 'পরীক্ষা', c_days: 'সাবস্ক্রিপশনের বাকি দিন',
       sub_active: 'সক্রিয়', sub_expired: 'মেয়াদ শেষ', sub_suspended: 'স্থগিত', sub_none: 'সাবস্ক্রিপশন নেই',
       sub_warn: 'আপনার সাবস্ক্রিপশন সক্রিয় নেই। নম্বর এন্ট্রি ও নতুন রেজাল্ট তৈরি বন্ধ; আগের সংরক্ষিত রেজাল্ট দেখা/প্রিন্ট করা যাবে।',
-      p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN',
+      p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
       lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
       s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
       sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
@@ -26,7 +26,7 @@
       c_classes: 'Classes', c_students: 'Students', c_exams: 'Exams', c_days: 'Subscription days left',
       sub_active: 'Active', sub_expired: 'Expired', sub_suspended: 'Suspended', sub_none: 'No subscription',
       sub_warn: 'Your subscription is not active. Marks entry and new results are disabled; previously saved results can still be viewed and printed.',
-      p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN',
+      p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
       lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
       s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
       sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
@@ -133,8 +133,13 @@
       fld(t('p_head'), '<input name="head" required value="' + esc(s.head) + '">') + fld(t('p_mobile'), '<input name="mobile" required value="' + esc(s.mobile) + '">') +
       fld(t('p_email'), '<input name="email" type="email" value="' + esc(s.email) + '">') + fld(t('p_eiin'), '<input value="' + esc(s.eiin) + '" disabled>') +
       fld(t('p_logo'), '<input type="file" accept="image/*" data-img="logo" data-max="240"><input type="hidden" name="logo" value="' + esc(s.logo) + '"><img class="imgprev" data-prev="logo" src="' + esc(s.logo) + '" style="' + (s.logo ? '' : 'display:none') + '">', true) +
-      '<div class="fld full"><button class="btn">' + t('save') + '</button></div></form>';
+      '<div class="fld full"><button class="btn">' + t('save') + '</button></div></form>' +
+      '<div class="card" style="margin-top:14px"><label style="font-weight:600"><input type="checkbox" id="ph" style="width:auto" ' + (s.showPhoto ? 'checked' : '') + '> ' + t('p_photo') + '</label><p style="color:#64748b;margin:6px 0 0">' + t('p_photo_note') + '</p></div>';
     R.bindImagePickers(box);
+    $('#ph', box).onchange = function () {
+      var on = this.checked;
+      R.run(R.api('setPhoto', { show: on }, 'school'), t('ok_saved')).then(function () { B.school.showPhoto = on; });
+    };
     $('#f', box).onsubmit = function (ev) {
       ev.preventDefault();
       R.run(R.api('updateProfile', R.formData(ev.target), 'school'), t('ok_saved')).then(function () { return reload(function () { menu(); }); });
@@ -335,7 +340,7 @@
   SEC.templates = function (box) {
     box.innerHTML = '<p>' + t('tpl_note') + '</p><div id="g"></div>';
     var d = TL.sample(R.lang);
-    d.school = { nameBn: B.school.nameBn, nameEn: B.school.nameEn, address: B.school.address, logo: B.school.logo, eiin: B.school.eiin, head: B.school.head };
+    d.school = { nameBn: B.school.nameBn, nameEn: B.school.nameEn, address: B.school.address, logo: B.school.logo, eiin: B.school.eiin, head: B.school.head, showPhoto: B.school.showPhoto };
     R.gallery($('#g', box), {
       lang: R.lang, data: d, selectedId: B.school.templateId,
       onSelect: function (id) { return R.run(R.api('setTemplate', { templateId: id }, 'school'), t('ok_saved')).then(function () { B.school.templateId = id; }); }
