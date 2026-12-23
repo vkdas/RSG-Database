@@ -200,9 +200,16 @@
     var hasSec = list.some(function (s) { return s.section; });
     var ns = marks ? subs.length : 0, rpp;
     if (!land && ns > 8) { land = true; } // too many subject columns for portrait
-    if (land) rpp = ns <= 8 ? 14 : (ns <= 12 ? 13 : 12);
-    else rpp = ns === 0 ? 26 : (ns <= 5 ? 26 : (ns <= 8 ? 24 : (ns <= 12 ? 22 : 20)));
-    var pages = Math.max(1, Math.ceil(list.length / rpp));
+    var FOOT = 3; // rows of space taken by the totals + signature block on the last page
+    if (land) rpp = ns <= 8 ? 20 : (ns <= 12 ? 17 : 15);
+    else rpp = ns === 0 ? 30 : (ns <= 5 ? 28 : 26);
+    var bounds = [], pos = 0;
+    while (list.length - pos > rpp - FOOT) {
+      if (list.length - pos <= rpp) { bounds.push([pos, pos + Math.ceil((list.length - pos) / 2)]); pos += Math.ceil((list.length - pos) / 2); }
+      else { bounds.push([pos, pos + rpp]); pos += rpp; }
+    }
+    bounds.push([pos, list.length]);
+    var pages = bounds.length;
     var passN = list.filter(function (s) { return s.passed; }).length, failN = list.length - passN;
     var rate = list.length ? (passN / list.length * 100).toFixed(2) : '0.00';
     var logo = sc.logo || PHL;
@@ -212,7 +219,7 @@
     var cls = 'rt-page rt-short' + (land ? ' rt-land' : '') + (ns > 5 || (!land && ns > 0) ? ' rt-sh-dense' : '') + (ns > 11 ? ' rt-sh-dense2' : '');
     var out = [];
     for (var p = 0; p < pages; p++) {
-      var chunk = list.slice(p * rpp, (p + 1) * rpp);
+      var chunk = list.slice(bounds[p][0], bounds[p][1]);
       var head = '<thead><tr><th>' + S.merit + '</th><th>' + S.roll + '</th><th class="l">' + S.name + '</th>' + (hasSec ? '<th>' + S.sec + '</th>' : '') +
         (marks ? subs.map(function (s) { return '<th>' + esc(s.name) + '<br><small>' + N(M(s.full), lang) + '</small></th>'; }).join('') : '') +
         '<th>' + S.total + '</th><th>' + S.gpa + '</th><th>' + S.grade + '</th><th>' + S.result + '</th></tr></thead>';
