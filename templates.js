@@ -364,9 +364,14 @@
         '<p>' + (lang === 'en' ? 'I wish all success of the student.' : 'আমি তার সাফল্য কামনা করি।') + '</p>';
     }
     var title = T[c.type] + (T[c.type + 'sub'] && lang === 'bn' ? ' <small>(' + T[c.type + 'sub'] + ')</small>' : '');
-    return '<div class="rt-page rt-cert' + (ts ? '' : ' rt-ct-tc') + (lang === 'en' ? ' rt-ct-en' : '') + '" style="' + cssVars(cfg) + '" data-border="' + (cfg.border || 'solid') + '" data-table="' + (cfg.table || 'grid') + '" data-title="' + (cfg.title || 'plain') + '" data-deco="none"><div class="rt-in">' +
-      '<div class="rt-sh-head"><img src="' + esc(logo) + '" alt=""><div class="hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + (sc.eiin ? ' &nbsp;|&nbsp; EIIN: ' + N(esc(sc.eiin), lang) : '') + '</p></div></div>' +
-      '<div class="rt-ct-meta"><span>' + T.serial + ': <b>' + N(esc(c.serial || '—'), lang === 'en' ? 'en' : 'bn') + '</b></span><span>' + T.date + ': <b>' + N(esc(c.issueDate || ''), lang) + '</b></span></div>' +
+    var year = (String(c.issueDate || '').match(/\d{4}/) || [''])[0];
+    return '<div class="rt-page rt-crt' + (ts ? '' : ' rt-ct-tc') + (lang === 'en' ? ' rt-ct-en' : '') + '" style="' + cssVars(cfg) + '" data-header="' + (cfg.header || 'center') + '" data-border="' + (cfg.border || 'solid') + '" data-table="' + (cfg.table || 'grid') + '" data-info="' + (cfg.info || 'plain') + '" data-title="' + (cfg.title || 'plain') + '" data-deco="' + (cfg.deco || 'none') + '">' +
+      (cfg.wm ? '<img class="rt-wm" src="' + esc(logo) + '" alt="">' : '') +
+      '<div class="rt-in">' +
+      '<div class="rt-head"><div class="rt-logo"><img src="' + esc(logo) + '" alt=""></div>' +
+      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + '</p>' + (sc.eiin ? '<p class="rt-eiin">EIIN: ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
+      '<div class="rt-hr"><b>' + N(esc(year), lang) + '</b></div></div>' +
+      '<div class="rt-ct-meta"><span>' + T.serial + ': <b>' + N(esc(c.serial || '—'), lang) + '</b></span><span>' + T.date + ': <b>' + N(esc(c.issueDate || ''), lang) + '</b></span></div>' +
       '<div class="rt-titlewrap"><div class="rt-title">' + title + '</div></div>' +
       '<div class="rt-ct-body">' + body + '</div>' +
       '<div class="rt-sigs rt-ct-sigs"><div><i></i><span>' + T.ct + '</span></div><div><i></i><span>' + T.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
