@@ -319,8 +319,62 @@
     }).then(function () { stage.remove(); pdf.save(filename); }, function (e) { stage.remove(); throw e; });
   }
 
+
+  /* ---------------- প্রশংসাপত্র / ছাড়পত্র ---------------- */
+  var CT = {
+    bn: {
+      TS: 'প্রশংসাপত্র', TC: 'ছাড়পত্র', TCsub: 'Transfer Certificate', TSsub: 'Testimonial', serial: 'ক্রমিক নং', date: 'তারিখ', ht: 'প্রধান শিক্ষক', ct: 'শ্রেণি শিক্ষক',
+      name: 'শিক্ষার্থীর নাম', father: 'পিতা / অভিভাবকের নাম', mother: 'মাতার নাম', dob: 'জন্ম তারিখ', village: 'ঠিকানা', cls: 'শ্রেণি', roll: 'রোল', year: 'শিক্ষাবর্ষ', reason: 'বিদ্যালয় ত্যাগের কারণ', leave: 'ত্যাগের তারিখ',
+      dues: 'বিদ্যালয়ের পাওনা', duesY: 'সব পরিশোধিত', duesN: 'কিছু বকেয়া আছে', conduct: 'আচরণ ও চরিত্র', remarks: 'মন্তব্য', admitted: 'ভর্তি হতে ইচ্ছুক', goodDef: 'ভালো', note: 'কম্পিউটারে প্রস্তুতকৃত সনদ — সিরিয়াল নম্বর দ্বারা যাচাইযোগ্য'
+    },
+    en: {
+      TS: 'Testimonial', TC: 'Transfer Certificate', TCsub: '', TSsub: '', serial: 'Serial No.', date: 'Date', ht: 'Head Teacher', ct: 'Class Teacher',
+      name: 'Name of student', father: 'Father / Guardian', mother: 'Mother', dob: 'Date of birth', village: 'Address', cls: 'Class', roll: 'Roll', year: 'Session', reason: 'Reason for leaving', leave: 'Date of leaving',
+      dues: 'School dues', duesY: 'All cleared', duesN: 'Some dues pending', conduct: 'Conduct & character', remarks: 'Remarks', admitted: 'Wishes to be admitted to', goodDef: 'Good', note: 'Computer-generated certificate — verifiable by serial number'
+    }
+  };
+  /** c = { type:'TS'|'TC', serial, issueDate, data:{...} } → একটি A4 পৃষ্ঠার HTML */
+  function renderCert(cfg, sc, c, lang) {
+    cfg = cfg || {}; lang = (c.data && c.data.lang === 'en') || lang === 'en' ? 'en' : 'bn';
+    var T = CT[lang], d = c.data || {}, ts = c.type === 'TS';
+    var logo = sc.logo || PHL, schoolName = pick(sc.nameBn, sc.nameEn, lang);
+    var nm = pick(d.nameBn, d.nameEn, lang);
+    function b(v) { return '<b class="rt-fill">' + esc(v) + '</b>'; }
+    function nn(v) { return N(esc(v), lang); }
+    var ident = lang === 'en'
+      ? 'This is to certify that ' + b(nm) + (d.father ? ', son/daughter of ' + b(d.father) : '') + (d.mother ? ' and ' + b(d.mother) : '') + (d.dob ? ', born on ' + b(d.dob) : '') + (d.village ? ', of ' + b(d.village) : '')
+      : 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, ' + b(nm) + (d.father ? ', পিতা/অভিভাবক: ' + b(d.father) : '') + (d.mother ? ', মাতা: ' + b(d.mother) : '') + (d.dob ? ', জন্ম তারিখ: ' + b(N(d.dob, 'bn')) : '') + (d.village ? ', ঠিকানা: ' + b(d.village) : '');
+    var conduct = d.conduct || T.goodDef;
+    var body;
+    if (ts) {
+      var res = d.gpa ? (lang === 'en'
+        ? ' obtained GPA ' + b(N(Number(d.gpa).toFixed(2), 'en')) + (d.grade ? ' (Grade ' + esc(d.grade) + ')' : '') + ' in the ' + esc(d.examName) + ' ' + esc(d.examYear) + ' and was declared successful'
+        : ' ' + esc(d.examName) + ' ' + N(esc(d.examYear), 'bn') + '-এ জিপিএ ' + b(N(Number(d.gpa).toFixed(2), 'bn')) + (d.grade ? ' (গ্রেড ' + esc(d.grade) + ')' : '') + ' পেয়ে উত্তীর্ণ হয়েছে')
+        : (lang === 'en' ? ' has successfully completed the course of the class' : ' সফলভাবে উত্তীর্ণ হয়েছে');
+      body = lang === 'en'
+        ? '<p>' + ident + ' was a regular student of Class ' + b(d.className) + ' (Roll ' + nn(d.roll) + ') of this school in the session ' + b(d.year) + '. S/he' + res + '. During the stay at this school, the conduct and character of the student was ' + b(conduct) + '.</p>' + (d.remarks ? '<p>' + esc(d.remarks) + '</p>' : '') + '<p>I wish all success and a bright future of the student.</p>'
+        : '<p>' + ident + ' এই বিদ্যালয়ের ' + N(esc(d.year), 'bn') + ' শিক্ষাবর্ষে ' + b(d.className) + ' শ্রেণির (রোল নং ' + nn(d.roll) + ') একজন নিয়মিত শিক্ষার্থী ছিল। সে' + res + '। বিদ্যালয়ে অধ্যয়নকালে তার আচরণ ও চরিত্র ' + b(conduct) + ' ছিল।</p>' + (d.remarks ? '<p>' + esc(d.remarks) + '</p>' : '') + '<p>আমি তার উজ্জ্বল ভবিষ্যৎ ও সর্বাঙ্গীণ সাফল্য কামনা করি।</p>';
+    } else {
+      var rows = [[T.name, nm], [T.father, d.father], [T.mother, d.mother], [T.dob, d.dob ? N(d.dob, lang) : ''], [T.village, d.village], [T.cls + ' / ' + T.roll + ' / ' + T.year, esc(d.className) + ' / ' + nn(d.roll) + ' / ' + nn(d.year)],
+        [T.reason, d.reason], [T.leave, d.leaveDate ? N(d.leaveDate, lang) : ''], d.admittedTo ? [T.admitted, d.admittedTo] : null, [T.dues, d.dues === 'N' ? T.duesN : T.duesY], [T.conduct, conduct], d.remarks ? [T.remarks, d.remarks] : null].filter(function (r) { return r && r[1]; });
+      var tbl = '<table class="rt-ct-tbl">' + rows.map(function (r, i) { return '<tr><th>' + r[0] + '</th><td>' + (i === 5 ? r[1] : (i === 0 ? '<b>' + esc(r[1]) + '</b>' : esc(r[1]))) + '</td></tr>'; }).join('') + '</table>';
+      body = (lang === 'en'
+        ? '<p>This is to certify that the student mentioned below was a student of this school. As per the application of the guardian, this Transfer Certificate is issued. The student is free to get admitted to any other institution.</p>'
+        : '<p>এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, নিম্নে বর্ণিত শিক্ষার্থী এই বিদ্যালয়ের শিক্ষার্থী ছিল। অভিভাবকের আবেদনের প্রেক্ষিতে তাকে এই ছাড়পত্র প্রদান করা হলো। সে অন্য যেকোনো শিক্ষাপ্রতিষ্ঠানে ভর্তি হতে পারবে।</p>') + tbl +
+        '<p>' + (lang === 'en' ? 'I wish all success of the student.' : 'আমি তার সাফল্য কামনা করি।') + '</p>';
+    }
+    var title = T[c.type] + (T[c.type + 'sub'] && lang === 'bn' ? ' <small>(' + T[c.type + 'sub'] + ')</small>' : '');
+    return '<div class="rt-page rt-cert' + (ts ? '' : ' rt-ct-tc') + (lang === 'en' ? ' rt-ct-en' : '') + '" style="' + cssVars(cfg) + '" data-border="' + (cfg.border || 'solid') + '" data-table="' + (cfg.table || 'grid') + '" data-title="' + (cfg.title || 'plain') + '" data-deco="none"><div class="rt-in">' +
+      '<div class="rt-sh-head"><img src="' + esc(logo) + '" alt=""><div class="hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + (sc.eiin ? ' &nbsp;|&nbsp; EIIN: ' + N(esc(sc.eiin), lang) : '') + '</p></div></div>' +
+      '<div class="rt-ct-meta"><span>' + T.serial + ': <b>' + N(esc(c.serial || '—'), lang === 'en' ? 'en' : 'bn') + '</b></span><span>' + T.date + ': <b>' + N(esc(c.issueDate || ''), lang) + '</b></span></div>' +
+      '<div class="rt-titlewrap"><div class="rt-title">' + title + '</div></div>' +
+      '<div class="rt-ct-body">' + body + '</div>' +
+      '<div class="rt-sigs rt-ct-sigs"><div><i></i><span>' + T.ct + '</span></div><div><i></i><span>' + T.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
+      '<div class="rt-ct-note">' + T.note + '</div></div></div>';
+  }
+
   R.TemplateLib = {
-    defaults: defaults, sample: sample, render: render, renderShort: renderShort, scaled: scaled, fit: fit,
+    defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, scaled: scaled, fit: fit,
     print: doPrint, pdf: makePdf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
   };
 })();

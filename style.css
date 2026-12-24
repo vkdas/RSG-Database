@@ -285,6 +285,29 @@ table.dt input.mk{width:84px;padding:7px;min-height:40px;border:1.5px solid #d5d
 
 /* প্রিন্ট */
 #rsg-print{display:none}
+
+/* প্রশংসাপত্র / ছাড়পত্র */
+.rt-cert .rt-in{padding:14mm 15mm;gap:8px}
+.rt-cert .rt-sh-head img{width:22mm;height:22mm}.rt-cert .rt-sh-head h1{font-size:30px}.rt-cert .rt-sh-head p{font-size:14px}
+.rt-ct-meta{display:flex;justify-content:space-between;font-size:15px;margin-top:6px}
+.rt-cert .rt-title{font-size:28px;padding:6px 40px;margin:4px auto}.rt-cert .rt-title small{font-size:15px;font-weight:500}
+.rt-cert{color:#111}.rt-cert .rt-sh-head h1{color:var(--p)}
+.rt-ct-body{flex:1;font-size:20px;line-height:2.1;text-align:justify;padding:6px 4px}
+.rt-ct-body p{margin:0 0 14px}
+.rt-fill{border-bottom:1px dotted var(--ink,#111);padding:0 3px}
+.rt-ct-tbl{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:16.5px;line-height:1.5}
+.rt-ct-tbl th,.rt-ct-tbl td{border:1px solid var(--p);padding:6px 10px;text-align:left;vertical-align:top}
+.rt-ct-tbl th{width:36%;background:var(--s2,#f1f5f9);font-weight:600}
+.rt-ct-sigs{padding-top:6mm;margin-top:0}
+.rt-ct-tc .rt-in{padding:9mm 12mm;gap:4px}
+.rt-ct-tc .rt-sh-head img{width:18mm;height:18mm}.rt-ct-tc .rt-sh-head h1{font-size:26px}
+.rt-ct-tc .rt-title{font-size:24px;padding:3px 30px}
+.rt-ct-en:not(.rt-ct-tc) .rt-ct-body{font-size:18px;line-height:1.95}
+.rt-ct-tc .rt-ct-body{font-size:15.5px;line-height:1.6;padding:2px 2px}.rt-ct-tc .rt-ct-body p{margin:0 0 6px}
+.rt-ct-tc .rt-ct-tbl{font-size:14.5px;line-height:1.35;margin:4px 0 8px}.rt-ct-tc .rt-ct-tbl th,.rt-ct-tc .rt-ct-tbl td{padding:3px 8px}
+.rt-ct-tc .rt-ct-sigs{padding-top:0}
+.rt-ct-note{text-align:center;font-size:11px;color:#667085;margin-top:8px}
+
 @media print{
  @page{size:A4;margin:0}
  @page land{size:A4 landscape;margin:0}

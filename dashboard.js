@@ -13,6 +13,7 @@
       p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
       sh_btn: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল (বোর্ড)', sh_title: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল', sh_sort: 'সাজানো', sh_roll: 'রোল অনুযায়ী', sh_merit: 'মেধাক্রম অনুযায়ী', sh_orient: 'পৃষ্ঠার দিক', sh_land: 'আড়াআড়ি (Landscape)', sh_port: 'লম্বালম্বি (Portrait)', sh_detail: 'কী কী দেখাবে', sh_marks: 'বিষয়ভিত্তিক নম্বরসহ', sh_summary: 'শুধু মোট নম্বর, GPA ও ফলাফল', sh_date: 'প্রকাশের তারিখ (ঐচ্ছিক)', sh_prev: 'প্রিভিউ', sh_pages: 'পৃষ্ঠা', sh_print: 'প্রিন্ট', sh_pdf: 'PDF ডাউনলোড', sh_close: 'বন্ধ করুন',
       m_promote: 'পরের শ্রেণিতে উত্তীর্ণ (নতুন বছর)', pr_intro: 'বার্ষিক পরীক্ষার মেধাক্রম অনুযায়ী শিক্ষার্থীদের পরের শ্রেণিতে তুলুন ও নতুন রোল দিন। পুরোনো বছরের ফলাফল, নম্বর ও প্রিন্ট অক্ষত থাকবে। আগে ওই পরীক্ষার রেজাল্ট সংরক্ষণ করা থাকতে হবে।', pr_from: 'যে শ্রেণি থেকে', pr_exam: 'বার্ষিক পরীক্ষা (মেধাক্রমের ভিত্তি)', pr_year: 'নতুন শিক্ষাবর্ষ', pr_load: 'তালিকা দেখুন', pr_merit: 'মেধা', pr_res: 'ফল', pr_pass: 'পাস', pr_fail: 'ফেল', pr_nores: 'রেজাল্ট নেই', pr_action: 'কী হবে', pr_up: 'উত্তীর্ণ → ', pr_stay: 'একই শ্রেণিতে থাকবে', pr_leave: 'পাস করে বেরিয়েছে', pr_newroll: 'নতুন রোল', pr_oldroll: 'পুরোনো রোল', pr_auto: 'মেধাক্রমে রোল সাজান', pr_apply: 'নিশ্চিত করে উত্তীর্ণ করুন', pr_sure: 'এটি নিশ্চিত করলে শিক্ষার্থীদের শ্রেণি ও রোল বদলে যাবে। পুরোনো বছরের ফলাফল অক্ষত থাকবে। এগিয়ে যাবেন?', pr_done: 'সম্পন্ন', pr_empty: 'এই শ্রেণিতে উত্তীর্ণ করার মতো শিক্ষার্থী নেই (সবাই আগেই নতুন বছরে চলে গেছে বা তালিকা ফাঁকা)।', pr_tip: 'টিপস: নিচের শ্রেণি থেকে ওপরের শ্রেণির দিকে এগোলে নতুন রোলে মেধাক্রম আগে পাবে। শেষ শ্রেণির পাসকরারা "বেরিয়ে গেছে" হিসেবে থাকবে, মুছে যাবে না।', cp_btn: 'নতুন বছরের জন্য কপি', cp_title: 'নতুন বছরের পরীক্ষা (বিষয়সহ কপি)', cp_done: 'পরীক্ষা ও বিষয় কপি হয়েছে',
+      m_certs: 'প্রশংসাপত্র ও ছাড়পত্র', ce_ts: 'প্রশংসাপত্র', ce_tc: 'ছাড়পত্র', ce_new_ts: 'নতুন প্রশংসাপত্র', ce_new_tc: 'নতুন ছাড়পত্র', ce_intro: 'পঞ্চম শ্রেণি শেষে বা অন্য স্কুলে যাওয়ার সময় শিক্ষার্থীকে প্রশংসাপত্র/ছাড়পত্র দিন। প্রতিটির সিরিয়াল নম্বর নিজে থেকে বসে এবং তালিকা থেকে যেকোনো সময় আবার প্রিন্ট করা যায়।', ce_serial: 'সিরিয়াল', ce_type: 'ধরন', ce_date: 'ইস্যুর তারিখ', ce_view: 'দেখুন / প্রিন্ট', ce_class: 'শ্রেণি', ce_student: 'শিক্ষার্থী', ce_lang: 'সনদের ভাষা', ce_father: 'পিতা / অভিভাবকের নাম', ce_mother: 'মাতার নাম', ce_dob: 'জন্ম তারিখ (যেমন ১২/০৩/২০১৪)', ce_addr: 'ঠিকানা', ce_conduct: 'আচরণ ও চরিত্র', ce_remarks: 'মন্তব্য (ঐচ্ছিক)', ce_exam: 'যে পরীক্ষার ফল উল্লেখ হবে', ce_noexam: '— ফল ছাড়া —', ce_reason: 'বিদ্যালয় ত্যাগের কারণ', ce_leave: 'ত্যাগের তারিখ', ce_to: 'যে বিদ্যালয়ে ভর্তি হবে (ঐচ্ছিক)', ce_dues: 'বিদ্যালয়ের পাওনা', ce_dues_y: 'সব পরিশোধিত', ce_dues_n: 'বকেয়া আছে', ce_markleft: 'শিক্ষার্থীকে বিদ্যালয় ত্যাগী হিসেবে চিহ্নিত করুন (ক্লাসের তালিকা থেকে সরে যাবে, পুরোনো ফল অক্ষত থাকবে)', ce_issue: 'ইস্যু করুন', ce_issued: 'ইস্যু হয়েছে', ce_empty: 'এখনো কোনো সনদ ইস্যু হয়নি', ce_nostu: 'এই শ্রেণিতে শিক্ষার্থী নেই', ce_print: 'প্রিন্ট', ce_pdf: 'PDF ডাউনলোড', ce_void: 'বাতিল', ce_voided: 'বাতিলকৃত', ce_delnote: 'ভুল হলে "বাতিল" করে নতুন করে ইস্যু করুন; বাতিল সিরিয়াল আর ব্যবহার হয় না। ছাড়পত্রে "ত্যাগী" চিহ্নিত শিক্ষার্থী ফিরিয়ে আনতে শিক্ষার্থী পাতার "বেরিয়ে গেছে" তালিকা ব্যবহার করুন।', st_active: 'বর্তমান', st_left: 'বিদ্যালয় ত্যাগী', st_restore: 'ফিরিয়ে আনুন',
       lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
       s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
       sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
@@ -31,6 +32,7 @@
       p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
       sh_btn: 'Class-wise Short Result (Notice Board)', sh_title: 'Class-wise Short Result', sh_sort: 'Order', sh_roll: 'By roll', sh_merit: 'By merit position', sh_orient: 'Page orientation', sh_land: 'Landscape', sh_port: 'Portrait', sh_detail: 'Contents', sh_marks: 'With subject-wise marks', sh_summary: 'Total, GPA and result only', sh_date: 'Date of publication (optional)', sh_prev: 'Preview', sh_pages: 'pages', sh_print: 'Print', sh_pdf: 'Download PDF', sh_close: 'Close',
       m_promote: 'Promote to Next Class (New Year)', pr_intro: 'Move students to the next class by annual-exam merit and give them new rolls. Old-year results, marks and prints stay intact. Results for that exam must be saved first.', pr_from: 'From class', pr_exam: 'Annual exam (merit basis)', pr_year: 'New academic year', pr_load: 'Show list', pr_merit: 'Merit', pr_res: 'Result', pr_pass: 'Pass', pr_fail: 'Fail', pr_nores: 'No result', pr_action: 'Action', pr_up: 'Promote to ', pr_stay: 'Stay in same class', pr_leave: 'Passed out', pr_newroll: 'New roll', pr_oldroll: 'Old roll', pr_auto: 'Assign rolls by merit', pr_apply: 'Confirm & promote', pr_sure: 'This will change the students\' class and roll. Old-year results stay intact. Continue?', pr_done: 'Done', pr_empty: 'No students left to promote in this class.', pr_tip: 'Tip: going from the lowest class upward gives promoted students the first rolls. Top-class pass-outs are kept as "left", not deleted.', cp_btn: 'Copy for new year', cp_title: 'New-year exam (copies subjects)', cp_done: 'Exam and subjects copied',
+      m_certs: 'Testimonials & Transfer Certificates', ce_ts: 'Testimonial', ce_tc: 'Transfer Certificate', ce_new_ts: 'New Testimonial', ce_new_tc: 'New Transfer Certificate', ce_intro: 'Issue a testimonial (e.g. after Class 5) or a transfer certificate when a student leaves. Serial numbers are automatic and any certificate can be reprinted from the list.', ce_serial: 'Serial', ce_type: 'Type', ce_date: 'Issue date', ce_view: 'View / Print', ce_class: 'Class', ce_student: 'Student', ce_lang: 'Certificate language', ce_father: 'Father / Guardian', ce_mother: 'Mother', ce_dob: 'Date of birth (e.g. 12/03/2014)', ce_addr: 'Address', ce_conduct: 'Conduct & character', ce_remarks: 'Remarks (optional)', ce_exam: 'Exam whose result to mention', ce_noexam: '— without result —', ce_reason: 'Reason for leaving', ce_leave: 'Date of leaving', ce_to: 'Admitted to (optional)', ce_dues: 'School dues', ce_dues_y: 'All cleared', ce_dues_n: 'Dues pending', ce_markleft: 'Mark student as left (removed from class lists; old results stay intact)', ce_issue: 'Issue', ce_issued: 'Issued', ce_empty: 'No certificate issued yet', ce_nostu: 'No students in this class', ce_print: 'Print', ce_pdf: 'Download PDF', ce_void: 'Void', ce_voided: 'Void', ce_delnote: 'If there is a mistake, void it and issue a new one; voided serials are never reused. To bring back a student marked as left, use the "Left" list on the Students page.', st_active: 'Current', st_left: 'Left school', st_restore: 'Restore',
       lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
       s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
       sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
@@ -44,7 +46,7 @@
   var t = function (k) { return R.t(k); };
 
   var B = null, cur = 'home', root = null;
-  var MENU = ['home', 'profile', 'lang', 'classes', 'students', 'exams', 'subjects', 'marks', 'results', 'promote', 'templates', 'grading', 'sub', 'pass'];
+  var MENU = ['home', 'profile', 'lang', 'classes', 'students', 'exams', 'subjects', 'marks', 'results', 'promote', 'certs', 'templates', 'grading', 'sub', 'pass'];
 
   function start(el, section) {
     root = el;
@@ -182,15 +184,21 @@
   SEC.students = function (box) {
     if (!B.classes.length) return needSetup(box, t('m_classes') + ' →');
     var list = [];
-    box.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="fc" class="fld">' + opts(B.classes, '', t('all')) + '</select><input id="q" placeholder="' + t('search') + '"><button class="btn" id="add">+ ' + t('add') + '</button></div><div id="tb"></div>';
-    $$('#fc,#q', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit'; });
+    box.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="fc" class="fld">' + opts(B.classes, '', t('all')) + '</select><select id="fl"><option value="">' + t('st_active') + '</option><option value="1">' + t('st_left') + '</option></select><input id="q" placeholder="' + t('search') + '"><button class="btn" id="add">+ ' + t('add') + '</button></div><div id="tb"></div>';
+    $$('#fc,#fl,#q', box).forEach(function (x) { x.style.cssText = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit'; });
     function load() {
-      R.api('listStudents', { classId: $('#fc', box).value, q: $('#q', box).value }, 'school').then(function (l) { list = l; draw(); });
+      R.api('listStudents', { classId: $('#fc', box).value, q: $('#q', box).value, left: !!$('#fl', box).value }, 'school').then(function (l) { list = l; draw(); });
     }
     function draw() {
       $('#tb', box).innerHTML = table(['', t('name'), t('cls'), t('s_sec'), t('s_roll'), t('year'), t('act')], list.map(function (s) {
         return '<tr><td>' + (s.photo ? '<img class="imgprev" style="margin:0;width:40px;height:48px" src="' + esc(s.photo) + '">' : '') + '</td><td>' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</td><td>' + esc(clsName(s.classId)) + '</td><td>' + esc(s.section) + '</td><td>' + TL.N(s.roll, R.lang) + '</td><td>' + TL.N(s.year, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + s.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + s.id + '">' + t('del') + '</button></td></tr>';
       }).join(''));
+      if ($('#fl', box).value) $$('#tb tbody tr', box).forEach(function (tr, i) {
+        var td = tr.lastElementChild, id = list[i] && list[i].id; if (!id) return;
+        var rb = document.createElement('button'); rb.className = 'btn sm ok'; rb.textContent = t('st_restore');
+        rb.onclick = function () { R.run(R.api('restoreStudent', { id: id }, 'school'), t('ok_saved')).then(function () { reload().then(load); }); };
+        td.appendChild(rb);
+      });
       $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(list.filter(function (s) { return s.id === b.getAttribute('data-e'); })[0]); }; });
       $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteStudent', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { reload().then(load); }); }); }; });
     }
@@ -205,7 +213,7 @@
         function (d) { d.id = s.id || ''; return R.run(R.api('saveStudent', d, 'school'), t('ok_saved')).then(function () { return reload().then(load); }); });
     }
     $('#add', box).onclick = function () { form(null); };
-    $('#fc', box).onchange = load; $('#q', box).oninput = (function () { var h; return function () { clearTimeout(h); h = setTimeout(load, 350); }; })();
+    $('#fc', box).onchange = load; $('#fl', box).onchange = load; $('#q', box).oninput = (function () { var h; return function () { clearTimeout(h); h = setTimeout(load, 350); }; })();
     load();
   };
 
@@ -285,6 +293,78 @@
         });
       };
     }
+  };
+
+  /* ---------- প্রশংসাপত্র ও ছাড়পত্র ---------- */
+  var tplCache = null;
+  function schoolCfg() {
+    return (tplCache ? Promise.resolve(tplCache) : R.getTemplates().then(function (l) { tplCache = l; return l; })).then(function (l) {
+      var x = l.filter(function (y) { return y.id === B.school.templateId; })[0] || l[0];
+      return x ? x.config : TL.defaults()[0].config;
+    });
+  }
+  function today() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+  function showCert(c) {
+    schoolCfg().then(function (cfg) {
+      var html = TL.renderCert(cfg, B.school, c, R.lang);
+      var m = R.modal('<h3>' + t(c.type === 'TC' ? 'ce_tc' : 'ce_ts') + ' — ' + esc(c.serial) + '</h3><div class="row" style="margin-bottom:10px"><button class="btn ok" id="cp">' + t('ce_print') + '</button><button class="btn" id="cd">' + t('ce_pdf') + '</button><button class="btn sec" data-close>' + t('sh_close') + '</button><span id="cn" style="color:#64748b"></span></div>' + TL.scaled(html), true);
+      TL.loadFonts(); setTimeout(function () { TL.fit(m.el); }, 30);
+      $('#cp', m.el).onclick = function () { TL.print(html); };
+      $('#cd', m.el).onclick = function () {
+        TL.pdf([html], safeName(c.serial + '-' + (c.data.nameEn || c.data.nameBn)) + '.pdf', function () { }).then(function () { }, function (e) { R.toast(e.message, 'no'); });
+      };
+    });
+  }
+  SEC.certs = function (box) {
+    if (!B.classes.length) return needSetup(box, t('m_classes') + ' →');
+    box.innerHTML = '<p>' + t('ce_intro') + '</p><div class="row" style="margin-bottom:12px"><button class="btn" id="nts">+ ' + t('ce_new_ts') + '</button><button class="btn sec" id="ntc">+ ' + t('ce_new_tc') + '</button></div><div id="tb"></div><p style="color:#64748b;font-size:14px">' + t('ce_delnote') + '</p>';
+    var list = [];
+    function load() { R.api('listCerts', {}, 'school').then(function (l) { list = l; draw(); }); }
+    function draw() {
+      if (!list.length) { $('#tb', box).innerHTML = '<div class="alert">' + t('ce_empty') + '</div>'; return; }
+      $('#tb', box).innerHTML = table([t('ce_serial'), t('ce_type'), t('name'), t('cls'), t('ce_date'), t('act')], list.map(function (c) {
+        return '<tr><td>' + esc(c.serial) + '</td><td><span class="badge ' + (c.data.void ? 'no' : (c.type === 'TC' ? 'wait' : 'ok')) + '">' + (c.data.void ? t('ce_voided') : t(c.type === 'TC' ? 'ce_tc' : 'ce_ts')) + '</span></td><td>' + esc(R.lang === 'en' ? c.data.nameEn : c.data.nameBn) + '</td><td>' + esc(c.data.className) + '</td><td>' + esc(c.issueDate) + '</td><td class="row">' + (c.data.void ? '' : '<button class="btn sm" data-v="' + c.id + '">' + t('ce_view') + '</button><button class="btn sm no" data-x="' + c.id + '">' + t('ce_void') + '</button>') + '</td></tr>';
+      }).join(''));
+      $$('[data-v]', box).forEach(function (b) { b.onclick = function () { showCert(list.filter(function (c) { return c.id === b.getAttribute('data-v'); })[0]); }; });
+      $$('[data-x]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteCert', { id: b.getAttribute('data-x') }, 'school'), t('ok_saved')).then(load); }); }; });
+    }
+    function form(type) {
+      var isTC = type === 'TC', studs = [];
+      var annual = B.exams.length ? B.exams[B.exams.length - 1].id : '';
+      var m = ask(t(isTC ? 'ce_new_tc' : 'ce_new_ts'),
+        fld(t('ce_class'), '<select id="fcl" required>' + opts(B.classes, B.classes[B.classes.length - 1].id) + '</select>') +
+        fld(t('ce_student'), '<select name="studentId" id="fst" required></select>') +
+        fld(t('ce_lang'), '<select name="lang"><option value="bn"' + (R.lang === 'bn' ? ' selected' : '') + '>বাংলা</option><option value="en"' + (R.lang === 'en' ? ' selected' : '') + '>English</option></select>') +
+        fld(t('ce_date'), '<input name="issueDate" required value="' + today() + '">') +
+        fld(t('ce_father'), '<input name="father" id="ffa">') + fld(t('ce_mother'), '<input name="mother">') +
+        fld(t('ce_dob'), '<input name="dob">') + fld(t('ce_addr'), '<input name="village">') +
+        fld(t('ce_conduct'), '<input name="conduct" value="' + (R.lang === 'en' ? 'Good' : 'ভালো') + '">') +
+        (isTC ?
+          fld(t('ce_reason'), '<input name="reason" required>') + fld(t('ce_leave'), '<input name="leaveDate" value="' + today() + '">') + fld(t('ce_to'), '<input name="admittedTo">') +
+          fld(t('ce_dues'), '<select name="duesSel"><option value="Y">' + t('ce_dues_y') + '</option><option value="N">' + t('ce_dues_n') + '</option></select>')
+          : fld(t('ce_exam'), '<select name="examId">' + opts(B.exams, annual, t('ce_noexam')) + '</select>')) +
+        fld(t('ce_remarks'), '<input name="remarks">', true) +
+        (isTC ? '<div class="fld full"><label><input type="checkbox" name="leave" checked> ' + t('ce_markleft') + '</label></div>' : ''),
+        function (d) {
+          if (!d.studentId) { R.toast(t('ce_nostu'), 'no'); return Promise.reject(); }
+          var fields = { father: d.father, mother: d.mother, dob: d.dob, village: d.village, conduct: d.conduct, remarks: d.remarks, reason: d.reason, leaveDate: d.leaveDate, admittedTo: d.admittedTo, dues: d.duesSel };
+          return R.api('issueCert', { type: type, studentId: d.studentId, lang: d.lang, issueDate: d.issueDate, examId: d.examId || '', leave: !!d.leave, fields: fields }, 'school').then(function (c) {
+            R.toast(t('ce_issued') + ': ' + c.serial, 'ok'); load(); setTimeout(function () { showCert(c); }, 200);
+          });
+        }, true);
+      function loadStud() {
+        R.api('listStudents', { classId: $('#fcl', m.el).value }, 'school').then(function (l) {
+          studs = l;
+          $('#fst', m.el).innerHTML = l.length ? l.map(function (s) { return '<option value="' + esc(s.id) + '">' + TL.N(s.roll, R.lang) + ' — ' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</option>'; }).join('') : '<option value="">' + t('ce_nostu') + '</option>';
+          fill();
+        });
+      }
+      function fill() { var s = studs.filter(function (x) { return x.id === $('#fst', m.el).value; })[0]; $('#ffa', m.el).value = s ? (s.guardian || '') : ''; }
+      $('#fcl', m.el).onchange = loadStud; $('#fst', m.el).onchange = fill; loadStud();
+    }
+    $('#nts', box).onclick = function () { form('TS'); };
+    $('#ntc', box).onclick = function () { form('TC'); };
+    load();
   };
 
   /* ---------- বিষয় ---------- */
