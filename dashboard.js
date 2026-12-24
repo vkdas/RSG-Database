@@ -256,7 +256,7 @@
     guessYear(); $('#pe', box).onchange = guessYear;
     var D = null;
     $('#pl', box).onclick = function () {
-      R.api('promotePreview', { fromClassId: $('#pf', box).value, examId: $('#pe', box).value, newYear: $('#py', box).value.trim() }, 'school').then(function (d) { D = d; draw(); }, function () { });
+      R.run(R.api('promotePreview', { fromClassId: $('#pf', box).value, examId: $('#pe', box).value, newYear: $('#py', box).value.trim() }, 'school')).then(function (d) { D = d; draw(); }, function () { });
     };
     function defAct(s) { return s.passed ? (D.next ? 'promote' : 'leave') : 'stay'; }
     function actOpts(s) {
@@ -319,7 +319,7 @@
     if (!B.classes.length) return needSetup(box, t('m_classes') + ' →');
     box.innerHTML = '<p>' + t('ce_intro') + '</p><div class="row" style="margin-bottom:12px"><button class="btn" id="nts">+ ' + t('ce_new_ts') + '</button><button class="btn sec" id="ntc">+ ' + t('ce_new_tc') + '</button></div><div id="tb"></div><p style="color:#64748b;font-size:14px">' + t('ce_delnote') + '</p>';
     var list = [];
-    function load() { R.api('listCerts', {}, 'school').then(function (l) { list = l; draw(); }); }
+    function load() { R.run(R.api('listCerts', {}, 'school')).then(function (l) { list = l; draw(); }, function () { }); }
     function draw() {
       if (!list.length) { $('#tb', box).innerHTML = '<div class="alert">' + t('ce_empty') + '</div>'; return; }
       $('#tb', box).innerHTML = table([t('ce_serial'), t('ce_type'), t('name'), t('cls'), t('ce_date'), t('act')], list.map(function (c) {
@@ -348,12 +348,12 @@
         function (d) {
           if (!d.studentId) { R.toast(t('ce_nostu'), 'no'); return Promise.reject(); }
           var fields = { father: d.father, mother: d.mother, dob: d.dob, village: d.village, conduct: d.conduct, remarks: d.remarks, reason: d.reason, leaveDate: d.leaveDate, admittedTo: d.admittedTo, dues: d.duesSel };
-          return R.api('issueCert', { type: type, studentId: d.studentId, lang: d.lang, issueDate: d.issueDate, examId: d.examId || '', leave: !!d.leave, fields: fields }, 'school').then(function (c) {
+          return R.run(R.api('issueCert', { type: type, studentId: d.studentId, lang: d.lang, issueDate: d.issueDate, examId: d.examId || '', leave: !!d.leave, fields: fields }, 'school')).then(function (c) {
             R.toast(t('ce_issued') + ': ' + c.serial, 'ok'); load(); setTimeout(function () { showCert(c); }, 200);
           });
         }, true);
       function loadStud() {
-        R.api('listStudents', { classId: $('#fcl', m.el).value }, 'school').then(function (l) {
+        R.run(R.api('listStudents', { classId: $('#fcl', m.el).value }, 'school')).then(function (l) {
           studs = l;
           $('#fst', m.el).innerHTML = l.length ? l.map(function (s) { return '<option value="' + esc(s.id) + '">' + TL.N(s.roll, R.lang) + ' — ' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</option>'; }).join('') : '<option value="">' + t('ce_nostu') + '</option>';
           fill();
