@@ -12,6 +12,7 @@
       sub_warn: 'আপনার সাবস্ক্রিপশন সক্রিয় নেই। নম্বর এন্ট্রি ও নতুন রেজাল্ট তৈরি বন্ধ; আগের সংরক্ষিত রেজাল্ট দেখা/প্রিন্ট করা যাবে।',
       p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
       sh_btn: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল (বোর্ড)', sh_title: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল', sh_sort: 'সাজানো', sh_roll: 'রোল অনুযায়ী', sh_merit: 'মেধাক্রম অনুযায়ী', sh_orient: 'পৃষ্ঠার দিক', sh_land: 'আড়াআড়ি (Landscape)', sh_port: 'লম্বালম্বি (Portrait)', sh_detail: 'কী কী দেখাবে', sh_marks: 'বিষয়ভিত্তিক নম্বরসহ', sh_summary: 'শুধু মোট নম্বর, GPA ও ফলাফল', sh_date: 'প্রকাশের তারিখ (ঐচ্ছিক)', sh_prev: 'প্রিভিউ', sh_pages: 'পৃষ্ঠা', sh_print: 'প্রিন্ট', sh_pdf: 'PDF ডাউনলোড', sh_close: 'বন্ধ করুন',
+      m_promote: 'পরের শ্রেণিতে উত্তীর্ণ (নতুন বছর)', pr_intro: 'বার্ষিক পরীক্ষার মেধাক্রম অনুযায়ী শিক্ষার্থীদের পরের শ্রেণিতে তুলুন ও নতুন রোল দিন। পুরোনো বছরের ফলাফল, নম্বর ও প্রিন্ট অক্ষত থাকবে। আগে ওই পরীক্ষার রেজাল্ট সংরক্ষণ করা থাকতে হবে।', pr_from: 'যে শ্রেণি থেকে', pr_exam: 'বার্ষিক পরীক্ষা (মেধাক্রমের ভিত্তি)', pr_year: 'নতুন শিক্ষাবর্ষ', pr_load: 'তালিকা দেখুন', pr_merit: 'মেধা', pr_res: 'ফল', pr_pass: 'পাস', pr_fail: 'ফেল', pr_nores: 'রেজাল্ট নেই', pr_action: 'কী হবে', pr_up: 'উত্তীর্ণ → ', pr_stay: 'একই শ্রেণিতে থাকবে', pr_leave: 'পাস করে বেরিয়েছে', pr_newroll: 'নতুন রোল', pr_oldroll: 'পুরোনো রোল', pr_auto: 'মেধাক্রমে রোল সাজান', pr_apply: 'নিশ্চিত করে উত্তীর্ণ করুন', pr_sure: 'এটি নিশ্চিত করলে শিক্ষার্থীদের শ্রেণি ও রোল বদলে যাবে। পুরোনো বছরের ফলাফল অক্ষত থাকবে। এগিয়ে যাবেন?', pr_done: 'সম্পন্ন', pr_empty: 'এই শ্রেণিতে উত্তীর্ণ করার মতো শিক্ষার্থী নেই (সবাই আগেই নতুন বছরে চলে গেছে বা তালিকা ফাঁকা)।', pr_tip: 'টিপস: নিচের শ্রেণি থেকে ওপরের শ্রেণির দিকে এগোলে নতুন রোলে মেধাক্রম আগে পাবে। শেষ শ্রেণির পাসকরারা "বেরিয়ে গেছে" হিসেবে থাকবে, মুছে যাবে না।', cp_btn: 'নতুন বছরের জন্য কপি', cp_title: 'নতুন বছরের পরীক্ষা (বিষয়সহ কপি)', cp_done: 'পরীক্ষা ও বিষয় কপি হয়েছে',
       lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
       s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
       sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
@@ -29,6 +30,7 @@
       sub_warn: 'Your subscription is not active. Marks entry and new results are disabled; previously saved results can still be viewed and printed.',
       p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
       sh_btn: 'Class-wise Short Result (Notice Board)', sh_title: 'Class-wise Short Result', sh_sort: 'Order', sh_roll: 'By roll', sh_merit: 'By merit position', sh_orient: 'Page orientation', sh_land: 'Landscape', sh_port: 'Portrait', sh_detail: 'Contents', sh_marks: 'With subject-wise marks', sh_summary: 'Total, GPA and result only', sh_date: 'Date of publication (optional)', sh_prev: 'Preview', sh_pages: 'pages', sh_print: 'Print', sh_pdf: 'Download PDF', sh_close: 'Close',
+      m_promote: 'Promote to Next Class (New Year)', pr_intro: 'Move students to the next class by annual-exam merit and give them new rolls. Old-year results, marks and prints stay intact. Results for that exam must be saved first.', pr_from: 'From class', pr_exam: 'Annual exam (merit basis)', pr_year: 'New academic year', pr_load: 'Show list', pr_merit: 'Merit', pr_res: 'Result', pr_pass: 'Pass', pr_fail: 'Fail', pr_nores: 'No result', pr_action: 'Action', pr_up: 'Promote to ', pr_stay: 'Stay in same class', pr_leave: 'Passed out', pr_newroll: 'New roll', pr_oldroll: 'Old roll', pr_auto: 'Assign rolls by merit', pr_apply: 'Confirm & promote', pr_sure: 'This will change the students\' class and roll. Old-year results stay intact. Continue?', pr_done: 'Done', pr_empty: 'No students left to promote in this class.', pr_tip: 'Tip: going from the lowest class upward gives promoted students the first rolls. Top-class pass-outs are kept as "left", not deleted.', cp_btn: 'Copy for new year', cp_title: 'New-year exam (copies subjects)', cp_done: 'Exam and subjects copied',
       lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
       s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
       sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
@@ -42,7 +44,7 @@
   var t = function (k) { return R.t(k); };
 
   var B = null, cur = 'home', root = null;
-  var MENU = ['home', 'profile', 'lang', 'classes', 'students', 'exams', 'subjects', 'marks', 'results', 'templates', 'grading', 'sub', 'pass'];
+  var MENU = ['home', 'profile', 'lang', 'classes', 'students', 'exams', 'subjects', 'marks', 'results', 'promote', 'templates', 'grading', 'sub', 'pass'];
 
   function start(el, section) {
     root = el;
@@ -212,11 +214,18 @@
   SEC.exams = function (box) {
     function draw() {
       box.innerHTML = '<p><button class="btn" id="add">+ ' + t('add') + '</button></p>' + table([t('exam'), t('year'), t('act')], B.exams.map(function (e) {
-        return '<tr><td>' + esc(e.name) + '</td><td>' + TL.N(e.year, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + e.id + '">' + t('edit') + '</button><button class="btn sm no" data-d="' + e.id + '">' + t('del') + '</button></td></tr>';
+        return '<tr><td>' + esc(e.name) + '</td><td>' + TL.N(e.year, R.lang) + '</td><td class="row"><button class="btn sm sec" data-e="' + e.id + '">' + t('edit') + '</button><button class="btn sm" data-cp="' + e.id + '">' + t('cp_btn') + '</button><button class="btn sm no" data-d="' + e.id + '">' + t('del') + '</button></td></tr>';
       }).join(''));
+      $$('[data-cp]', box).forEach(function (b) { b.onclick = function () { copyForm(B.exams.filter(function (c) { return c.id === b.getAttribute('data-cp'); })[0]); }; });
       $('#add', box).onclick = function () { form(null); };
       $$('[data-e]', box).forEach(function (b) { b.onclick = function () { form(B.exams.filter(function (c) { return c.id === b.getAttribute('data-e'); })[0]); }; });
       $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteExam', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { return reload(draw); }); }); }; });
+    }
+    function copyForm(e) {
+      var ny = /^\d{4}$/.test(e.year) ? String(+e.year + 1) : year();
+      ask(t('cp_title'), fld(t('exam'), '<input name="name" required value="' + esc(e.name) + '">') + fld(t('year'), '<input name="year" required value="' + esc(ny) + '">'), function (d) {
+        d.fromExamId = e.id; return R.run(R.api('copyExam', d, 'school'), t('cp_done')).then(function () { return reload(draw); });
+      });
     }
     function form(e) {
       ask(t('m_exams'), fld(t('exam'), '<input name="name" list="dl" required value="' + esc(e ? e.name : '') + '"><datalist id="dl">' + EXAMS[R.lang].concat(EXAMS[R.lang === 'bn' ? 'en' : 'bn']).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') + fld(t('year'), '<input name="year" required value="' + esc(e ? e.year : year()) + '">'), function (d) {
@@ -224,6 +233,58 @@
       });
     }
     draw();
+  };
+
+  /* ---------- নতুন বছরে উত্তীর্ণ ---------- */
+  SEC.promote = function (box) {
+    if (!B.classes.length || !B.exams.length) return needSetup(box, t('m_classes') + ' / ' + t('m_exams') + ' →');
+    var lastExam = B.exams[B.exams.length - 1];
+    box.innerHTML = '<p>' + t('pr_intro') + '</p><div class="card"><div class="form cols">' +
+      fld(t('pr_from'), '<select id="pf">' + opts(B.classes, B.classes[0].id) + '</select>') +
+      fld(t('pr_exam'), '<select id="pe">' + opts(B.exams, lastExam.id) + '</select>') +
+      fld(t('pr_year'), '<input id="py" value="">') +
+      '<div class="fld"><label>&nbsp;</label><button class="btn" id="pl">' + t('pr_load') + '</button></div></div></div><p style="color:#64748b;font-size:14px">' + t('pr_tip') + '</p><div id="pb"></div>';
+    function guessYear() { var e = B.exams.filter(function (x) { return x.id === $('#pe', box).value; })[0]; $('#py', box).value = e && /^\d{4}$/.test(e.year) ? String(+e.year + 1) : year(); }
+    guessYear(); $('#pe', box).onchange = guessYear;
+    var D = null;
+    $('#pl', box).onclick = function () {
+      R.api('promotePreview', { fromClassId: $('#pf', box).value, examId: $('#pe', box).value, newYear: $('#py', box).value.trim() }, 'school').then(function (d) { D = d; draw(); }, function () { });
+    };
+    function defAct(s) { return s.passed ? (D.next ? 'promote' : 'leave') : 'stay'; }
+    function actOpts(s) {
+      var a = s.act;
+      return (D.next ? '<option value="promote"' + (a === 'promote' ? ' selected' : '') + '>' + t('pr_up') + esc(D.next.name) + '</option>' : '') +
+        '<option value="stay"' + (a === 'stay' ? ' selected' : '') + '>' + t('pr_stay') + '</option><option value="leave"' + (a === 'leave' ? ' selected' : '') + '>' + t('pr_leave') + '</option>';
+    }
+    function auto() {
+      var n = D.startNext, m = D.startSame;
+      D.students.forEach(function (s) { if (s.act === 'promote') s.newRoll = n++; });
+      D.students.forEach(function (s) { if (s.act === 'stay') s.newRoll = m++; });
+    }
+    function draw() {
+      if (!D.students.length) { $('#pb', box).innerHTML = '<div class="alert">' + t('pr_empty') + '</div>'; return; }
+      D.students.forEach(function (s) { if (!s.act) s.act = defAct(s); });
+      auto();
+      $('#pb', box).innerHTML = '<div class="row" style="margin-bottom:10px"><button class="btn sec" id="pa">' + t('pr_auto') + '</button><span class="sp"></span><button class="btn ok" id="pgo">' + t('pr_apply') + '</button></div>' +
+        table([t('pr_merit'), t('pr_oldroll'), t('name'), t('pr_res'), t('pr_action'), t('pr_newroll')], D.students.map(function (s) {
+          return '<tr data-id="' + s.id + '"><td>' + (s.rank ? TL.N(s.rank, R.lang) : '—') + '</td><td>' + TL.N(s.roll, R.lang) + '</td><td>' + esc(R.lang === 'en' ? s.nameEn : s.nameBn) + '</td><td>' +
+            (s.hasResult ? '<span class="badge ' + (s.passed ? 'ok' : 'no') + '">' + (s.passed ? t('pr_pass') : t('pr_fail')) + '</span> ' + (s.gpa !== null ? TL.N(s.gpa.toFixed(2), R.lang) : '') : '<span class="badge wait">' + t('pr_nores') + '</span>') +
+            '</td><td><select class="pa">' + actOpts(s) + '</select></td><td><input class="mk pr" type="number" min="1" value="' + (s.act === 'leave' ? '' : s.newRoll) + '"' + (s.act === 'leave' ? ' disabled' : '') + '></td></tr>';
+        }).join(''));
+      $$('tr[data-id]', box).forEach(function (tr) {
+        var s = D.students.filter(function (x) { return x.id === tr.getAttribute('data-id'); })[0];
+        $('.pa', tr).onchange = function () { s.act = this.value; draw(); };
+        $('.pr', tr).oninput = function () { s.newRoll = this.value; };
+      });
+      $('#pa', box).onclick = function () { D.students.sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9) || a.roll - b.roll; }); draw(); };
+      $('#pgo', box).onclick = function () {
+        R.confirm(t('pr_sure')).then(function (y) {
+          if (!y) return;
+          var items = D.students.map(function (s) { return { id: s.id, action: s.act, roll: s.act === 'leave' ? 0 : Number(s.newRoll) }; });
+          R.run(R.api('promoteApply', { fromClassId: D.from.id, examId: D.exam.id, newYear: D.newYear, items: items }, 'school'), t('pr_done')).then(function () { D = null; $('#pb', box).innerHTML = '<div class="alert ok">' + t('pr_done') + '</div>'; reload(); });
+        });
+      };
+    }
   };
 
   /* ---------- বিষয় ---------- */

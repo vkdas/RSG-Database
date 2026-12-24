@@ -102,6 +102,8 @@ table.dt{width:100%;border-collapse:collapse}
 table.dt th,table.dt td{padding:10px 14px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
 table.dt tbody tr:hover{background:#fafbff}
 table.dt th{background:#f8f9fd;font-size:13px;color:var(--mut);white-space:nowrap;position:sticky;top:0}
+table.dt select{min-height:40px;padding:6px 8px;border:1.5px solid #d5d9e6;border-radius:10px;font:inherit;background:#fff;max-width:200px}
+table.dt input.pr{width:76px}
 table.dt input.mk{width:84px;padding:7px;min-height:40px;border:1.5px solid #d5d9e6;border-radius:10px;font:inherit}
 .badge{display:inline-block;padding:2px 11px;border-radius:99px;font-size:12px;font-weight:600;background:#e8ebf4}
 .badge.ok{background:#dcfce7;color:var(--ok)}.badge.no{background:#fee2e2;color:var(--no)}.badge.wait{background:#fef3c7;color:#92400e}
