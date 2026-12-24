@@ -173,7 +173,7 @@
   }
   function mount(el, active, body) {
     el.innerHTML = shell(active, body);
-    var b = $('#rsg-burger', el); if (b) b.onclick = function () { $('#rsg-nav', el).classList.toggle('open'); };
+    var b = $('#rsg-burger', el); if (b) b.onclick = function () { var o = $('#rsg-nav', el).classList.toggle('open'); b.textContent = o ? '✕' : '☰'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); };
   }
 
   var P = R.pages = {};
@@ -189,7 +189,7 @@
         ['📄', 'PDF ও প্রিন্ট', 'বাংলা ফন্টসহ নিখুঁত A4 PDF, একসাথে পুরো ক্লাসের।'],
         ['🔒', 'নিরাপদ ডেটা', 'প্রতিটি স্কুলের তথ্য আলাদা; অন্য কেউ দেখতে পায় না।'],
         ['📱', 'মোবাইল-বান্ধব', 'ফোন বা কম্পিউটার — সব জায়গায় কাজ করে।']
-      ].map(function (f) { return '<div class="card"><h3>' + f[0] + ' ' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div>' +
+      ].map(function (f) { return '<div class="card"><h3><span class="ic">' + f[0] + '</span>' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div>' +
       '<h2 class="sec-t">১০ ক্যাটাগরি × ১০ ডিজাইন</h2><div class="grid g5">' + cats.map(function (c) { return '<div class="card" style="text-align:center"><b>' + c.bn + '</b><br><small>' + c.name + ' · ১০টি</small></div>'; }).join('') + '</div>' +
       '<h2 class="sec-t">সাবস্ক্রিপশন</h2><div class="card" style="max-width:420px;margin:auto;text-align:center"><div class="price">৳১০০<small style="font-size:16px;color:#64748b"> / বছর</small></div><p>৩৬৫ দিন · একটি প্রতিষ্ঠান · সব ফিচার</p><p id="slots" style="color:#64748b"></p><a class="btn" href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></div></div>');
     R.api('publicInfo', {}, null, true).then(function (i) { var s = $('#slots', el); if (s) s.textContent = 'এই বছরের জন্য নতুন সাবস্ক্রিপশন বাকি: ' + R.TemplateLib.N(i.slotsLeft, 'bn') + 'টি'; }, function () { });
