@@ -375,7 +375,7 @@
       '<div class="rt-titlewrap"><div class="rt-title">' + title + '</div></div>' +
       '<div class="rt-ct-body">' + body + '</div>' +
       '<div class="rt-sigs rt-ct-sigs"><div><i></i><span>' + T.ct + '</span></div><div><i></i><span>' + T.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
-      '<div class="rt-ct-note">' + T.note + '</div></div></div>';
+      '</div></div>';
   }
 
   R.TemplateLib = {
