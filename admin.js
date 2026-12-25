@@ -80,7 +80,7 @@
       A('adminSchools', { q: $('#q', box).value }).then(function (l) {
         $('#l', box).innerHTML = table(['স্কুল', 'ইউজার', 'মোবাইল', 'EIIN', 'নিবন্ধন', 'সাবস্ক্রিপশন', 'মেয়াদ', 'অ্যাকাউন্ট', 'কাজ'], l.map(function (s) {
           return '<tr><td>' + esc(s.nameBn) + '<br><small>' + esc(s.nameEn) + '</small></td><td>' + esc(s.username) + '</td><td>' + esc(s.mobile) + '</td><td>' + esc(s.eiin) + '</td><td>' + R.fmtDate(s.createdAt) + '</td><td>' + sbadge(s.sub.status) + '</td><td>' + R.fmtDate(s.sub.endDate) + (s.sub.daysLeft ? '<br><small>' + s.sub.daysLeft + ' দিন</small>' : '') + '</td><td>' + sbadge(s.status) + '</td><td class="row">' +
-            '<button class="btn sm" data-x="' + s.id + '">+দিন</button>' +
+            '<button class="btn sm" data-x="' + s.id + '">+দিন</button><button class="btn sm sec" data-pw="' + s.id + '">পাসওয়ার্ড রিসেট</button>' +
             (s.sub.status === 'active' ? '<button class="btn sm sec" data-su="' + s.id + '">বন্ধ</button>' : '<button class="btn sm ok" data-ac="' + s.id + '">চালু</button>') +
             (s.status === 'active' ? '<button class="btn sm no" data-dis="' + s.id + '">নিষ্ক্রিয়</button>' : '<button class="btn sm ok" data-en="' + s.id + '">সক্রিয়</button>') + '</td></tr>';
         }).join(''));
@@ -94,6 +94,14 @@
           });
         }
         sub('data-x', 'extend', 'কত দিন বাড়াবেন?'); sub('data-su', 'suspend'); sub('data-ac', 'activate', 'কত দিনের জন্য চালু করবেন? (স্থগিত থাকলে অবশিষ্ট মেয়াদে ফিরবে)');
+        $$('[data-pw]', box).forEach(function (b) {
+          b.onclick = function () {
+            if (!confirm('এই স্কুলের পাসওয়ার্ড রিসেট করবেন? পুরোনো পাসওয়ার্ড আর কাজ করবে না।')) return;
+            A('adminResetPassword', { schoolId: b.getAttribute('data-pw') }).then(function (r) {
+              R.modal('<h3>পাসওয়ার্ড রিসেট হয়েছে</h3><p>স্কুলকে এই তথ্য জানান। এই পাসওয়ার্ড <b>আর দেখানো হবে না</b>। লগইনের পর স্কুলকে নিজের পাসওয়ার্ড বদলাতে বলা হবে।</p><div class="card" style="font-size:18px"><p>ইউজারনেম: <b>' + esc(r.username) + '</b></p><p>অস্থায়ী পাসওয়ার্ড: <b style="font-family:monospace;font-size:22px;user-select:all">' + esc(r.tempPassword) + '</b></p></div><p><button class="btn" data-close>বন্ধ করুন</button></p>');
+            }, function (e) { R.toast(R.errMsg(e), 'no'); });
+          };
+        });
         $$('[data-dis]', box).forEach(function (b) { b.onclick = function () { if (confirm('এই স্কুলকে নিষ্ক্রিয় করবেন? (ডেটা মুছবে না, লগইন বন্ধ হবে)')) run(A('adminSchoolStatus', { schoolId: b.getAttribute('data-dis'), status: 'disabled' }), 'নিষ্ক্রিয় করা হয়েছে').then(load); }; });
         $$('[data-en]', box).forEach(function (b) { b.onclick = function () { run(A('adminSchoolStatus', { schoolId: b.getAttribute('data-en'), status: 'active' }), 'সক্রিয় করা হয়েছে').then(load); }; });
       });

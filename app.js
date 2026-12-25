@@ -232,11 +232,30 @@
   };
 
   P.login = function (el) {
-    mount(el, 'login', '<div class="wrap"><div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div>');
+    mount(el, 'login', '<div class="wrap"><div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin:14px 0 0"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p><div id="fgbox" style="display:none;margin-top:12px"></div><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div>');
     $('#f', el).onsubmit = function (ev) {
       ev.preventDefault();
       var d = R.formData(ev.target);
       R.api('login', d).then(function (r) { R.setToken(r.token); location.href = R.link('dashboard'); }, function (e) { $('#e', el).innerHTML = '<div class="err">' + esc(R.errMsg(e)) + '</div>'; });
+    };
+    $('#fg', el).onclick = function (ev) {
+      ev.preventDefault();
+      var fb = $('#fgbox', el); fb.style.display = 'block';
+      fb.innerHTML = '<div class="card" style="background:#f8fafc"><h3 style="margin-top:0">পাসওয়ার্ড পুনরুদ্ধার</h3><div id="fe"></div><form class="form" id="f1"><p style="margin:0;color:#64748b;font-size:14px">রেজিস্ট্রেশনের সময় দেওয়া ইমেইল লিখুন। সেই ইমেইলে ৬ অঙ্কের একটি কোড যাবে।</p><div class="fld"><label>ইউজারনেম</label><input name="username" required></div><div class="fld"><label>ইমেইল</label><input name="email" type="email" required></div><button class="btn">কোড পাঠান</button></form></div>';
+      $('#f1', fb).onsubmit = function (e2) {
+        e2.preventDefault();
+        var d1 = R.formData(e2.target);
+        R.api('forgotRequest', d1).then(function () {
+          fb.innerHTML = '<div class="card" style="background:#f8fafc"><h3 style="margin-top:0">নতুন পাসওয়ার্ড দিন</h3><div class="alert ok">ইউজারনেম ও ইমেইল মিললে কোড পাঠানো হয়েছে। ইনবক্স বা স্প্যাম ফোল্ডার দেখুন। কোড না পেলে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</div><div id="fe"></div><form class="form" id="f2"><div class="fld"><label>৬ অঙ্কের কোড</label><input name="code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div><div class="fld"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label><input name="newPassword" type="password" required minlength="8" autocomplete="new-password"></div><button class="btn">পাসওয়ার্ড বদলান</button></form></div>';
+          $('#f2', fb).onsubmit = function (e3) {
+            e3.preventDefault();
+            var d2 = R.formData(e3.target); d2.username = d1.username;
+            R.api('forgotConfirm', d2).then(function () {
+              fb.innerHTML = '<div class="alert ok">পাসওয়ার্ড বদলানো হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।</div>';
+            }, function (er) { $('#fe', fb).innerHTML = '<div class="err">' + esc(R.errMsg(er)) + '</div>'; });
+          };
+        }, function (er) { $('#fe', fb).innerHTML = '<div class="err">' + esc(R.errMsg(er)) + '</div>'; });
+      };
     };
   };
 

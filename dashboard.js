@@ -55,7 +55,7 @@
     R.api('bootstrap', {}, 'school').then(function (b) {
       B = b; R.lang = b.school.lang === 'en' ? 'en' : 'bn';
       var h = (location.hash || '').replace('#/', '');
-      layout(MENU.indexOf(h) >= 0 ? h : section);
+      layout(b.mustChange ? 'pass' : (MENU.indexOf(h) >= 0 ? h : section));
     }, function (e) { R.toast(R.errMsg(e), 'no'); });
   }
   R.pages.dashboard = function (el) { start(el, 'home'); };
@@ -586,7 +586,7 @@
 
   /* ---------- পাসওয়ার্ড ---------- */
   SEC.pass = function (box) {
-    box.innerHTML = '<form class="form card" id="f" style="max-width:420px">' + fld(t('pw_old'), '<input type="password" name="oldPassword" required autocomplete="current-password">') + fld(t('pw_new'), '<input type="password" name="newPassword" required minlength="8" autocomplete="new-password">') + '<button class="btn">' + t('save') + '</button></form>';
-    $('#f', box).onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('changePassword', R.formData(ev.target), 'school'), t('ok_saved')).then(function () { ev.target.reset(); }); };
+    box.innerHTML = (B.mustChange ? '<div class="alert" style="max-width:420px">অ্যাডমিন আপনার পাসওয়ার্ড রিসেট করেছেন। নিরাপত্তার জন্য এখনই নিজের নতুন পাসওয়ার্ড দিন।</div>' : '') + '<form class="form card" id="f" style="max-width:420px">' + fld(t('pw_old'), '<input type="password" name="oldPassword" required autocomplete="current-password">') + fld(t('pw_new'), '<input type="password" name="newPassword" required minlength="8" autocomplete="new-password">') + '<button class="btn">' + t('save') + '</button></form>';
+    $('#f', box).onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('changePassword', R.formData(ev.target), 'school'), t('ok_saved')).then(function () { ev.target.reset(); if (B.mustChange) { B.mustChange = false; SEC.pass(box); } }); };
   };
 })();
