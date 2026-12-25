@@ -47,7 +47,9 @@
   V.stats = function (box) {
     A('adminStats').then(function (s) {
       var c = [['মোট ব্যবহারকারী (স্কুল)', s.totalUsers], ['সক্রিয় সাবস্ক্রিপশন', s.activeSubs], ['মেয়াদ শেষ অ্যাকাউন্ট', s.expired], ['নতুন রেজিস্ট্রেশন (৩০ দিন)', s.newRegs], ['পেমেন্ট অপেক্ষমাণ', s.pending], ['অনুমোদিত পেমেন্ট', s.approved], ['মোট আয় (৳)', s.income], ['এ বছরের নতুন সাবস্ক্রিপশন', s.slotsUsed + ' / ' + s.slotsMax]];
-      box.innerHTML = '<div class="grid g4">' + c.map(function (x) { return '<div class="card stat"><b>' + esc(x[1]) + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>';
+      box.innerHTML = '<div class="grid g4">' + c.map(function (x) { return '<div class="card stat"><b>' + esc(x[1]) + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>' +
+        '<div class="card" style="margin-top:16px;max-width:560px"><h3>প্রারম্ভিক অফার (প্রথম বছর ৳১০০)</h3><p>ব্যবহৃত: <b>' + s.slotsUsed + '</b> / সীমা: <b>' + s.slotsMax + '</b>। এই সংখ্যাই ওয়েবসাইটে "বাকি আছে" হিসেবে দেখায়। সীমা পূর্ণ হলে নতুন স্কুল নিয়মিত মূল্যে (১২ মাস ৳১০০০) সাবস্ক্রিপশন নেবে। সীমা বাড়ালে অফার আবার চালু হয়।</p><div class="row"><input id="ol" type="number" min="0" value="' + s.slotsMax + '" style="max-width:140px"><button class="btn" id="os">সীমা সংরক্ষণ</button></div></div>';
+      $('#os', box).onclick = function () { run(A('adminSetOffer', { limit: $('#ol', box).value }), 'সংরক্ষিত').then(function () { V.stats(box); }); };
     });
   };
 
@@ -57,11 +59,12 @@
       A('adminPayments', { status: f }).then(function (l) {
         box.innerHTML = '<div class="tabs">' + [['pending', 'অপেক্ষমাণ'], ['approved', 'অনুমোদিত'], ['rejected', 'বাতিল'], ['', 'সব']].map(function (x) { return '<button data-f="' + x[0] + '" class="' + (x[0] === f ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
           table(['তারিখ', 'স্কুল', 'মোবাইল', 'মাধ্যম', 'Transaction ID', '৳', 'অবস্থা', 'কাজ'], l.map(function (p) {
-            return '<tr><td>' + R.fmtDate(p.at) + '</td><td>' + esc(p.school) + '</td><td>' + esc(p.mobile) + '</td><td>' + esc(p.method) + '</td><td><b>' + esc(p.trxId) + '</b></td><td>' + p.amount + '</td><td>' + sbadge(p.status) + (p.note ? '<br><small>' + esc(p.note) + '</small>' : '') + '</td><td class="row">' + (p.status === 'pending' ? '<button class="btn sm ok" data-a="' + p.id + '">অনুমোদন</button><button class="btn sm no" data-r="' + p.id + '">বাতিল</button>' : '') + '</td></tr>';
+            return '<tr><td>' + R.fmtDate(p.at) + '</td><td>' + esc(p.school) + '</td><td>' + esc(p.mobile) + '</td><td>' + esc(p.method) + '</td><td><b>' + esc(p.trxId) + '</b></td><td>' + p.amount + '<br><small>' + p.months + ' মাস' + (p.intro ? ' · অফার' : '') + '</small></td><td>' + sbadge(p.status) + (p.note ? '<br><small>' + esc(p.note) + '</small>' : '') + '</td><td class="row">' + (p.status === 'pending' ? '<button class="btn sm ok" data-a="' + p.id + '">অনুমোদন</button><button class="btn sm no" data-r="' + p.id + '">বাতিল</button>' : '') + '</td></tr>';
           }).join(''));
         $$('[data-f]', box).forEach(function (b) { b.onclick = function () { f = b.getAttribute('data-f'); load(); }; });
         $$('[data-a]', box).forEach(function (b) {
-          b.onclick = function () { if (confirm('পেমেন্ট যাচাই করেছেন? অনুমোদনে ৩৬৫ দিনের সাবস্ক্রিপশন চালু হবে।')) run(A('adminReview', { paymentId: b.getAttribute('data-a'), decision: 'approve' }), 'অনুমোদিত').then(load); };
+          var pm = l.filter(function (q) { return q.id === b.getAttribute('data-a'); })[0] || {};
+          b.onclick = function () { if (confirm('পেমেন্ট যাচাই করেছেন? ৳' + pm.amount + ' পেয়েছেন কি? অনুমোদনে ' + pm.months + ' মাসের সাবস্ক্রিপশন চালু/বাড়বে।')) run(A('adminReview', { paymentId: b.getAttribute('data-a'), decision: 'approve' }), 'অনুমোদিত').then(load); };
         });
         $$('[data-r]', box).forEach(function (b) {
           b.onclick = function () { var n = prompt('বাতিলের কারণ (ঐচ্ছিক):'); if (n === null) return; run(A('adminReview', { paymentId: b.getAttribute('data-r'), decision: 'reject', note: n }), 'বাতিল করা হয়েছে').then(load); };

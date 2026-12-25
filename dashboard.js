@@ -20,7 +20,7 @@
       mk_load: 'লোড করুন', mk_hint: 'নম্বর ফাঁকা রাখলে "অনুপস্থিত" ধরা হবে।', mk_total: 'মোট',
       r_gen: 'রেজাল্ট তৈরি করুন', r_view: 'সংরক্ষিত রেজাল্ট দেখুন', r_save: 'রেজাল্ট সংরক্ষণ', r_print_sel: 'নির্বাচিত প্রিন্ট', r_print_all: 'সব প্রিন্ট', r_pdf_one: 'এই শিক্ষার্থীর PDF', r_pdf_sel: 'নির্বাচিতদের PDF', r_pdf_all: 'পুরো শ্রেণির PDF', r_design: 'ডিজাইন', r_comment: 'মন্তব্য', r_nostu: 'এই শ্রেণিতে কোনো শিক্ষার্থী নেই', r_prog: 'PDF তৈরি হচ্ছে', r_saved: 'রেজাল্ট সংরক্ষিত হয়েছে',
       g_title: 'গ্রেডিং নিয়ম', g_min: 'সর্বনিম্ন %', g_grade: 'গ্রেড', g_point: 'পয়েন্ট', g_reset: 'ডিফল্টে ফেরান', g_note: 'শ্রেণি ও পরীক্ষা অনুযায়ী আলাদা নিয়ম দিতে পারেন। কোনো আবশ্যিক বিষয়ে ফেল করলে GPA ০ ও গ্রেড F হয়।',
-      pay_title: 'পেমেন্ট করুন', pay_how: '১০০ টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID জমা দিন।', pay_method: 'মাধ্যম', pay_trx: 'Transaction ID', pay_submit: 'জমা দিন', pay_hist: 'পেমেন্ট ইতিহাস', st_pending: 'যাচাই চলছে', st_approved: 'অনুমোদিত', st_rejected: 'বাতিল', pay_ok: 'জমা হয়েছে। অ্যাডমিন যাচাই করবেন।', sub_end: 'মেয়াদ শেষ', sub_left: 'বাকি দিন',
+      pay_title: 'পেমেন্ট করুন', pay_how: 'নির্ধারিত টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID জমা দিন।', pay_plan: 'কত মেয়াদের জন্য', pay_total: 'মোট টাকা', pay_newend: 'নতুন মেয়াদ শেষ', pay_months: 'মাস', pay_year: 'বছর', pay_years: 'বছর', pay_intro: 'প্রারম্ভিক অফার: প্রথম {m} মাস মাত্র ৳{p}! এরপরের মাসগুলো নিয়মিত মূল্যে।', pay_method: 'মাধ্যম', pay_trx: 'Transaction ID', pay_submit: 'জমা দিন', pay_hist: 'পেমেন্ট ইতিহাস', st_pending: 'যাচাই চলছে', st_approved: 'অনুমোদিত', st_rejected: 'বাতিল', pay_ok: 'জমা হয়েছে। অ্যাডমিন যাচাই করবেন।', sub_end: 'মেয়াদ শেষ', sub_left: 'বাকি দিন',
       pw_old: 'বর্তমান পাসওয়ার্ড', pw_new: 'নতুন পাসওয়ার্ড (কমপক্ষে ৮)', tpl_note: 'ডিজাইন বেছে নিলে সেটি আপনার ডিফল্ট হবে। রেজাল্ট তৈরির সময়ও বদলানো যায়।'
     },
     en: {
@@ -39,7 +39,7 @@
       mk_load: 'Load', mk_hint: 'Blank marks are treated as absent.', mk_total: 'Total',
       r_gen: 'Generate Results', r_view: 'View Saved Results', r_save: 'Save Results', r_print_sel: 'Print Selected', r_print_all: 'Print All', r_pdf_one: 'PDF (this student)', r_pdf_sel: 'PDF (selected)', r_pdf_all: 'PDF (whole class)', r_design: 'Design', r_comment: 'Remarks', r_nostu: 'No students in this class', r_prog: 'Creating PDF', r_saved: 'Results saved',
       g_title: 'Grading Rules', g_min: 'Min %', g_grade: 'Grade', g_point: 'Point', g_reset: 'Reset to default', g_note: 'You may set different rules per class and exam. Failing any compulsory subject gives GPA 0 and grade F.',
-      pay_title: 'Make Payment', pay_how: 'Send BDT 100 to any number below, then submit the Transaction ID.', pay_method: 'Method', pay_trx: 'Transaction ID', pay_submit: 'Submit', pay_hist: 'Payment History', st_pending: 'Pending', st_approved: 'Approved', st_rejected: 'Rejected', pay_ok: 'Submitted. Admin will verify it.', sub_end: 'Expires', sub_left: 'Days left',
+      pay_title: 'Make Payment', pay_how: 'Send the exact amount to any number below, then submit the Transaction ID.', pay_plan: 'Duration', pay_total: 'Total', pay_newend: 'New expiry', pay_months: 'months', pay_year: 'year', pay_years: 'years', pay_intro: 'Launch offer: first {m} months for just BDT {p}! Extra months at regular price.', pay_method: 'Method', pay_trx: 'Transaction ID', pay_submit: 'Submit', pay_hist: 'Payment History', st_pending: 'Pending', st_approved: 'Approved', st_rejected: 'Rejected', pay_ok: 'Submitted. Admin will verify it.', sub_end: 'Expires', sub_left: 'Days left',
       pw_old: 'Current password', pw_new: 'New password (min 8)', tpl_note: 'The chosen design becomes your default. You can still change it while generating.'
     }
   });
@@ -549,18 +549,38 @@
 
   /* ---------- সাবস্ক্রিপশন ---------- */
   SEC.sub = function (box) {
-    Promise.all([R.api('publicInfo', {}, null, true), R.api('myPayments', {}, 'school')]).then(function (r) {
-      var info = r[0], pays = r[1];
+    Promise.all([R.api('publicInfo', {}, null, true), R.api('myPayments', {}, 'school'), R.api('myBilling', {}, 'school')]).then(function (r) {
+      var info = r[0], pays = r[1], bill = r[2];
       var pend = pays.some(function (p) { return p.status === 'pending'; });
       var stMap = { pending: ['wait', 'st_pending'], approved: ['ok', 'st_approved'], rejected: ['no', 'st_rejected'] };
+      var qs = bill.quotes;
+      function ml(m) { return m % 12 === 0 ? TL.N(m / 12, R.lang) + ' ' + t(m / 12 === 1 ? 'pay_year' : 'pay_years') : TL.N(m, R.lang) + ' ' + t('pay_months'); }
       box.innerHTML = '<div class="card"><p>' + t('m_sub') + ': ' + badge(B.sub.status) + '</p>' + (B.sub.endDate ? '<p>' + t('sub_end') + ': <b>' + R.fmtDate(B.sub.endDate) + '</b> — ' + t('sub_left') + ': <b>' + TL.N(B.sub.daysLeft, R.lang) + '</b></p>' : '') + '</div>' +
-        '<div class="card" style="margin-top:14px"><h3>' + t('pay_title') + ' — ৳' + TL.N(info.price, R.lang) + '</h3><p>' + t('pay_how') + '</p><ul>' +
-        [['bkash', 'বিকাশ / bKash'], ['nagad', 'নগদ / Nagad'], ['rocket', 'রকেট / Rocket']].map(function (m) { return '<li>' + m[1] + ': <b>' + esc(info.pay[m[0]] || '—') + '</b></li>'; }).join('') + '</ul>' +
-        (pend ? '<div class="alert">' + t('st_pending') + '</div>' : '<form class="form cols" id="f">' + fld(t('pay_method'), '<select name="method"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option></select>') + fld(t('pay_trx'), '<input name="trxId" required minlength="6" maxlength="20" style="text-transform:uppercase">') + '<div class="fld full"><button class="btn">' + t('pay_submit') + '</button></div></form>') + '</div>' +
-        '<h3 style="margin-top:20px">' + t('pay_hist') + '</h3>' + table([t('year'), t('pay_method'), t('pay_trx'), '৳', ''], pays.map(function (p) {
-          return '<tr><td>' + R.fmtDate(p.at) + '</td><td>' + esc(p.method) + '</td><td>' + esc(p.trxId) + '</td><td>' + TL.N(p.amount, R.lang) + '</td><td><span class="badge ' + stMap[p.status][0] + '">' + t(stMap[p.status][1]) + '</span>' + (p.note ? ' <small>' + esc(p.note) + '</small>' : '') + '</td></tr>';
+        '<div class="card" style="margin-top:14px"><h3>' + t('pay_title') + '</h3>' +
+        (bill.intro ? '<div class="alert ok">' + t('pay_intro').replace('{p}', TL.N(bill.introPrice, R.lang)).replace('{m}', TL.N(bill.introMonths, R.lang)) + '</div>' : '') +
+        (pend ? '<div class="alert">' + t('st_pending') + '</div>' :
+          '<form class="form cols" id="f">' +
+          fld(t('pay_plan'), '<select name="months" id="pm">' + qs.map(function (q) { return '<option value="' + q.months + '">' + ml(q.months) + ' — ৳' + TL.N(q.amount, R.lang) + '</option>'; }).join('') + '</select>') +
+          '<div class="fld"><label>' + t('pay_total') + '</label><div id="pt" style="font-size:26px;font-weight:800;color:var(--c1)"></div><small id="pe"></small></div>' +
+          '<div class="fld full"><p style="margin:0">' + t('pay_how') + '</p><ul style="margin:6px 0">' +
+          [['bkash', 'বিকাশ / bKash'], ['nagad', 'নগদ / Nagad'], ['rocket', 'রকেট / Rocket']].map(function (m) { return '<li>' + m[1] + ': <b>' + esc(info.pay[m[0]] || '—') + '</b></li>'; }).join('') + '</ul></div>' +
+          fld(t('pay_method'), '<select name="method"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option></select>') +
+          fld(t('pay_trx'), '<input name="trxId" required minlength="6" maxlength="20" style="text-transform:uppercase">') +
+          '<div class="fld full"><button class="btn">' + t('pay_submit') + '</button></div></form>') + '</div>' +
+        '<h3 style="margin-top:20px">' + t('pay_hist') + '</h3>' + table([t('year'), t('pay_method'), t('pay_trx'), '৳', t('pay_plan'), ''], pays.map(function (p) {
+          return '<tr><td>' + R.fmtDate(p.at) + '</td><td>' + esc(p.method) + '</td><td>' + esc(p.trxId) + '</td><td>' + TL.N(p.amount, R.lang) + '</td><td>' + ml(p.months) + '</td><td><span class="badge ' + stMap[p.status][0] + '">' + t(stMap[p.status][1]) + '</span>' + (p.note ? ' <small>' + esc(p.note) + '</small>' : '') + '</td></tr>';
         }).join(''));
-      var f = $('#f', box); if (f) f.onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('submitPayment', R.formData(ev.target), 'school'), t('pay_ok')).then(function () { SEC.sub(box); }); };
+      var f = $('#f', box);
+      if (f) {
+        var sel = $('#pm', f);
+        var upd = function () {
+          var q = qs.filter(function (x) { return String(x.months) === sel.value; })[0];
+          $('#pt', f).textContent = '৳' + TL.N(q.amount, R.lang);
+          $('#pe', f).textContent = t('pay_newend') + ': ' + R.fmtDate(q.newEnd);
+        };
+        sel.onchange = upd; upd();
+        f.onsubmit = function (ev) { ev.preventDefault(); R.run(R.api('submitPayment', R.formData(ev.target), 'school'), t('pay_ok')).then(function () { SEC.sub(box); }); };
+      }
     });
   };
 
