@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var R = window.RSG, TL = R.TemplateLib, esc = R.esc, $ = R.$, $$ = R.$$;
-  var TABS = [['stats', 'সারসংক্ষেপ'], ['payments', 'পেমেন্ট'], ['schools', 'স্কুল ও সাবস্ক্রিপশন'], ['templates', 'ডিজাইন (১০০)'], ['reports', 'রিপোর্ট'], ['settings', 'নিরাপত্তা ও ব্যাকআপ']];
+  var TABS = [['stats', 'সারসংক্ষেপ'], ['payments', 'পেমেন্ট'], ['schools', 'স্কুল ও সাবস্ক্রিপশন'], ['sheets', 'আলাদা শিট'], ['templates', 'ডিজাইন (১০০)'], ['reports', 'রিপোর্ট'], ['settings', 'নিরাপত্তা ও ব্যাকআপ']];
   var root, cur = 'stats';
   var A = function (a, p, silent) { return R.api(a, p, 'admin', silent); };
   var run = function (p, ok) { return R.run(p, ok); };
@@ -46,7 +46,7 @@
 
   V.stats = function (box) {
     A('adminStats').then(function (s) {
-      var c = [['মোট ব্যবহারকারী (স্কুল)', s.totalUsers], ['সক্রিয় সাবস্ক্রিপশন', s.activeSubs], ['মেয়াদ শেষ অ্যাকাউন্ট', s.expired], ['নতুন রেজিস্ট্রেশন (৩০ দিন)', s.newRegs], ['পেমেন্ট অপেক্ষমাণ', s.pending], ['অনুমোদিত পেমেন্ট', s.approved], ['মোট আয় (৳)', s.income], ['এ বছরের নতুন সাবস্ক্রিপশন', s.slotsUsed + ' / ' + s.slotsMax]];
+      var c = [['মোট ব্যবহারকারী (স্কুল)', s.totalUsers], ['সক্রিয় সাবস্ক্রিপশন', s.activeSubs], ['মেয়াদ শেষ অ্যাকাউন্ট', s.expired], ['নতুন রেজিস্ট্রেশন (৩০ দিন)', s.newRegs], ['পেমেন্ট অপেক্ষমাণ', s.pending], ['অনুমোদিত পেমেন্ট', s.approved], ['মোট আয় (৳)', s.income], ['এ বছরের নতুন সাবস্ক্রিপশন', s.slotsUsed + ' / ' + s.slotsMax], ['আলাদা শিটে থাকা স্কুল', s.sheetsOwn + ' / ' + s.totalUsers], ['শিট ৮০%+ ভরা (সতর্কতা)', s.sheetWarn]];
       box.innerHTML = '<div class="grid g4">' + c.map(function (x) { return '<div class="card stat"><b>' + esc(x[1]) + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div>' +
         '<div class="card" style="margin-top:16px;max-width:560px"><h3>প্রারম্ভিক অফার (প্রথম বছর ৳১০০)</h3><p>ব্যবহৃত: <b>' + s.slotsUsed + '</b> / সীমা: <b>' + s.slotsMax + '</b>। এই সংখ্যাই ওয়েবসাইটে "বাকি আছে" হিসেবে দেখায়। সীমা পূর্ণ হলে নতুন স্কুল নিয়মিত মূল্যে (১২ মাস ৳১০০০) সাবস্ক্রিপশন নেবে। সীমা বাড়ালে অফার আবার চালু হয়।</p><div class="row"><input id="ol" type="number" min="0" value="' + s.slotsMax + '" style="max-width:140px"><button class="btn" id="os">সীমা সংরক্ষণ</button></div></div>';
       $('#os', box).onclick = function () { run(A('adminSetOffer', { limit: $('#ol', box).value }), 'সংরক্ষিত').then(function () { V.stats(box); }); };
@@ -107,6 +107,48 @@
       });
     }
     $('#s', box).onclick = load; load();
+  };
+
+  V.sheets = function (box) {
+    function bar(pct) {
+      if (pct === null || pct === undefined) return '<span style="color:#6b7280">মাপা হয়নি</span>';
+      var col = pct >= 80 ? '#dc2626' : pct >= 60 ? '#f59e0b' : '#16a34a', w = Math.max(2, Math.min(100, pct));
+      return '<span style="display:inline-block;vertical-align:middle;width:110px;height:8px;border-radius:6px;background:#e5e7eb;overflow:hidden"><span style="display:block;height:100%;width:' + w + '%;background:' + col + '"></span></span> <b style="color:' + col + '">' + pct + '%</b>';
+    }
+    function load() {
+      A('adminSheets').then(function (l) {
+        var legacy = l.filter(function (x) { return x.mode === 'legacy'; }).length;
+        var warn = l.filter(function (x) { return x.sheets.some(function (z) { return z.status === 'active' && z.pct !== null && z.pct >= 80; }); }).length;
+        box.innerHTML = '<div class="card" style="margin-bottom:14px"><h3>প্রতি স্কুলের আলাদা Google Sheet</h3>' +
+          '<p>প্রতিটি স্কুলের ডেটা নিজস্ব Google Sheet-এ থাকে (আপনার Drive-এর "RSG School Sheets" ফোল্ডারে)। একটি শিটের সীমা প্রায় ১ কোটি সেল। ৮০% ভরলে "নতুন শিট" দিন — পুরোনো শিট আর্কাইভ হিসেবে থাকে এবং আগের বছরের রেজাল্ট আগের মতোই দেখা, ছাপা ও সংশোধন করা যায়।</p>' +
+          (legacy ? '<p><b>' + legacy + 'টি স্কুল</b> এখনো পুরোনো পদ্ধতিতে (মূল ফাইলের ট্যাবে) আছে। স্থানান্তরে আগে স্বয়ংক্রিয় ব্যাকআপ হয়, ডেটা কপি করে মিলিয়ে দেখা হয়, কিছু মোছা হয় না। আবার চাপলেও ক্ষতি নেই।</p><button class="btn" id="mig">সব স্কুল আলাদা শিটে স্থানান্তর করুন</button> ' : '<p>✅ সব স্কুল আলাদা শিটে আছে।</p>') +
+          '<button class="btn sec" id="msr">সব শিটের ব্যবহার মাপুন</button>' + (warn ? ' <span class="badge no">' + warn + 'টি স্কুলের শিট ৮০%+ ভরা</span>' : '') + '</div>' +
+          table(['স্কুল', 'পদ্ধতি', 'শিট (ব্যবহার)', 'কাজ'], l.map(function (x) {
+            var sh = x.sheets.map(function (z) {
+              return '<div style="margin:2px 0">#' + z.no + ' ' + (z.status === 'active' ? '<span class="badge ok">চালু</span>' : '<span class="badge">আর্কাইভ</span>') + ' ' + bar(z.pct) + ' <a href="' + esc(z.url) + '" target="_blank" rel="noopener">খুলুন ↗</a></div>';
+            }).join('') || '—';
+            var act = x.mode === 'own' ? '<button class="btn sm" data-m="' + esc(x.id) + '">মাপুন</button> <button class="btn sec sm" data-n="' + esc(x.id) + '">নতুন শিট</button>' : '';
+            return '<tr><td>' + esc(x.name) + '</td><td>' + (x.mode === 'own' ? '<span class="badge ok">আলাদা শিট</span>' : '<span class="badge wait">মূল ফাইলে</span>') + '</td><td>' + sh + '</td><td>' + act + '</td></tr>';
+          }).join(''));
+        var mig = $('#mig', box);
+        if (mig) mig.onclick = function () {
+          if (!confirm('সব স্কুলের ডেটা আলাদা শিটে স্থানান্তর হবে।\n১) আগে স্বয়ংক্রিয় ব্যাকআপ হবে\n২) ডেটা কপি করে মিলিয়ে দেখা হবে\n৩) পুরোনো ডেটা মোছা হবে না\nকিছুটা সময় লাগতে পারে — পেজ বন্ধ করবেন না। শুরু করবেন?')) return;
+          run(A('adminMigrateAll', {}), 'স্থানান্তর শেষ').then(function (r) {
+            var bad = (r.results || []).filter(function (x) { return x.error || x.pending; });
+            if (bad.length) alert('কিছু স্কুল বাকি/ব্যর্থ:\n' + bad.map(function (x) { return x.school + ': ' + (x.error || 'সময় শেষ, আবার চাপুন'); }).join('\n'));
+            load();
+          }, function () { load(); });
+        };
+        $('#msr', box).onclick = function () { run(A('adminMeasure', {}), 'মাপা হয়েছে').then(load); };
+        $$('[data-m]', box).forEach(function (b) { b.onclick = function () { run(A('adminMeasure', { schoolId: b.getAttribute('data-m') }), 'মাপা হয়েছে').then(load); }; });
+        $$('[data-n]', box).forEach(function (b) {
+          b.onclick = function () {
+            if (confirm('এই স্কুলের জন্য নতুন শিট চালু করবেন?\nবর্তমান শিট আর্কাইভ হবে (পুরোনো রেজাল্ট আগের মতোই দেখা যাবে)। নতুন শিটে শ্রেণি, বিষয়, পরীক্ষা ও শিক্ষার্থীর তালিকা কপি হবে।')) run(A('adminNewSheet', { schoolId: b.getAttribute('data-n') }), 'নতুন শিট চালু হয়েছে').then(load);
+          };
+        });
+      });
+    }
+    load();
   };
 
   V.templates = function (box) {
