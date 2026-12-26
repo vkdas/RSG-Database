@@ -169,7 +169,10 @@
       items.map(function (i) { return '<li><a class="' + (i[0] === active ? 'on' : '') + '" href="' + R.link(i[0]) + '">' + i[1] + '</a></li>'; }).join('') +
       (logged ? '<li><a class="btn sm" href="' + R.link('dashboard') + '">ড্যাশবোর্ড</a></li>' : '<li><a href="' + R.link('login') + '">লগইন</a></li><li><a class="btn sm" href="' + R.link('register') + '">রেজিস্ট্রেশন</a></li>') +
       '</ul></div></div>' + body +
-      '<div class="foot"><div class="wrap"><p>© ' + new Date().getFullYear() + ' ' + esc(CFG.BRAND) + '</p><p><a href="' + R.link('terms') + '">ব্যবহারবিধি ও গোপনীয়তা নীতি</a><a href="' + R.link('contact') + '">যোগাযোগ</a></p></div></div>';
+      '<div class="foot foot2"><div class="wrap"><div class="f-grid"><div><div class="f-brand">📄 ' + esc(CFG.BRAND) + '</div><p>বাংলাদেশের স্কুলের জন্য অনলাইন রেজাল্ট শিট জেনারেটর — নম্বর দিন, রেজাল্ট শিট নিন।</p></div>' +
+      '<div><h4>দ্রুত লিংক</h4><a href="' + R.link('plans') + '">প্ল্যান ও মূল্য</a><a href="' + R.link('templates') + '">১০০টি ডিজাইন</a><a href="' + R.link('faq') + '">সচরাচর জিজ্ঞাসা</a><a href="' + R.link('register') + '">রেজিস্ট্রেশন</a><a href="' + R.link('login') + '">লগইন</a></div>' +
+      '<div><h4>যোগাযোগ</h4>' + (CFG.CONTACT_PHONE ? '<a href="tel:' + esc(CFG.CONTACT_PHONE) + '">📞 ' + esc(CFG.CONTACT_PHONE) + '</a>' : '') + (CFG.CONTACT_EMAIL ? '<a href="mailto:' + esc(CFG.CONTACT_EMAIL) + '">✉️ ' + esc(CFG.CONTACT_EMAIL) + '</a>' : '') + '<a href="' + R.link('contact') + '">যোগাযোগ পাতা</a></div></div>' +
+      '<div class="f-b"><span>© ' + new Date().getFullYear() + ' ' + esc(CFG.BRAND) + '</span><a href="' + R.link('terms') + '">ব্যবহারবিধি ও গোপনীয়তা নীতি</a></div></div></div>';
   }
   function mount(el, active, body) {
     el.innerHTML = shell(active, body);
@@ -179,60 +182,175 @@
   var P = R.pages = {};
 
 
-  function priceBox(i) {
-    var N = function (n) { return R.TemplateLib.N(n, 'bn'); };
-    i = i || { introPrice: 100, introMonths: 12, rates: { month: 100, y1: 1000, y2: 1500 }, slotsLeft: 0, max: 0 };
-    var r = i.rates || { month: 100, y1: 1000, y2: 1500 };
-    var offer = i.slotsLeft > 0
-      ? '<div class="alert ok" style="text-align:left"><b>🎉 প্রারম্ভিক অফার:</b> প্রথম ' + N(i.introMonths) + ' মাস মাত্র <b>৳' + N(i.introPrice) + '</b>। অফারে আর <b>' + N(i.slotsLeft) + 'টি</b> স্কুল বাকি (মোট ' + N(i.max) + 'টি)।</div>' : '';
-    var tbl = '<table class="dt" style="width:100%;margin:10px 0"><tbody>' +
-      '<tr><td>১ মাস</td><td><b>৳' + N(r.month) + '</b></td></tr>' +
-      '<tr><td>১২ মাস (১ বছর)</td><td><b>৳' + N(r.y1) + '</b></td></tr>' +
-      '<tr><td>২৪ মাস (২ বছর)</td><td><b>৳' + N(r.y2) + '</b></td></tr></tbody></table>';
-    return offer + '<p style="margin:6px 0;color:#64748b">নিয়মিত মূল্য (একসঙ্গে যত মাস/বছর ইচ্ছা নেওয়া যায়):</p>' + tbl;
+  /* ===================== পাবলিক পেজ (মার্কেটিং) ===================== */
+  var N = function (n) { return R.TemplateLib.N(n, 'bn'); };
+  var FAQ = [{"g": "শুরু ও মূল্য", "q": [["কত টাকা লাগে? একসঙ্গে অনেক মাস নেওয়া যায়?", "১ মাস ১০০ টাকা, ১২ মাস ১,০০০ টাকা, ২৪ মাস ১,৫০০ টাকা। একসঙ্গে সর্বোচ্চ ৬০ মাস পর্যন্ত নেওয়া যায়। নতুন স্কুলের জন্য প্রারম্ভিক অফার চালু থাকলে প্রথম ১২ মাস মাত্র ১০০ টাকা। সঠিক মূল্য ড্যাশবোর্ডের সাবস্ক্রিপশন পাতায় দেখা যায়।"], ["পেমেন্ট কীভাবে করব?", "ড্যাশবোর্ডের সাবস্ক্রিপশন পাতা থেকে মেয়াদ বেছে নিন, বিকাশ/নগদ/রকেটে টাকা পাঠিয়ে Transaction ID জমা দিন। যাচাই হলেই সাবস্ক্রিপশন চালু হয়।"], ["এক অ্যাকাউন্টে কয়টি স্কুল?", "একটি অ্যাকাউন্ট একটি প্রতিষ্ঠানের জন্য।"], ["কম্পিউটার বা আলাদা সফটওয়্যার লাগবে?", "না। ফোন বা কম্পিউটারের ব্রাউজার থাকলেই হবে, কিছু ইনস্টল করতে হয় না।"], ["মেয়াদ শেষ হলে ডেটা কি মুছে যাবে?", "না। পুরোনো তথ্য ও সংরক্ষিত রেজাল্ট থাকবে; শুধু নতুন নম্বর এন্ট্রি ও রেজাল্ট তৈরি বন্ধ থাকবে। নবায়ন করলেই আবার চালু।"]]}, {"g": "ফিচার", "q": [["রেজাল্ট কীভাবে তৈরি হয়?", "শ্রেণি, বিষয় ও শিক্ষার্থী যোগ করে পরীক্ষার নম্বর দিন। সিস্টেম নিজেই মোট নম্বর, গ্রেড, জিপিএ, পাস/ফেল ও মেধাক্রম বের করে দেয়।"], ["স্কুলের নিজস্ব গ্রেডিং নিয়ম দেওয়া যায়?", "হ্যাঁ। ডিফল্ট গ্রেডিংয়ের পাশাপাশি নিজের নিয়ম সেট করা যায়।"], ["একসাথে পুরো ক্লাসের PDF পাব?", "হ্যাঁ, একটি PDF-এ সব শিক্ষার্থীর পৃষ্ঠা পাবেন। একজনের আলাদা শিটও করা যায়।"], ["নোটিশ বোর্ডে লাগানোর জন্য ক্লাসভিত্তিক তালিকা হবে?", "হ্যাঁ। ক্লাসভিত্তিক শর্ট রেজাল্টে পুরো শ্রেণির ফলাফল এক তালিকায় পাবেন। ল্যান্ডস্কেপ বা পোর্ট্রেট এবং মেধা বা রোল অনুযায়ী সাজানো যায়।"], ["প্রত্যয়নপত্র ও ছাড়পত্র দেওয়া যায়?", "হ্যাঁ। প্রতিটির ক্রমিক সিরিয়াল নম্বর থাকে এবং স্কুলের নির্বাচিত ডিজাইনে ছাপা হয়।"], ["পরের বছর শিক্ষার্থীদের কীভাবে পরের ক্লাসে নেব?", "\"উত্তীর্ণ করুন\" থেকে মেধাক্রম অনুযায়ী নতুন রোলসহ শিক্ষার্থীদের পরের শ্রেণিতে নিন। আগের বছরের রেজাল্ট অক্ষত থাকে এবং নতুন বছরের জন্য পরীক্ষা কপি করা যায়।"], ["ইংরেজিতে রেজাল্ট শিট হবে?", "হ্যাঁ। ড্যাশবোর্ডের \"ভাষা\" অপশন থেকে ইংরেজি নির্বাচন করুন।"]]}, {"g": "ডেটা ও নিরাপত্তা", "q": [["আমার স্কুলের ডেটা কি নিরাপদ?", "প্রতিটি স্কুলের ডেটা আলাদা, অন্য কেউ দেখতে পায় না। পাসওয়ার্ড হ্যাশ করে রাখা হয় এবং তৃতীয় পক্ষের কাছে ডেটা বিক্রি করা হয় না।"], ["পাসওয়ার্ড ভুলে গেলে কী করব?", "লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন। নিবন্ধিত ইমেইলে ৬ অঙ্কের কোড যাবে। ইমেইল না দিয়ে থাকলে আমাদের সঙ্গে যোগাযোগ করুন।"]]}];
+
+  function ctaBand(title, sub) {
+    return '<div class="mk-cta"><div class="wrap"><h2>' + title + '</h2><p>' + sub + '</p><div class="mk-cta-b"><a class="btn sec" href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a><a class="btn ghostw" href="tel:' + esc(CFG.CONTACT_PHONE || '') + '">📞 ' + esc(CFG.CONTACT_PHONE || 'কল করুন') + '</a></div></div></div>';
   }
+  function phead(tag, title, sub) {
+    return '<div class="mk-phead"><div class="wrap">' + (tag ? '<span class="mk-badge dark">' + tag + '</span>' : '') + '<h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>';
+  }
+  /** মূল্য কার্ড: ১ মাস / ১২ মাস (জনপ্রিয়) / ২৪ মাস (সেরা)। অফার থাকলে আলাদা ব্যানার। */
+  function pricing(i) {
+    i = i || {};
+    var r = i.rates || { month: 100, y1: 1000, y2: 1500 };
+    var s12 = r.month * 12 - r.y1, s24 = r.month * 24 - r.y2;
+    var offer = i.slotsLeft > 0
+      ? '<div class="mk-offer"><b>🎉 প্রারম্ভিক অফার</b><span>নতুন স্কুলের জন্য প্রথম ' + N(i.introMonths || 12) + ' মাস মাত্র <b>৳' + N(i.introPrice || 100) + '</b> — অফারে আর <b>' + N(i.slotsLeft) + 'টি</b> স্কুল বাকি</span></div>' : '';
+    function card(name, months, price, extra, cls) {
+      return '<div class="mk-pc ' + (cls || '') + '">' + (cls === 'pop' ? '<i class="rib">জনপ্রিয়</i>' : cls === 'best' ? '<i class="rib b">সেরা সাশ্রয়</i>' : '') + '<h3>' + name + '</h3><div class="mk-pp">৳' + N(price) + '<small>/' + months + '</small></div><p class="mk-ps">' + (extra || '&nbsp;') + '</p><a class="btn ' + (cls ? '' : 'ghost') + '" href="' + R.link('register') + '">শুরু করুন</a></div>';
+    }
+    return offer + '<div class="mk-pgrid">' +
+      card('১ মাস', '১ মাস', r.month, 'ছোট করে শুরু করতে', '') +
+      card('১ বছর', '১২ মাস', r.y1, s12 > 0 ? '<b>৳' + N(s12) + '</b> সাশ্রয় (মাসে ৳' + N(Math.round(r.y1 / 12)) + ')' : '', 'pop') +
+      card('২ বছর', '২৪ মাস', r.y2, s24 > 0 ? '<b>৳' + N(s24) + '</b> সাশ্রয় (মাসে ৳' + N(Math.round(r.y2 / 24)) + ')' : '', 'best') + '</div>' +
+      '<p class="mk-pn">সব প্ল্যানে সব ফিচার · সীমাহীন শিক্ষার্থী ও রেজাল্ট · একসঙ্গে সর্বোচ্চ ৬০ মাস পর্যন্ত নেওয়া যায়</p>';
+  }
+  function heroPreview(el) {
+    var box = $('#hp', el); if (!box) return;
+    var TL = R.TemplateLib; TL.loadFonts();
+    R.getTemplates().then(function (list) {
+      var t = list[0], d = TL.sample('bn');
+      box.innerHTML = TL.scaled(TL.render(t.config, d, d.students[0], 'bn'));
+      TL.fit(box);
+    }).catch(function () { var p = $('.mk-prev', el); if (p) p.style.display = 'none'; });
+  }
+  function showcase(el) {
+    var box = $('#sc', el); if (!box) return;
+    var TL = R.TemplateLib; TL.loadFonts();
+    R.getTemplates().then(function (list) {
+      var pick = [list[0], list[Math.floor(list.length * 0.34)], list[Math.floor(list.length * 0.67)]].filter(Boolean), d = TL.sample('bn');
+      box.innerHTML = pick.map(function (t) { return '<div class="tc">' + TL.scaled(TL.render(t.config, d, d.students[0], 'bn')) + '<b>' + esc(t.name) + '</b></div>'; }).join('');
+      TL.fit(box);
+    }).catch(function () { });
+  }
+
   P.home = function (el) {
     var cats = R.TemplateLib.CATS;
+    var feats = [
+      ['🧮', 'স্বয়ংক্রিয় ফলাফল', 'মোট নম্বর, গ্রেড, জিপিএ, পাস/ফেল ও মেধাক্রম নিজে নিজে। স্কুলের নিজস্ব গ্রেডিং নিয়মও দেওয়া যায়।'],
+      ['🎨', '১০০টি A4 ডিজাইন', '১০ ক্যাটাগরির ১০০টি পেশাদার রেজাল্ট শিট। স্কুলের লোগো, নাম ও ঠিকানাসহ।'],
+      ['📋', 'নোটিশ বোর্ডের ক্লাসভিত্তিক রেজাল্ট', 'পুরো শ্রেণির মেধাতালিকা এক পাতায় — ল্যান্ডস্কেপ বা পোর্ট্রেট, মেধা বা রোল অনুযায়ী।'],
+      ['🏅', 'প্রত্যয়নপত্র ও ছাড়পত্র', 'ক্রমিক সিরিয়াল নম্বরসহ। স্কুলের নির্বাচিত ডিজাইনেই ছাপা হয়।'],
+      ['🎓', 'পরের শ্রেণিতে উত্তীর্ণ', 'বছর শেষে এক ধাপে শিক্ষার্থীদের পরের ক্লাসে নিন। আগের বছরের রেজাল্ট অক্ষত থাকে।'],
+      ['📄', 'PDF ও প্রিন্ট', 'বাংলা ফন্টসহ নিখুঁত PDF। একজনের বা পুরো ক্লাসের একসঙ্গে।'],
+      ['🌐', 'বাংলা ও ইংরেজি', 'ড্যাশবোর্ড ও রেজাল্ট শিট দুই ভাষাতেই।'],
+      ['🔒', 'আলাদা ও নিরাপদ ডেটা', 'প্রতিটি স্কুলের তথ্য আলাদা। অন্য কেউ দেখতে পায় না।'],
+      ['📱', 'মোবাইলেই চলে', 'কোনো সফটওয়্যার ইনস্টল ছাড়াই ফোন বা কম্পিউটারের ব্রাউজারে।']
+    ];
     mount(el, 'home',
-      '<div class="hero"><div class="wrap"><h1>স্কুলের রেজাল্ট শিট এখন অনলাইনে — মাত্র ১০০ টাকা থেকে শুরু</h1><p>নম্বর এন্ট্রি করুন, স্বয়ংক্রিয় গ্রেড, জিপিএ ও মেধাক্রম পান। ১০০টি সুন্দর A4 ডিজাইনে একক বা পুরো শ্রেণির রেজাল্ট PDF/প্রিন্ট করুন।</p><a class="btn sec" href="' + R.link('register') + '">এখনই শুরু করুন</a><a class="btn" style="background:#0ea5e9" href="' + R.link('templates') + '">ডিজাইন দেখুন</a></div></div>' +
-      '<div class="wrap"><h2 class="sec-t">কেন আমাদের সিস্টেম?</h2><div class="grid g3">' + [
-        ['🧮', 'স্বয়ংক্রিয় হিসাব', 'মোট নম্বর, গ্রেড, GPA, মেধাক্রম — সব নিজে নিজে।'],
-        ['🎨', '১০০টি ডিজাইন', '১০ ক্যাটাগরির ১০০টি আলাদা A4 রেজাল্ট ডিজাইন।'],
-        ['🌐', 'বাংলা ও ইংরেজি', 'আপনার স্কুলের ড্যাশবোর্ড ও রেজাল্ট শিট যেকোনো ভাষায়।'],
-        ['📄', 'PDF ও প্রিন্ট', 'বাংলা ফন্টসহ নিখুঁত A4 PDF, একসাথে পুরো ক্লাসের।'],
-        ['🔒', 'নিরাপদ ডেটা', 'প্রতিটি স্কুলের তথ্য আলাদা; অন্য কেউ দেখতে পায় না।'],
-        ['📱', 'মোবাইল-বান্ধব', 'ফোন বা কম্পিউটার — সব জায়গায় কাজ করে।']
-      ].map(function (f) { return '<div class="card"><h3><span class="ic">' + f[0] + '</span>' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div>' +
-      '<h2 class="sec-t">১০ ক্যাটাগরি × ১০ ডিজাইন</h2><div class="grid g5">' + cats.map(function (c) { return '<div class="card" style="text-align:center"><b>' + c.bn + '</b><br><small>' + c.name + ' · ১০টি</small></div>'; }).join('') + '</div>' +
-      '<h2 class="sec-t">সাবস্ক্রিপশন</h2><div class="card" style="max-width:460px;margin:auto;text-align:center"><div class="price">৳১০০<small style="font-size:16px;color:#64748b"> থেকে</small></div><p>একটি প্রতিষ্ঠান · সব ফিচার · সীমাহীন শিক্ষার্থী</p><div id="pc">' + priceBox() + '</div><a class="btn" href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></div></div>');
-    R.api('publicInfo', {}, null, true).then(function (i) { var s = $('#pc', el); if (s) s.innerHTML = priceBox(i); }, function () { });
+      '<div class="hero mk-hero"><div class="wrap"><div class="hero-grid"><div class="hero-t">' +
+      '<span class="mk-badge">বাংলাদেশের স্কুল শিক্ষকদের জন্য</span>' +
+      '<h1>রেজাল্ট শিট বানানোর ঝামেলা শেষ — <span class="hl">নম্বর দিন, বাকিটা আমরা করি</span></h1>' +
+      '<p>স্বয়ংক্রিয় গ্রেড, জিপিএ ও মেধাক্রম। ১০০টি A4 ডিজাইনে মার্কশিট, নোটিশ বোর্ডের তালিকা, প্রত্যয়নপত্র ও ছাড়পত্র — সব এক জায়গায়।</p>' +
+      '<div class="mk-hb"><a class="btn sec" href="' + R.link('register') + '">মাত্র ১০০ টাকায় শুরু করুন</a><a class="btn" href="' + R.link('templates') + '">১০০টি ডিজাইন দেখুন</a></div>' +
+      '<ul class="mk-chips"><li>✓ ইনস্টল লাগে না</li><li>✓ মোবাইলেও চলে</li><li>✓ সীমাহীন শিক্ষার্থী</li><li>✓ বাংলা ও ইংরেজি</li></ul>' +
+      '<div id="ho"></div></div>' +
+      '<div class="mk-prev"><div class="mk-prev-in" id="hp"></div><span class="mk-tag t1">✓ স্বয়ংক্রিয় জিপিএ</span><span class="mk-tag t2">✓ মেধাক্রম</span></div></div></div></div>' +
+
+      '<div class="mk-strip"><div class="wrap"><div><b>১০০</b><span>রেজাল্ট ডিজাইন</span></div><div><b>A4</b><span>PDF ও প্রিন্ট</span></div><div><b>২ ভাষা</b><span>বাংলা · English</span></div><div><b>৳১০০</b><span>থেকে শুরু</span></div></div></div>' +
+
+      '<div class="wrap"><h2 class="sec-t">রেজাল্টের সময় শিক্ষকের যে কষ্টগুলো আর থাকবে না</h2>' +
+      '<div class="mk-cmp"><div class="card bad"><h3>😓 হাতে বা এক্সেলে</h3><ul>' + [
+        'প্রতিটি শিক্ষার্থীর মোট নম্বর ও জিপিএ হাতে হিসাব',
+        'মেধাক্রমে ভুলের ভয়, বারবার মিলিয়ে দেখা',
+        'ওয়ার্ডে একটি একটি করে শিট সাজানো',
+        'নোটিশ বোর্ডের তালিকা আবার নতুন করে টাইপ',
+        'প্রত্যয়নপত্র ও ছাড়পত্র হাতে লেখা',
+        'পরের বছর সব শিক্ষার্থী আবার শুরু থেকে এন্ট্রি'].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="card good"><h3>😊 আমাদের সিস্টেমে</h3><ul>' + [
+        'নম্বর দিলেই মোট, গ্রেড ও জিপিএ নিজে নিজে',
+        'মেধাক্রম স্বয়ংক্রিয়, একই নিয়মে সবার জন্য',
+        'এক ক্লিকে পুরো ক্লাসের রেজাল্ট শিট (PDF)',
+        'ক্লাসভিত্তিক তালিকা সরাসরি ছাপার উপযোগী',
+        'সিরিয়াল নম্বরসহ সনদ, নাম নির্বাচন করলেই তৈরি',
+        'এক ধাপে পরের শ্রেণিতে উত্তীর্ণ, ইতিহাস সংরক্ষিত'].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div></div></div>' +
+
+      '<div class="mk-band"><div class="wrap"><h2 class="sec-t" style="margin-top:0">যা যা পাচ্ছেন</h2><div class="grid g3">' +
+      feats.map(function (f) { return '<div class="card"><h3><span class="ic">' + f[0] + '</span>' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div></div></div>' +
+
+      '<div class="wrap"><h2 class="sec-t">শুরু করা কত সহজ</h2><div class="mk-steps">' + [
+        ['১', 'রেজিস্ট্রেশন', 'স্কুলের নাম, ঠিকানা ও লোগো দিয়ে ২ মিনিটে অ্যাকাউন্ট খুলুন।'],
+        ['২', 'তথ্য ও নম্বর দিন', 'শ্রেণি, বিষয় ও শিক্ষার্থী যোগ করে পরীক্ষার নম্বর এন্ট্রি করুন।'],
+        ['৩', 'রেজাল্ট শিট নিন', 'পছন্দের ডিজাইনে রেজাল্ট দেখুন, PDF করুন বা সরাসরি প্রিন্ট দিন।']
+      ].map(function (s) { return '<div class="card mk-step"><span class="n">' + s[0] + '</span><h3>' + s[1] + '</h3><p>' + s[2] + '</p></div>'; }).join('') + '</div></div>' +
+
+      '<div class="wrap"><h2 class="sec-t">আপনার স্কুলের রেজাল্ট শিট এমন দেখাবে</h2><p class="mk-lead">নিচের নমুনাগুলো আমাদের সিস্টেমের আসল রেজাল্ট শিট (নমুনা তথ্য দিয়ে)।</p><div class="gal mk-gal" id="sc"></div>' +
+      '<div style="text-align:center;margin-top:18px"><a class="btn" href="' + R.link('templates') + '">সব ১০০টি ডিজাইন দেখুন</a></div>' +
+      '<div class="mk-cats">' + cats.map(function (c) { return '<span>' + c.bn + '</span>'; }).join('') + '</div></div>' +
+
+      '<div class="mk-who"><div class="wrap"><h2 class="sec-t" style="margin-top:0">কাদের জন্য</h2><div class="mk-pills">' + ['কিন্ডারগার্টেন', 'প্রাথমিক বিদ্যালয়', 'মাধ্যমিক বিদ্যালয়', 'মাদ্রাসা', 'কোচিং সেন্টার'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div><p class="mk-lead">প্রধান শিক্ষক, শ্রেণি শিক্ষক বা অফিস সহকারী — যিনিই রেজাল্ট তৈরি করেন, তার সময় বাঁচাতে।</p></div></div>' +
+
+      '<div class="wrap"><h2 class="sec-t">সহজ ও স্বচ্ছ মূল্য</h2><div id="pc">' + pricing() + '</div><p class="mk-pay">পেমেন্ট: <b>বিকাশ</b> · <b>নগদ</b> · <b>রকেট</b> — Transaction ID জমা দিলে যাচাই করে চালু করা হয়।</p></div>' +
+
+      '<div class="wrap"><h2 class="sec-t">সাধারণ প্রশ্ন</h2><div class="mk-faq">' + FAQ[0].q.slice(0, 3).concat(FAQ[2].q.slice(0, 1)).map(function (x) { return '<details class="card"><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div><p style="text-align:center"><a href="' + R.link('faq') + '">সব প্রশ্ন ও উত্তর দেখুন →</a></p></div>' +
+      ctaBand('আজই আপনার স্কুলের প্রথম রেজাল্ট শিট বানান', 'রেজিস্ট্রেশন করে সাবস্ক্রিপশন নিলেই সব ফিচার চালু। প্রশ্ন থাকলে সরাসরি কল করুন।'));
+    heroPreview(el); showcase(el);
+    R.api('publicInfo', {}, null, true).then(function (i) {
+      var s = $('#pc', el); if (s) s.innerHTML = pricing(i);
+      var h = $('#ho', el);
+      if (h && i.slotsLeft > 0) h.innerHTML = '<div class="mk-hoff">🎉 প্রারম্ভিক অফার: প্রথম ' + N(i.introMonths) + ' মাস মাত্র ৳' + N(i.introPrice) + ' — আর ' + N(i.slotsLeft) + 'টি স্কুল বাকি</div>';
+    }, function () { });
   };
 
   P.about = function (el) {
-    mount(el, 'about', '<div class="wrap page prose"><h1>আমাদের সম্পর্কে</h1><p>বাংলাদেশের স্কুল ও শিক্ষাপ্রতিষ্ঠানের শিক্ষকদের সময় বাঁচাতে আমরা এই অনলাইন রেজাল্ট শিট জেনারেটর তৈরি করেছি। হাতে হিসাব ও ওয়ার্ড/এক্সেলে সাজানোর ঝামেলা ছাড়াই নম্বর থেকে সরাসরি সুন্দর রেজাল্ট শিট তৈরি করুন।</p><p>প্রতিটি স্কুলের ডেটা সম্পূর্ণ আলাদা ও সুরক্ষিত থাকে।</p></div>');
+    mount(el, 'about', phead('আমাদের সম্পর্কে', 'শিক্ষকের সময় বাঁচানোই আমাদের কাজ', 'বাংলাদেশের স্কুলের জন্য বানানো — যাতে রেজাল্টের হিসাব নয়, শিক্ষার্থীর দিকে বেশি সময় দেওয়া যায়।') +
+      '<div class="wrap page"><div class="grid g2"><div class="card"><h3>কেন বানানো হলো</h3><p>পরীক্ষার পর রেজাল্ট তৈরি মানেই দিনের পর দিন হিসাব, মিলিয়ে দেখা আর ওয়ার্ড বা এক্সেলে সাজানো। এই কাজটাই সহজ ও নির্ভুল করতে আমরা অনলাইন রেজাল্ট শিট জেনারেটর তৈরি করেছি।</p><p>নম্বর দিলেই সিস্টেম গ্রেড, জিপিএ ও মেধাক্রম বের করে এবং আপনার পছন্দের ডিজাইনে সুন্দর A4 রেজাল্ট শিট দেয়।</p></div>' +
+      '<div class="card"><h3>স্কুলের প্রতিদিনের কাজেও</h3><p>শুধু রেজাল্ট নয় — নোটিশ বোর্ডের ক্লাসভিত্তিক তালিকা, প্রত্যয়নপত্র, ছাড়পত্র এবং বছর শেষে পরের শ্রেণিতে উত্তীর্ণ করার কাজও এখানেই করা যায়।</p><p>সবকিছু মোবাইল বা কম্পিউটারের ব্রাউজারে চলে, আলাদা কিছু ইনস্টল করতে হয় না।</p></div></div>' +
+      '<h2 class="sec-t">আমাদের নীতি</h2><div class="grid g3">' + [
+        ['🔒', 'ডেটা আপনার', 'প্রতিটি স্কুলের তথ্য আলাদা। অন্য কেউ দেখতে পায় না এবং তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।'],
+        ['💬', 'সহজ ভাষা, সরাসরি সহায়তা', 'পুরো সিস্টেম বাংলায়। সমস্যা হলে সরাসরি কল বা ইমেইল করুন।'],
+        ['💰', 'স্বচ্ছ মূল্য', 'লুকানো খরচ নেই। সব ফিচার সব প্ল্যানে; মেয়াদ শেষ হলেও আপনার তথ্য থাকে।']
+      ].map(function (f) { return '<div class="card"><h3><span class="ic">' + f[0] + '</span>' + f[1] + '</h3><p>' + f[2] + '</p></div>'; }).join('') + '</div></div>' +
+      ctaBand('আপনার স্কুলেও শুরু করুন', 'রেজিস্ট্রেশন করে আজই প্রথম রেজাল্ট শিট বানান।'));
   };
+
   P.plans = function (el) {
-    mount(el, 'plans', '<div class="wrap page"><h1>সাবস্ক্রিপশন পরিকল্পনা</h1><div class="grid g2"><div class="card"><div class="price">৳১০০ থেকে</div><div id="pc2">' + priceBox() + '</div><ul><li>একটি স্কুল/প্রতিষ্ঠান</li><li>সীমাহীন শিক্ষার্থী ও রেজাল্ট</li><li>১০০টি ডিজাইন, PDF ও প্রিন্ট</li><li>বাংলা ও ইংরেজি</li></ul><a class="btn" href="' + R.link('register') + '">শুরু করুন</a></div><div class="card"><h3>পেমেন্ট পদ্ধতি</h3><ol><li>রেজিস্ট্রেশন করে লগইন করুন</li><li>ড্যাশবোর্ডে "সাবস্ক্রিপশন" খুলুন</li><li>কত মেয়াদের জন্য নেবেন বেছে নিন; বিকাশ/নগদ/রকেটে ওই টাকা পাঠান</li><li>Transaction ID জমা দিন</li><li>অ্যাডমিন যাচাই করলেই সাবস্ক্রিপশন চালু</li></ol><p><small>মেয়াদ শেষ হলেও পুরোনো তথ্য সংরক্ষিত থাকে। নবায়ন করলেই আবার চালু।</small></p></div></div></div>');
-    R.api('publicInfo', {}, null, true).then(function (i) { var s = $('#pc2', el); if (s) s.innerHTML = priceBox(i); }, function () { });
+    mount(el, 'plans', phead('প্ল্যান ও মূল্য', 'সহজ, স্বচ্ছ মূল্য', 'সব ফিচার সব প্ল্যানে। একসঙ্গে যত বেশি মাস নেবেন, তত সাশ্রয়।') +
+      '<div class="wrap page"><div id="pc2">' + pricing() + '</div>' +
+      '<h2 class="sec-t">সব প্ল্যানে যা থাকছে</h2><div class="mk-incl">' + ['১০০টি A4 রেজাল্ট ডিজাইন', 'স্বয়ংক্রিয় গ্রেড, জিপিএ ও মেধাক্রম', 'PDF ও প্রিন্ট (একক ও পুরো ক্লাস)', 'ক্লাসভিত্তিক শর্ট রেজাল্ট', 'প্রত্যয়নপত্র ও ছাড়পত্র', 'পরের শ্রেণিতে উত্তীর্ণকরণ', 'বাংলা ও ইংরেজি', 'সীমাহীন শিক্ষার্থী ও পরীক্ষা'].map(function (x) { return '<span>✓ ' + x + '</span>'; }).join('') + '</div>' +
+      '<div class="grid g2" style="margin-top:34px"><div class="card"><h3>কীভাবে পেমেন্ট করবেন</h3><ol class="mk-ol"><li>রেজিস্ট্রেশন করে লগইন করুন</li><li>ড্যাশবোর্ডে "সাবস্ক্রিপশন" খুলুন</li><li>কত মেয়াদের জন্য নেবেন বেছে নিন; বিকাশ/নগদ/রকেটে ওই টাকা পাঠান</li><li>Transaction ID জমা দিন</li><li>যাচাই হলেই সাবস্ক্রিপশন চালু</li></ol></div>' +
+      '<div class="card"><h3>জেনে রাখুন</h3><ul class="mk-ul"><li>একটি সাবস্ক্রিপশন একটি প্রতিষ্ঠানের জন্য।</li><li>মেয়াদ শেষ হলেও পুরোনো তথ্য ও রেজাল্ট সংরক্ষিত থাকে। নবায়ন করলেই আবার চালু।</li><li>প্রশ্ন থাকলে কল করুন: <b>' + esc(CFG.CONTACT_PHONE || '') + '</b></li></ul></div></div></div>' +
+      ctaBand('এখনই শুরু করুন', '১০০ টাকা থেকে — সব ফিচারসহ।'));
+    R.api('publicInfo', {}, null, true).then(function (i) { var s = $('#pc2', el); if (s) s.innerHTML = pricing(i); }, function () { });
   };
+
   P.faq = function (el) {
-    var q = [['এক অ্যাকাউন্টে কয়টি স্কুল?', 'একটি অ্যাকাউন্ট একটি প্রতিষ্ঠানের জন্য।'], ['মেয়াদ শেষ হলে ডেটা কি মুছে যাবে?', 'না। পুরোনো তথ্য ও সংরক্ষিত রেজাল্ট থাকবে; শুধু নতুন নম্বর এন্ট্রি ও রেজাল্ট তৈরি বন্ধ থাকবে।'], ['ইংরেজিতে রেজাল্ট শিট হবে?', 'হ্যাঁ। ড্যাশবোর্ডের "ভাষা" অপশন থেকে ইংরেজি নির্বাচন করুন।'], ['একসাথে পুরো ক্লাসের PDF?', 'হ্যাঁ, একটি PDF-এ সব শিক্ষার্থীর পৃষ্ঠা পাবেন।'], ['পেমেন্ট কীভাবে?', 'বিকাশ/নগদ/রকেটে পাঠিয়ে Transaction ID জমা দিন; অ্যাডমিন অনুমোদন করলে চালু হবে।'], ['কত টাকা? একসঙ্গে অনেক মাস নেওয়া যায়?', 'হ্যাঁ। ১ মাস ১০০ টাকা, ১২ মাস ১,০০০ টাকা, ২৪ মাস ১,৫০০ টাকা। নতুন স্কুলের জন্য চালু থাকলে প্রারম্ভিক অফারে প্রথম ১২ মাস ১০০ টাকা। ড্যাশবোর্ডের সাবস্ক্রিপশন পাতায় সঠিক মূল্য দেখানো হয়।']];
-    mount(el, 'faq', '<div class="wrap page"><h1>সচরাচর জিজ্ঞাসা</h1>' + q.map(function (x) { return '<details class="card"><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div>');
+    mount(el, 'faq', phead('সহায়তা', 'সচরাচর জিজ্ঞাসা', 'আপনার প্রশ্নের উত্তর এখানে না পেলে সরাসরি যোগাযোগ করুন।') +
+      '<div class="wrap page mk-faqp">' + FAQ.map(function (g) {
+        return '<h2 class="mk-gh">' + g.g + '</h2>' + g.q.map(function (x) { return '<details class="card"><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('');
+      }).join('') + '</div>' + ctaBand('উত্তর খুঁজে পাননি?', 'কল বা ইমেইল করুন — আমরা সাহায্য করব।'));
   };
+
   P.contact = function (el) {
-    mount(el, 'contact', '<div class="wrap page prose"><h1>যোগাযোগ</h1><p>যেকোনো সমস্যা বা প্রশ্নে যোগাযোগ করুন।</p><div class="card"><p>📞 মোবাইল: <b>' + esc(CFG.CONTACT_PHONE || 'আপনার নম্বর এখানে (RSG_CONFIG.CONTACT_PHONE)') + '</b></p><p>✉️ ইমেইল: <b>' + esc(CFG.CONTACT_EMAIL || 'আপনার ইমেইল (RSG_CONFIG.CONTACT_EMAIL)') + '</b></p></div></div>');
+    var ph = CFG.CONTACT_PHONE || '', em = CFG.CONTACT_EMAIL || '';
+    mount(el, 'contact', phead('যোগাযোগ', 'আমরা পাশে আছি', 'রেজিস্ট্রেশন, পেমেন্ট, পাসওয়ার্ড বা যেকোনো সমস্যায় যোগাযোগ করুন।') +
+      '<div class="wrap page"><div class="grid g2"><div class="card mk-cc"><span class="ic">📞</span><h3>কল করুন</h3><p class="big">' + esc(ph || 'নম্বর যোগ করুন') + '</p><a class="btn" href="tel:' + esc(ph) + '">এখনই কল করুন</a></div>' +
+      '<div class="card mk-cc"><span class="ic">✉️</span><h3>ইমেইল করুন</h3><p class="big">' + esc(em || 'ইমেইল যোগ করুন') + '</p><a class="btn ghost" href="mailto:' + esc(em) + '?subject=' + encodeURIComponent('রেজাল্ট শিট জেনারেটর — সহায়তা') + '">ইমেইল পাঠান</a></div></div>' +
+      '<h2 class="sec-t">কী বিষয়ে সাহায্য পাবেন</h2><div class="mk-incl">' + ['রেজিস্ট্রেশন ও লগইন', 'পেমেন্ট ও সাবস্ক্রিপশন', 'পাসওয়ার্ড পুনরুদ্ধার', 'রেজাল্ট ও ডিজাইন সংক্রান্ত', 'প্রত্যয়নপত্র/ছাড়পত্র', 'বছর শেষে উত্তীর্ণকরণ'].map(function (x) { return '<span>✓ ' + x + '</span>'; }).join('') + '</div></div>');
   };
+
   P.terms = function (el) {
-    mount(el, 'terms', '<div class="wrap page prose"><h1>ব্যবহারবিধি ও গোপনীয়তা নীতি</h1><h3>ব্যবহারবিধি</h3><ul><li>একটি সাবস্ক্রিপশন একটি প্রতিষ্ঠানের জন্য; শেয়ার/পুনঃবিক্রয় নিষিদ্ধ।</li><li>পেমেন্ট ফেরতযোগ্য নয় (ভুল পেমেন্ট ছাড়া)।</li><li>ভুল নম্বর/তথ্যের দায় ব্যবহারকারীর।</li><li>অপব্যবহারে অ্যাকাউন্ট নিষ্ক্রিয় করা যাবে।</li></ul><h3>গোপনীয়তা</h3><ul><li>আপনার স্কুলের ডেটা অন্য কেউ দেখতে পায় না।</li><li>পাসওয়ার্ড হ্যাশ করে রাখা হয়।</li><li>তৃতীয় পক্ষের কাছে ডেটা বিক্রি করা হয় না।</li><li>মেয়াদ শেষ হলেও আপনার ডেটা সংরক্ষিত থাকে।</li></ul></div>');
+    mount(el, 'terms', phead('', 'ব্যবহারবিধি ও গোপনীয়তা নীতি', '') +
+      '<div class="wrap page prose"><div class="card"><h3>ব্যবহারবিধি</h3><ul><li>একটি সাবস্ক্রিপশন একটি প্রতিষ্ঠানের জন্য; শেয়ার/পুনঃবিক্রয় নিষিদ্ধ।</li><li>পেমেন্ট ফেরতযোগ্য নয় (ভুল পেমেন্ট ছাড়া)।</li><li>ভুল নম্বর/তথ্যের দায় ব্যবহারকারীর।</li><li>অপব্যবহারে অ্যাকাউন্ট নিষ্ক্রিয় করা যাবে।</li></ul></div>' +
+      '<div class="card" style="margin-top:16px"><h3>গোপনীয়তা</h3><ul><li>আপনার স্কুলের ডেটা অন্য কেউ দেখতে পায় না।</li><li>পাসওয়ার্ড হ্যাশ করে রাখা হয়।</li><li>তৃতীয় পক্ষের কাছে ডেটা বিক্রি করা হয় না।</li><li>মেয়াদ শেষ হলেও আপনার ডেটা সংরক্ষিত থাকে।</li></ul></div></div>');
   };
 
   P.templates = function (el) {
-    mount(el, 'templates', '<div class="wrap page"><h1>১০০টি রেজাল্ট শিট ডিজাইন</h1><p>প্রতিটি ডিজাইন A4 সাইজে। "বড় প্রিভিউ" চাপলে পূর্ণ আকারে দেখুন। নমুনা ডেটা দিয়ে দেখানো হচ্ছে।</p><div id="g"></div></div>');
+    mount(el, 'templates', phead('১০০টি ডিজাইন', 'আপনার স্কুলের জন্য সঠিক ডিজাইনটি বেছে নিন', '১০ ক্যাটাগরি × ১০ ডিজাইন। প্রতিটি A4 সাইজে, স্কুলের লোগো ও নামসহ। "বড় প্রিভিউ" চাপলে পূর্ণ আকারে দেখুন (নমুনা তথ্য দিয়ে)।') +
+      '<div class="wrap page"><div id="g"></div></div>' + ctaBand('পছন্দ হয়েছে?', 'রেজিস্ট্রেশন করে নিজের স্কুলের তথ্য দিয়ে দেখুন।'));
     R.gallery($('#g', el), { lang: 'bn' });
   };
 
+  /* লগইন/রেজিস্ট্রেশনের পাশের প্যানেল */
+  function authSide(title, pts) {
+    return '<aside class="auth-side"><h2>' + title + '</h2><ul>' + pts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul><p class="as-c">সহায়তা: ' + esc(CFG.CONTACT_PHONE || '') + '</p></aside>';
+  }
+
   P.login = function (el) {
-    mount(el, 'login', '<div class="wrap"><div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin:14px 0 0"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p><div id="fgbox" style="display:none;margin-top:12px"></div><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div>');
+    mount(el, 'login', '<div class="wrap"><div class="auth2">' + authSide('আবার স্বাগতম', ['নম্বর এন্ট্রি ও রেজাল্ট তৈরি', 'ক্লাসভিত্তিক তালিকা, প্রত্যয়নপত্র ও ছাড়পত্র', 'PDF ও প্রিন্ট — মোবাইল বা কম্পিউটারে']) + '<div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin:14px 0 0"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p><div id="fgbox" style="display:none;margin-top:12px"></div><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div></div>');
     $('#f', el).onsubmit = function (ev) {
       ev.preventDefault();
       var d = R.formData(ev.target);
@@ -260,7 +378,7 @@
   };
 
   P.register = function (el) {
-    mount(el, 'register', '<div class="wrap"><div class="card authbox wide"><h2>স্কুল রেজিস্ট্রেশন</h2><div id="e"></div><form class="form cols" id="f">' +
+    mount(el, 'register', '<div class="wrap"><div class="auth2 reg">' + authSide('২ মিনিটে শুরু করুন', ['স্কুলের নাম ও লোগোসহ অ্যাকাউন্ট খুলুন', '১০০টি A4 ডিজাইনের যেকোনোটি বেছে নিন', 'সাবস্ক্রিপশন ১০০ টাকা থেকে', 'পাসওয়ার্ড নিরাপদে হ্যাশ করে রাখা হয়']) + '<div class="card authbox wide"><h2>স্কুল রেজিস্ট্রেশন</h2><div id="e"></div><form class="form cols" id="f">' +
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (বাংলা) *</label><input name="nameBn" required maxlength="150"></div>' +
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (ইংরেজি) *</label><input name="nameEn" required maxlength="150"></div>' +
       '<div class="fld full"><label>ঠিকানা *</label><input name="address" required maxlength="300"></div>' +
@@ -273,7 +391,7 @@
       '<div class="fld"><label>ইউজারনেম *</label><input name="username" required pattern="[A-Za-z0-9_]{4,20}" autocomplete="username"><small>৪-২০ অক্ষর: ইংরেজি অক্ষর, সংখ্যা, _</small></div>' +
       '<div class="fld"><label>পাসওয়ার্ড * (কমপক্ষে ৮)</label><input name="password" type="password" required minlength="8" autocomplete="new-password"></div>' +
       '<div class="fld full"><label><input type="checkbox" required style="width:auto"> আমি <a href="' + R.link('terms') + '" target="_blank">ব্যবহারবিধি</a> মেনে নিচ্ছি</label></div>' +
-      '<div class="fld full"><button class="btn">রেজিস্ট্রেশন করুন</button></div></form></div></div>');
+      '<div class="fld full"><button class="btn">রেজিস্ট্রেশন করুন</button></div></form></div></div></div>');
     R.bindImagePickers(el);
     $('#f', el).onsubmit = function (ev) {
       ev.preventDefault();
