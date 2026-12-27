@@ -46,19 +46,19 @@
 
   R.addI18n({
     bn: {
-      m_online: 'অনলাইনে রেজাল্ট', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজে স্কুল কোড দিয়ে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
+      m_online: 'অনলাইনে রেজাল্ট', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজের স্কুল তালিকা থেকে স্কুল বেছে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
       on_enable: 'অনলাইনে রেজাল্ট দেখা চালু', on_verify: 'যাচাই পদ্ধতি', on_v_name: 'শ্রেণি + রোল + শিক্ষার্থীর নাম (নিরাপদ, প্রস্তাবিত)', on_v_roll: 'শুধু শ্রেণি + রোল (সহজ, কিন্তু যে কেউ রোল ঘুরিয়ে অন্যের ফল দেখতে পারবে)',
       on_code: 'আপনার স্কুল কোড', on_link: 'রেজাল্ট দেখার লিংক', on_hint: 'এই লিংক অভিভাবকদের নোটিশ, মেসেজ বা গ্রুপে জানিয়ে দিন। অভিভাবক এই সাইটেই রেজাল্ট দেখবেন।', on_copy: 'কপি', on_copied: 'কপি হয়েছে', on_open: 'খুলে দেখুন',
       on_exams: 'কোন পরীক্ষার ফল অনলাইনে প্রকাশ হবে', on_pub: 'প্রকাশিত', on_unpub: 'প্রকাশ করুন', on_hide: 'প্রকাশ বন্ধ', on_none: 'এখনো কোনো পরীক্ষা নেই।',
-      on_note: 'শুধু "ফলাফল সংরক্ষণ" করা শিক্ষার্থীর রেজাল্ট দেখা যায়। সাবস্ক্রিপশন সক্রিয় না থাকলে অনলাইন রেজাল্ট বন্ধ থাকে। একই রোলের একাধিক শিক্ষার্থী থাকলে "শুধু রোল" পদ্ধতিতে রেজাল্ট দেখানো হয় না, নাম যাচাই পদ্ধতি ব্যবহার করুন।',
+      on_note: 'শুধু "ফলাফল সংরক্ষণ" করা শিক্ষার্থীর রেজাল্ট দেখা যায়। সাবস্ক্রিপশন সক্রিয় না থাকলে অনলাইন রেজাল্ট বন্ধ থাকে। একই শ্রেণিতে একই রোলের একাধিক শিক্ষার্থী থাকলে (যেমন আলাদা শাখায়) সেই রোলের রেজাল্ট দেখানো হয় না, তাই রোল অনন্য রাখুন। আপনার স্কুল "রেজাল্ট দেখুন" পেজের তালিকায় দেখা যাবে।',
       on_saved: 'সংরক্ষিত', on_off: 'বন্ধ আছে। চালু করলে একটি স্কুল কোড ও লিংক তৈরি হবে।'
     },
     en: {
-      m_online: 'Online result', on_intro: 'Parents and students can open your school link, enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
+      m_online: 'Online result', on_intro: 'Parents and students can open your school link (or pick your school from the list on the "View Result" page), enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
       on_enable: 'Enable viewing results online', on_verify: 'Verification', on_v_name: 'Class + roll + student name (safer, recommended)', on_v_roll: 'Class + roll only (simple, but anyone can try other rolls)',
       on_code: 'Your school code', on_link: 'Result link', on_hint: 'Share this link with parents by notice, message or group. Parents view the result on this site.', on_copy: 'Copy', on_copied: 'Copied', on_open: 'Open',
       on_exams: 'Which exams are published online', on_pub: 'Published', on_unpub: 'Publish', on_hide: 'Unpublish', on_none: 'No exams yet.',
-      on_note: 'Only students whose results are saved can be viewed. Online results are off while the subscription is inactive. If two students share a roll, the "roll only" method will not show a result, so use name verification.',
+      on_note: 'Only students whose results are saved can be viewed. Online results are off while the subscription is inactive. If two students in a class share a roll (e.g. different sections), that roll will not show a result, so keep rolls unique. Your school appears in the list on the "View Result" page.',
       on_saved: 'Saved', on_off: 'Currently off. Turning it on creates a school code and link.'
     }
   });
@@ -151,7 +151,6 @@
     box.innerHTML = '<div class="card"><p style="margin-top:0">' + t('on_intro') + '</p>' +
       '<div class="form cols">' +
       fld('', '<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="oe"' + (sc.online ? ' checked' : '') + '> ' + t('on_enable') + '</label>', true) +
-      fld(t('on_verify'), '<select id="ov"><option value="roll_name"' + (sc.pubVerify !== 'roll' ? ' selected' : '') + '>' + t('on_v_name') + '</option><option value="roll"' + (sc.pubVerify === 'roll' ? ' selected' : '') + '>' + t('on_v_roll') + '</option></select>', true) +
       '<div class="fld full row"><button class="btn" id="os">' + t('save') + '</button></div></div>' +
       (sc.online && sc.pubCode ? '<hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><div class="form cols">' +
         fld(t('on_code'), '<input readonly value="' + esc(sc.pubCode) + '" style="font-weight:800;letter-spacing:2px;max-width:200px">') +
@@ -163,7 +162,7 @@
         return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + (e.pub ? ' <span class="badge ok">' + t('on_pub') + '</span>' : '') + '</td><td><button class="btn sm ' + (e.pub ? 'sec' : '') + '" data-p="' + esc(e.id) + '" data-v="' + (e.pub ? '0' : '1') + '">' + (e.pub ? t('on_hide') : t('on_unpub')) + '</button></td></tr>';
       }).join('')) + '<p style="color:#6b7280;font-size:14px">' + t('on_note') + '</p></div>';
     $('#os', box).onclick = function () {
-      R.run(R.api('setOnline', { enabled: $('#oe', box).checked, verify: $('#ov', box).value }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
+      R.run(R.api('setOnline', { enabled: $('#oe', box).checked, verify: 'roll' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
     };
     $$('[data-cp]', box).forEach(function (b) {
       b.onclick = function () {

@@ -428,3 +428,10 @@ details.card[open] summary:after{content:"−"}
 .rs-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .rs-sum div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
 .rs-sum span{display:block;font-size:13px;color:var(--mut)}.rs-sum b{font-size:18px}
+
+/* রেজাল্ট পেজ: স্কুল তালিকা */
+.rs-list{display:grid;gap:8px;margin-top:6px}
+.rs-item{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--bd,#e5e7eb);border-radius:10px;text-decoration:none;color:inherit;background:#fff}
+.rs-item:hover,.rs-item:focus{border-color:#2563eb;background:#f8fafc}
+.rs-item b{font-size:16px}
+.rs-item span{font-size:13px;color:#6b7280}
