@@ -46,19 +46,19 @@
 
   R.addI18n({
     bn: {
-      m_online: 'অনলাইনে রেজাল্ট', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজের স্কুল তালিকা থেকে স্কুল বেছে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
+      m_online: 'অনলাইনে রেজাল্ট', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজে স্কুল কোড দিয়ে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
       on_enable: 'অনলাইনে রেজাল্ট দেখা চালু', on_verify: 'যাচাই পদ্ধতি', on_v_name: 'শ্রেণি + রোল + শিক্ষার্থীর নাম (নিরাপদ, প্রস্তাবিত)', on_v_roll: 'শুধু শ্রেণি + রোল (সহজ, কিন্তু যে কেউ রোল ঘুরিয়ে অন্যের ফল দেখতে পারবে)',
       on_code: 'আপনার স্কুল কোড', on_link: 'রেজাল্ট দেখার লিংক', on_hint: 'এই লিংক অভিভাবকদের নোটিশ, মেসেজ বা গ্রুপে জানিয়ে দিন। অভিভাবক এই সাইটেই রেজাল্ট দেখবেন।', on_copy: 'কপি', on_copied: 'কপি হয়েছে', on_open: 'খুলে দেখুন',
       on_exams: 'কোন পরীক্ষার ফল অনলাইনে প্রকাশ হবে', on_pub: 'প্রকাশিত', on_unpub: 'প্রকাশ করুন', on_hide: 'প্রকাশ বন্ধ', on_none: 'এখনো কোনো পরীক্ষা নেই।',
-      on_note: 'শুধু "ফলাফল সংরক্ষণ" করা শিক্ষার্থীর রেজাল্ট দেখা যায়। সাবস্ক্রিপশন সক্রিয় না থাকলে অনলাইন রেজাল্ট বন্ধ থাকে। একই শ্রেণিতে একই রোলের একাধিক শিক্ষার্থী থাকলে (যেমন আলাদা শাখায়) সেই রোলের রেজাল্ট দেখানো হয় না, তাই রোল অনন্য রাখুন। আপনার স্কুল "রেজাল্ট দেখুন" পেজের তালিকায় দেখা যাবে।',
+      on_note: 'শুধু "ফলাফল সংরক্ষণ" করা শিক্ষার্থীর রেজাল্ট দেখা যায়। সাবস্ক্রিপশন সক্রিয় না থাকলে অনলাইন রেজাল্ট বন্ধ থাকে। একই শ্রেণিতে একই রোলের একাধিক শিক্ষার্থী থাকলে (যেমন আলাদা শাখায়) সেই রোলের রেজাল্ট দেখানো হয় না, তাই রোল অনন্য রাখুন।',
       on_saved: 'সংরক্ষিত', on_off: 'বন্ধ আছে। চালু করলে একটি স্কুল কোড ও লিংক তৈরি হবে।'
     },
     en: {
-      m_online: 'Online result', on_intro: 'Parents and students can open your school link (or pick your school from the list on the "View Result" page), enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
+      m_online: 'Online result', on_intro: 'Parents and students can open your school link (or enter your school code on the "View Result" page), enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
       on_enable: 'Enable viewing results online', on_verify: 'Verification', on_v_name: 'Class + roll + student name (safer, recommended)', on_v_roll: 'Class + roll only (simple, but anyone can try other rolls)',
       on_code: 'Your school code', on_link: 'Result link', on_hint: 'Share this link with parents by notice, message or group. Parents view the result on this site.', on_copy: 'Copy', on_copied: 'Copied', on_open: 'Open',
       on_exams: 'Which exams are published online', on_pub: 'Published', on_unpub: 'Publish', on_hide: 'Unpublish', on_none: 'No exams yet.',
-      on_note: 'Only students whose results are saved can be viewed. Online results are off while the subscription is inactive. If two students in a class share a roll (e.g. different sections), that roll will not show a result, so keep rolls unique. Your school appears in the list on the "View Result" page.',
+      on_note: 'Only students whose results are saved can be viewed. Online results are off while the subscription is inactive. If two students in a class share a roll (e.g. different sections), that roll will not show a result, so keep rolls unique.',
       on_saved: 'Saved', on_off: 'Currently off. Turning it on creates a school code and link.'
     }
   });
