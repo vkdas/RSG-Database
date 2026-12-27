@@ -418,3 +418,13 @@ details.card[open] summary:after{content:"−"}
  .mk-hb .btn{width:100%}
  .mk-pp{font-size:38px}
 }
+
+/* ---------- অনলাইন রেজাল্ট (পাবলিক) ---------- */
+.rs-wrap{max-width:760px}
+.rs-card{margin:0 auto 16px}
+.rs-head{text-align:center;margin-bottom:12px}
+.rs-head img{max-height:72px;max-width:160px;object-fit:contain;margin-bottom:6px}
+.rs-head h2{margin:0;font-size:22px}.rs-head p{margin:4px 0 0;color:var(--mut)}
+.rs-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.rs-sum div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.rs-sum span{display:block;font-size:13px;color:var(--mut)}.rs-sum b{font-size:18px}

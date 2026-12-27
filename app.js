@@ -164,13 +164,13 @@
   /* ---------- পাবলিক লেআউট ---------- */
   function shell(active, body) {
     var logged = !!R.token(false);
-    var items = [['home', 'হোম'], ['about', 'পরিচিতি'], ['plans', 'প্ল্যান'], ['templates', '১০০ ডিজাইন'], ['faq', 'FAQ'], ['contact', 'যোগাযোগ']];
+    var items = [['home', 'হোম'], ['about', 'পরিচিতি'], ['plans', 'প্ল্যান'], ['templates', '১০০ ডিজাইন'], ['result', 'রেজাল্ট দেখুন'], ['faq', 'FAQ'], ['contact', 'যোগাযোগ']];
     return '<div class="nav"><div class="wrap"><a class="brand" href="' + R.link('home') + '">📄 <span>' + esc(CFG.BRAND) + '</span></a><button class="burger" id="rsg-burger">☰</button><ul id="rsg-nav">' +
       items.map(function (i) { return '<li><a class="' + (i[0] === active ? 'on' : '') + '" href="' + R.link(i[0]) + '">' + i[1] + '</a></li>'; }).join('') +
       (logged ? '<li><a class="btn sm" href="' + R.link('dashboard') + '">ড্যাশবোর্ড</a></li>' : '<li><a href="' + R.link('login') + '">লগইন</a></li><li><a class="btn sm" href="' + R.link('register') + '">রেজিস্ট্রেশন</a></li>') +
       '</ul></div></div>' + body +
       '<div class="foot foot2"><div class="wrap"><div class="f-grid"><div><div class="f-brand">📄 ' + esc(CFG.BRAND) + '</div><p>বাংলাদেশের স্কুলের জন্য অনলাইন রেজাল্ট শিট জেনারেটর — নম্বর দিন, রেজাল্ট শিট নিন।</p></div>' +
-      '<div><h4>দ্রুত লিংক</h4><a href="' + R.link('plans') + '">প্ল্যান ও মূল্য</a><a href="' + R.link('templates') + '">১০০টি ডিজাইন</a><a href="' + R.link('faq') + '">সচরাচর জিজ্ঞাসা</a><a href="' + R.link('register') + '">রেজিস্ট্রেশন</a><a href="' + R.link('login') + '">লগইন</a></div>' +
+      '<div><h4>দ্রুত লিংক</h4><a href="' + R.link('plans') + '">প্ল্যান ও মূল্য</a><a href="' + R.link('templates') + '">১০০টি ডিজাইন</a><a href="' + R.link('result') + '">রেজাল্ট দেখুন</a><a href="' + R.link('faq') + '">সচরাচর জিজ্ঞাসা</a><a href="' + R.link('register') + '">রেজিস্ট্রেশন</a><a href="' + R.link('login') + '">লগইন</a></div>' +
       '<div><h4>যোগাযোগ</h4>' + (CFG.CONTACT_PHONE ? '<a href="tel:' + esc(CFG.CONTACT_PHONE) + '">📞 ' + esc(CFG.CONTACT_PHONE) + '</a>' : '') + (CFG.CONTACT_EMAIL ? '<a href="mailto:' + esc(CFG.CONTACT_EMAIL) + '">✉️ ' + esc(CFG.CONTACT_EMAIL) + '</a>' : '') + '<a href="' + R.link('contact') + '">যোগাযোগ পাতা</a></div></div>' +
       '<div class="f-b"><span>© ' + new Date().getFullYear() + ' ' + esc(CFG.BRAND) + '</span><a href="' + R.link('terms') + '">ব্যবহারবিধি ও গোপনীয়তা নীতি</a></div></div></div>';
   }
@@ -184,7 +184,7 @@
 
   /* ===================== পাবলিক পেজ (মার্কেটিং) ===================== */
   var N = function (n) { return R.TemplateLib.N(n, 'bn'); };
-  var FAQ = [{"g": "শুরু ও মূল্য", "q": [["কত টাকা লাগে? একসঙ্গে অনেক মাস নেওয়া যায়?", "১ মাস ১০০ টাকা, ১২ মাস ১,০০০ টাকা, ২৪ মাস ১,৫০০ টাকা। একসঙ্গে সর্বোচ্চ ৬০ মাস পর্যন্ত নেওয়া যায়। নতুন স্কুলের জন্য প্রারম্ভিক অফার চালু থাকলে প্রথম ১২ মাস মাত্র ১০০ টাকা। সঠিক মূল্য ড্যাশবোর্ডের সাবস্ক্রিপশন পাতায় দেখা যায়।"], ["পেমেন্ট কীভাবে করব?", "ড্যাশবোর্ডের সাবস্ক্রিপশন পাতা থেকে মেয়াদ বেছে নিন, বিকাশ/নগদ/রকেটে টাকা পাঠিয়ে Transaction ID জমা দিন। যাচাই হলেই সাবস্ক্রিপশন চালু হয়।"], ["এক অ্যাকাউন্টে কয়টি স্কুল?", "একটি অ্যাকাউন্ট একটি প্রতিষ্ঠানের জন্য।"], ["কম্পিউটার বা আলাদা সফটওয়্যার লাগবে?", "না। ফোন বা কম্পিউটারের ব্রাউজার থাকলেই হবে, কিছু ইনস্টল করতে হয় না।"], ["মেয়াদ শেষ হলে ডেটা কি মুছে যাবে?", "না। পুরোনো তথ্য ও সংরক্ষিত রেজাল্ট থাকবে; শুধু নতুন নম্বর এন্ট্রি ও রেজাল্ট তৈরি বন্ধ থাকবে। নবায়ন করলেই আবার চালু।"]]}, {"g": "ফিচার", "q": [["রেজাল্ট কীভাবে তৈরি হয়?", "শ্রেণি, বিষয় ও শিক্ষার্থী যোগ করে পরীক্ষার নম্বর দিন। সিস্টেম নিজেই মোট নম্বর, গ্রেড, জিপিএ, পাস/ফেল ও মেধাক্রম বের করে দেয়।"], ["স্কুলের নিজস্ব গ্রেডিং নিয়ম দেওয়া যায়?", "হ্যাঁ। ডিফল্ট গ্রেডিংয়ের পাশাপাশি নিজের নিয়ম সেট করা যায়।"], ["একসাথে পুরো ক্লাসের PDF পাব?", "হ্যাঁ, একটি PDF-এ সব শিক্ষার্থীর পৃষ্ঠা পাবেন। একজনের আলাদা শিটও করা যায়।"], ["নোটিশ বোর্ডে লাগানোর জন্য ক্লাসভিত্তিক তালিকা হবে?", "হ্যাঁ। ক্লাসভিত্তিক শর্ট রেজাল্টে পুরো শ্রেণির ফলাফল এক তালিকায় পাবেন। ল্যান্ডস্কেপ বা পোর্ট্রেট এবং মেধা বা রোল অনুযায়ী সাজানো যায়।"], ["প্রত্যয়নপত্র ও ছাড়পত্র দেওয়া যায়?", "হ্যাঁ। প্রতিটির ক্রমিক সিরিয়াল নম্বর থাকে এবং স্কুলের নির্বাচিত ডিজাইনে ছাপা হয়।"], ["পরের বছর শিক্ষার্থীদের কীভাবে পরের ক্লাসে নেব?", "\"উত্তীর্ণ করুন\" থেকে মেধাক্রম অনুযায়ী নতুন রোলসহ শিক্ষার্থীদের পরের শ্রেণিতে নিন। আগের বছরের রেজাল্ট অক্ষত থাকে এবং নতুন বছরের জন্য পরীক্ষা কপি করা যায়।"], ["ইংরেজিতে রেজাল্ট শিট হবে?", "হ্যাঁ। ড্যাশবোর্ডের \"ভাষা\" অপশন থেকে ইংরেজি নির্বাচন করুন।"]]}, {"g": "ডেটা ও নিরাপত্তা", "q": [["আমার স্কুলের ডেটা কি নিরাপদ?", "প্রতিটি স্কুলের ডেটা আলাদা, অন্য কেউ দেখতে পায় না। পাসওয়ার্ড হ্যাশ করে রাখা হয় এবং তৃতীয় পক্ষের কাছে ডেটা বিক্রি করা হয় না।"], ["পাসওয়ার্ড ভুলে গেলে কী করব?", "লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন। নিবন্ধিত ইমেইলে ৬ অঙ্কের কোড যাবে। ইমেইল না দিয়ে থাকলে আমাদের সঙ্গে যোগাযোগ করুন।"]]}];
+  var FAQ = [{"g": "শুরু ও মূল্য", "q": [["কত টাকা লাগে? একসঙ্গে অনেক মাস নেওয়া যায়?", "১ মাস ১০০ টাকা, ১২ মাস ১,০০০ টাকা, ২৪ মাস ১,৫০০ টাকা। একসঙ্গে সর্বোচ্চ ৬০ মাস পর্যন্ত নেওয়া যায়। নতুন স্কুলের জন্য প্রারম্ভিক অফার চালু থাকলে প্রথম ১২ মাস মাত্র ১০০ টাকা। সঠিক মূল্য ড্যাশবোর্ডের সাবস্ক্রিপশন পাতায় দেখা যায়।"], ["পেমেন্ট কীভাবে করব?", "ড্যাশবোর্ডের সাবস্ক্রিপশন পাতা থেকে মেয়াদ বেছে নিন, বিকাশ/নগদ/রকেটে টাকা পাঠিয়ে Transaction ID জমা দিন। যাচাই হলেই সাবস্ক্রিপশন চালু হয়।"], ["এক অ্যাকাউন্টে কয়টি স্কুল?", "একটি অ্যাকাউন্ট একটি প্রতিষ্ঠানের জন্য।"], ["কম্পিউটার বা আলাদা সফটওয়্যার লাগবে?", "না। ফোন বা কম্পিউটারের ব্রাউজার থাকলেই হবে, কিছু ইনস্টল করতে হয় না।"], ["মেয়াদ শেষ হলে ডেটা কি মুছে যাবে?", "না। পুরোনো তথ্য ও সংরক্ষিত রেজাল্ট থাকবে; শুধু নতুন নম্বর এন্ট্রি ও রেজাল্ট তৈরি বন্ধ থাকবে। নবায়ন করলেই আবার চালু।"]]}, {"g": "ফিচার", "q": [["রেজাল্ট কীভাবে তৈরি হয়?", "শ্রেণি, বিষয় ও শিক্ষার্থী যোগ করে পরীক্ষার নম্বর দিন। সিস্টেম নিজেই মোট নম্বর, গ্রেড, জিপিএ, পাস/ফেল ও মেধাক্রম বের করে দেয়।"], ["স্কুলের নিজস্ব গ্রেডিং নিয়ম দেওয়া যায়?", "হ্যাঁ। ডিফল্ট গ্রেডিংয়ের পাশাপাশি নিজের নিয়ম সেট করা যায়।"], ["একসাথে পুরো ক্লাসের PDF পাব?", "হ্যাঁ, একটি PDF-এ সব শিক্ষার্থীর পৃষ্ঠা পাবেন। একজনের আলাদা শিটও করা যায়।"], ["নোটিশ বোর্ডে লাগানোর জন্য ক্লাসভিত্তিক তালিকা হবে?", "হ্যাঁ। ক্লাসভিত্তিক শর্ট রেজাল্টে পুরো শ্রেণির ফলাফল এক তালিকায় পাবেন। ল্যান্ডস্কেপ বা পোর্ট্রেট এবং মেধা বা রোল অনুযায়ী সাজানো যায়।"], ["প্রত্যয়নপত্র ও ছাড়পত্র দেওয়া যায়?", "হ্যাঁ। প্রতিটির ক্রমিক সিরিয়াল নম্বর থাকে এবং স্কুলের নির্বাচিত ডিজাইনে ছাপা হয়।"], ["পরের বছর শিক্ষার্থীদের কীভাবে পরের ক্লাসে নেব?", "\"উত্তীর্ণ করুন\" থেকে মেধাক্রম অনুযায়ী নতুন রোলসহ শিক্ষার্থীদের পরের শ্রেণিতে নিন। আগের বছরের রেজাল্ট অক্ষত থাকে এবং নতুন বছরের জন্য পরীক্ষা কপি করা যায়।"], ["ইংরেজিতে রেজাল্ট শিট হবে?", "হ্যাঁ। ড্যাশবোর্ডের \"ভাষা\" অপশন থেকে ইংরেজি নির্বাচন করুন।"], ["অভিভাবক কি অনলাইনে রেজাল্ট দেখতে পারবেন?", "হ্যাঁ। স্কুল চাইলে ড্যাশবোর্ড থেকে অনলাইন রেজাল্ট চালু করতে পারে (ডিফল্টে বন্ধ থাকে)। স্কুল যে পরীক্ষা প্রকাশ করবে শুধু সেটির রেজাল্টই শ্রেণি, রোল ও (নিরাপত্তার জন্য) শিক্ষার্থীর নাম দিয়ে দেখা যায়, প্রিন্ট ও PDF-ও করা যায়। স্কুল তার রেজাল্ট দেখার লিংক অভিভাবকদের নোটিশ বা মেসেজে জানিয়ে দিতে পারে।"]]}, {"g": "ডেটা ও নিরাপত্তা", "q": [["আমার স্কুলের ডেটা কি নিরাপদ?", "প্রতিটি স্কুলের ডেটা আলাদা, অন্য কেউ দেখতে পায় না। পাসওয়ার্ড হ্যাশ করে রাখা হয় এবং তৃতীয় পক্ষের কাছে ডেটা বিক্রি করা হয় না।"], ["পাসওয়ার্ড ভুলে গেলে কী করব?", "লগইন পেজে \"পাসওয়ার্ড ভুলে গেছেন?\" চাপুন। নিবন্ধিত ইমেইলে ৬ অঙ্কের কোড যাবে। ইমেইল না দিয়ে থাকলে আমাদের সঙ্গে যোগাযোগ করুন।"]]}];
 
   function ctaBand(title, sub) {
     return '<div class="mk-cta"><div class="wrap"><h2>' + title + '</h2><p>' + sub + '</p><div class="mk-cta-b"><a class="btn sec" href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a><a class="btn ghostw" href="tel:' + esc(CFG.CONTACT_PHONE || '') + '">📞 ' + esc(CFG.CONTACT_PHONE || 'কল করুন') + '</a></div></div></div>';
@@ -238,7 +238,7 @@
       ['📄', 'PDF ও প্রিন্ট', 'বাংলা ফন্টসহ নিখুঁত PDF। একজনের বা পুরো ক্লাসের একসঙ্গে।'],
       ['🌐', 'বাংলা ও ইংরেজি', 'ড্যাশবোর্ড ও রেজাল্ট শিট দুই ভাষাতেই।'],
       ['🔒', 'আলাদা ও নিরাপদ ডেটা', 'প্রতিটি স্কুলের তথ্য আলাদা। অন্য কেউ দেখতে পায় না।'],
-      ['📱', 'মোবাইলেই চলে', 'কোনো সফটওয়্যার ইনস্টল ছাড়াই ফোন বা কম্পিউটারের ব্রাউজারে।']
+      ['🔎', 'অনলাইনে রেজাল্ট দেখা', 'আপনি প্রকাশ করলে অভিভাবক স্কুলের লিংকে শ্রেণি ও রোল দিয়ে নিজের সন্তানের রেজাল্ট দেখতে ও PDF করতে পারেন।']
     ];
     mount(el, 'home',
       '<div class="hero mk-hero"><div class="wrap"><div class="hero-grid"><div class="hero-t">' +
@@ -348,6 +348,71 @@
   function authSide(title, pts) {
     return '<aside class="auth-side"><h2>' + title + '</h2><ul>' + pts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul><p class="as-c">সহায়তা: ' + esc(CFG.CONTACT_PHONE || '') + '</p></aside>';
   }
+
+  /* ---------- অনলাইনে রেজাল্ট দেখা (অভিভাবক/শিক্ষার্থী) ---------- */
+  P.result = function (el) {
+    var qs = new URLSearchParams(location.search);
+    var code = String(qs.get('s') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var TL = R.TemplateLib;
+    var X = {
+      bn: { title: 'অনলাইনে রেজাল্ট দেখুন', exam: 'পরীক্ষা', cls: 'শ্রেণি', roll: 'রোল নম্বর', name: 'শিক্ষার্থীর নাম', nameH: 'নামের অন্তত ৩ অক্ষর (বাংলা বা ইংরেজি)', go: 'রেজাল্ট দেখুন', none: 'এখনো কোনো পরীক্ষার ফলাফল প্রকাশ হয়নি।', pick: '— বাছুন —', gpa: 'জিপিএ', grade: 'গ্রেড', res: 'ফলাফল', pass: 'উত্তীর্ণ', fail: 'অনুত্তীর্ণ', rank: 'মেধাক্রম', print: 'প্রিন্ট', pdf: 'PDF ডাউনলোড', code: 'স্কুল কোড', codeGo: 'এগিয়ে যান', codeH: 'স্কুল থেকে পাওয়া কোড লিখুন', tot: 'মোট নম্বর', note: 'এটি স্কুলের প্রকাশিত রেজাল্টের অনলাইন কপি। কোনো ভুল থাকলে স্কুলের সঙ্গে যোগাযোগ করুন।', pw: 'প্রস্তুত করা হচ্ছে...' },
+      en: { title: 'View Result Online', exam: 'Examination', cls: 'Class', roll: 'Roll number', name: 'Student name', nameH: 'At least 3 letters of the name', go: 'View Result', none: 'No result has been published yet.', pick: '— select —', gpa: 'GPA', grade: 'Grade', res: 'Result', pass: 'Passed', fail: 'Failed', rank: 'Merit position', print: 'Print', pdf: 'Download PDF', code: 'School code', codeGo: 'Continue', codeH: 'Enter the code given by your school', tot: 'Total marks', note: 'This is an online copy of the result published by the school. Contact the school if you find any mistake.', pw: 'Preparing...' }
+    };
+    var L = X.bn;
+    function draw(body) {
+      mount(el, 'result', '<div class="mk-phead"><div class="wrap"><h1>' + L.title + '</h1></div></div><div class="wrap page rs-wrap">' + body + '</div>');
+    }
+    function msg(t, cls) { draw('<div class="card rs-card"><div class="alert ' + (cls || '') + '" style="margin:0">' + esc(t) + '</div></div>'); }
+    if (!code) {
+      draw('<div class="card rs-card"><form class="form" id="cf"><div class="fld"><label>' + L.code + '</label><input name="c" required maxlength="12" autocomplete="off" style="text-transform:uppercase" placeholder="' + L.codeH + '"></div><button class="btn">' + L.codeGo + '</button></form></div>');
+      $('#cf', el).onsubmit = function (ev) { ev.preventDefault(); var v = ev.target.c.value.trim().toUpperCase(); location.href = location.pathname + '?s=' + encodeURIComponent(v) + ''; };
+      return;
+    }
+    R.api('publicResultInfo', { code: code }, null, true).then(function (info) {
+      L = X[info.school.lang === 'en' ? 'en' : 'bn'];
+      var sn = info.school.lang === 'en' ? (info.school.nameEn || info.school.nameBn) : (info.school.nameBn || info.school.nameEn);
+      var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2>' + '' + '</div>';
+      if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
+      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('');
+      var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+      draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
+        '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +
+        '<div class="fld"><label>' + L.cls + '</label><select name="classId" required><option value="">' + L.pick + '</option>' + co + '</select></div>' +
+        '<div class="fld"><label>' + L.roll + '</label><input name="roll" required inputmode="numeric" maxlength="6" autocomplete="off"></div>' +
+        (info.verify === 'roll_name' ? '<div class="fld"><label>' + L.name + '</label><input name="name" required minlength="3" maxlength="60" autocomplete="off"><small>' + L.nameH + '</small></div>' : '') +
+        '<button class="btn">' + L.go + '</button></form></div><div id="rr"></div>');
+      $('#rf', el).onsubmit = function (ev) {
+        ev.preventDefault();
+        var d = R.formData(ev.target); d.code = code;
+        d.roll = String(d.roll || '').replace(/[০-৯]/g, function (c) { return '০১২৩৪৫৬৭৮৯'.indexOf(c); });
+        $('#re', el).innerHTML = ''; $('#rr', el).innerHTML = '';
+        R.api('publicResultGet', d).then(function (data) { show(data); }, function (e) { $('#re', el).innerHTML = '<div class="err">' + esc(R.errMsg(e)) + '</div>'; });
+      };
+      function show(data) {
+        var st = data.students[0], lg = data.school.lang === 'en' ? 'en' : 'bn';
+        var Nn = function (v) { return TL.N(v, lg); };
+        TL.loadFonts();
+        R.getTemplates().then(function (list) {
+          var tp = list.filter(function (x) { return x.id === data.school.templateId; })[0] || list[0];
+          var html = TL.render(tp.config, data, st, lg);
+          var nm = lg === 'en' ? (st.nameEn || st.nameBn) : (st.nameBn || st.nameEn);
+          var sum = '<div class="card rs-card"><h3 style="margin-top:0">' + esc(nm) + '</h3><div class="rs-sum">' +
+            [[L.cls, esc(st.className)], [L.roll, Nn(st.roll)], [L.tot, Nn(st.total) + ' / ' + Nn(st.fullTotal)], [L.gpa, Nn(st.gpa)], [L.grade, esc(st.grade)], [L.res, '<span class="badge ' + (st.passed ? 'ok' : 'no') + '">' + (st.passed ? L.pass : L.fail) + '</span>']].concat(st.rank ? [[L.rank, Nn(st.rank)]] : [])
+              .map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+            '<div class="row" style="margin-top:14px;gap:10px"><button class="btn" id="rpr">🖨 ' + L.print + '</button><button class="btn ghost" id="rpd">⬇ ' + L.pdf + '</button></div></div>' +
+            '<div class="card rs-card" style="padding:10px">' + TL.scaled(html) + '</div><p class="mk-pn" style="margin:10px 0 0">' + L.note + '</p>';
+          var out = $('#rr', el); out.innerHTML = sum; TL.fit(out);
+          out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          $('#rpr', out).onclick = function () { TL.print(html); };
+          $('#rpd', out).onclick = function () {
+            var b = this; b.disabled = true; var old = b.textContent; b.textContent = L.pw;
+            TL.pdf([html], String(data.cls.name + '-' + data.exam.name + '-' + st.roll).replace(/[^\w\u0980-\u09FF -]/g, '') + '.pdf', function () { })
+              .then(function () { b.disabled = false; b.textContent = old; }, function (e) { b.disabled = false; b.textContent = old; $('#re', el).innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+          };
+        });
+      }
+    }, function (e) { msg(R.errMsg(e), 'no'); });
+  };
 
   P.login = function (el) {
     mount(el, 'login', '<div class="wrap"><div class="auth2">' + authSide('আবার স্বাগতম', ['নম্বর এন্ট্রি ও রেজাল্ট তৈরি', 'ক্লাসভিত্তিক তালিকা, প্রত্যয়নপত্র ও ছাড়পত্র', 'PDF ও প্রিন্ট — মোবাইল বা কম্পিউটারে']) + '<div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin:14px 0 0"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p><div id="fgbox" style="display:none;margin-top:12px"></div><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div></div>');
