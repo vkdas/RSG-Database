@@ -453,12 +453,11 @@
       '<div class="fld"><label>মোবাইল নম্বর *</label><input name="mobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></div>' +
       '<div class="fld"><label>ইমেইল (ঐচ্ছিক)</label><input name="email" type="email"></div>' +
       '<div class="fld"><label>লোগো</label><input type="file" accept="image/*" data-img="logo" data-max="240"><input type="hidden" name="logo"><img class="imgprev" data-prev="logo" style="display:none"></div>' +
-      '<div class="fld"></div>' +
       '<div class="fld"><label>ইউজারনেম *</label><input name="username" required pattern="[A-Za-z0-9_]{4,20}" autocomplete="username"><small>৪-২০ অক্ষর: ইংরেজি অক্ষর, সংখ্যা, _</small></div>' +
       '<div class="fld"><label>পাসওয়ার্ড * (কমপক্ষে ৮)</label><input name="password" type="password" required minlength="8" autocomplete="new-password"></div>' +
       '<div class="fld full"><label><input type="checkbox" required style="width:auto"> আমি <a href="' + R.link('terms') + '" target="_blank">ব্যবহারবিধি</a> মেনে নিচ্ছি</label></div>' +
-      '<div class="fld full"><div id="cfbox"></div></div>' +
-      '<div class="fld full"><button class="btn">রেজিস্ট্রেশন করুন</button></div></form></div></div></div>');
+      '<div class="fld full" style="display:flex;justify-content:center"><div id="cfbox"></div></div>' +
+      '<div class="fld full" style="display:flex;justify-content:center"><button class="btn">রেজিস্ট্রেশন করুন</button></div></form></div></div></div>');
     R.bindImagePickers(el);
     var cfId = null, cfOn = false;
     R.api('publicInfo', {}, null, true).then(function (pi) {
