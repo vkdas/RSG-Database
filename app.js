@@ -457,11 +457,22 @@
       '<div class="fld"><label>ইউজারনেম *</label><input name="username" required pattern="[A-Za-z0-9_]{4,20}" autocomplete="username"><small>৪-২০ অক্ষর: ইংরেজি অক্ষর, সংখ্যা, _</small></div>' +
       '<div class="fld"><label>পাসওয়ার্ড * (কমপক্ষে ৮)</label><input name="password" type="password" required minlength="8" autocomplete="new-password"></div>' +
       '<div class="fld full"><label><input type="checkbox" required style="width:auto"> আমি <a href="' + R.link('terms') + '" target="_blank">ব্যবহারবিধি</a> মেনে নিচ্ছি</label></div>' +
+      '<div class="fld full"><div id="cfbox"></div></div>' +
       '<div class="fld full"><button class="btn">রেজিস্ট্রেশন করুন</button></div></form></div></div></div>');
     R.bindImagePickers(el);
+    var cfId = null, cfOn = false;
+    R.api('publicInfo', {}, null, true).then(function (pi) {
+      if (!pi || !pi.ts) return;
+      cfOn = true;
+      var sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true;
+      sc.onload = function () { try { cfId = window.turnstile.render('#cfbox', { sitekey: pi.ts, language: 'bn' }); } catch (e) {} };
+      document.head.appendChild(sc);
+    }, function () {});
     $('#f', el).onsubmit = function (ev) {
       ev.preventDefault();
-      R.api('register', R.formData(ev.target)).then(function (r) { R.setToken(r.token); R.toast('রেজিস্ট্রেশন সফল!', 'ok'); setTimeout(function () { location.href = R.link('dashboard'); }, 700); }, function (e) { $('#e', el).innerHTML = '<div class="err">' + esc(R.errMsg(e)) + '</div>'; window.scrollTo(0, 0); });
+      var fd = R.formData(ev.target);
+      if (cfOn) { fd.cfToken = ''; try { fd.cfToken = window.turnstile.getResponse(cfId) || ''; } catch (e) {} if (!fd.cfToken) { R.toast('আমি রোবট নই — যাচাইটি সম্পন্ন করুন', 'err'); return; } }
+      R.api('register', fd).then(function (r) { R.setToken(r.token); R.toast('রেজিস্ট্রেশন সফল!', 'ok'); setTimeout(function () { location.href = R.link('dashboard'); }, 700); }, function (e) { $('#e', el).innerHTML = '<div class="err">' + esc(R.errMsg(e)) + '</div>'; try { if (cfOn) window.turnstile.reset(cfId); } catch (x) {} window.scrollTo(0, 0); });
     };
   };
 
