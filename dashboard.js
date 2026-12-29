@@ -10,7 +10,7 @@
       c_classes: 'শ্রেণি', c_students: 'শিক্ষার্থী', c_exams: 'পরীক্ষা', c_days: 'সাবস্ক্রিপশনের বাকি দিন',
       sub_active: 'সক্রিয়', sub_expired: 'মেয়াদ শেষ', sub_suspended: 'স্থগিত', sub_none: 'সাবস্ক্রিপশন নেই',
       sub_warn: 'আপনার সাবস্ক্রিপশন সক্রিয় নেই। নম্বর এন্ট্রি ও নতুন রেজাল্ট তৈরি বন্ধ; আগের সংরক্ষিত রেজাল্ট দেখা/প্রিন্ট করা যাবে।',
-      p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
+      p_nameBn: 'প্রতিষ্ঠানের নাম (বাংলা)', p_nameEn: 'প্রতিষ্ঠানের নাম (ইংরেজি)', p_addr: 'ঠিকানা', p_addrEn: 'ঠিকানা (ইংরেজি) — ইংরেজি মার্কশিটের জন্য', p_headEn: 'প্রধান শিক্ষকের নাম (ইংরেজি)', p_head: 'প্রধান শিক্ষকের নাম', p_mobile: 'মোবাইল', p_email: 'ইমেইল', p_logo: 'লোগো', p_eiin: 'EIIN', p_photo: 'রেজাল্ট শিটে শিক্ষার্থীর ছবির ঘর দেখান', p_photo_note: 'বন্ধ করলে রেজাল্ট শিটে ছবির বক্সই থাকবে না।',
       sh_btn: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল (বোর্ড)', sh_title: 'শ্রেণিভিত্তিক সংক্ষিপ্ত ফলাফল', sh_sort: 'সাজানো', sh_roll: 'রোল অনুযায়ী', sh_merit: 'মেধাক্রম অনুযায়ী', sh_orient: 'পৃষ্ঠার দিক', sh_land: 'আড়াআড়ি (Landscape)', sh_port: 'লম্বালম্বি (Portrait)', sh_detail: 'কী কী দেখাবে', sh_marks: 'বিষয়ভিত্তিক নম্বরসহ', sh_summary: 'শুধু মোট নম্বর, GPA ও ফলাফল', sh_date: 'প্রকাশের তারিখ (ঐচ্ছিক)', sh_prev: 'প্রিভিউ', sh_pages: 'পৃষ্ঠা', sh_print: 'প্রিন্ট', sh_pdf: 'PDF ডাউনলোড', sh_close: 'বন্ধ করুন',
       m_promote: 'পরের শ্রেণিতে উত্তীর্ণ (নতুন বছর)', pr_intro: 'বার্ষিক পরীক্ষার মেধাক্রম অনুযায়ী শিক্ষার্থীদের পরের শ্রেণিতে তুলুন ও নতুন রোল দিন। পুরোনো বছরের ফলাফল, নম্বর ও প্রিন্ট অক্ষত থাকবে। আগে ওই পরীক্ষার রেজাল্ট সংরক্ষণ করা থাকতে হবে।', pr_from: 'যে শ্রেণি থেকে', pr_exam: 'বার্ষিক পরীক্ষা (মেধাক্রমের ভিত্তি)', pr_year: 'নতুন শিক্ষাবর্ষ', pr_load: 'তালিকা দেখুন', pr_merit: 'মেধা', pr_res: 'ফল', pr_pass: 'পাস', pr_fail: 'ফেল', pr_nores: 'রেজাল্ট নেই', pr_action: 'কী হবে', pr_up: 'উত্তীর্ণ → ', pr_stay: 'একই শ্রেণিতে থাকবে', pr_leave: 'পাস করে বেরিয়েছে', pr_newroll: 'নতুন রোল', pr_oldroll: 'পুরোনো রোল', pr_auto: 'মেধাক্রমে রোল সাজান', pr_apply: 'নিশ্চিত করে উত্তীর্ণ করুন', pr_sure: 'এটি নিশ্চিত করলে শিক্ষার্থীদের শ্রেণি ও রোল বদলে যাবে। পুরোনো বছরের ফলাফল অক্ষত থাকবে। এগিয়ে যাবেন?', pr_done: 'সম্পন্ন', pr_empty: 'এই শ্রেণিতে উত্তীর্ণ করার মতো শিক্ষার্থী নেই (সবাই আগেই নতুন বছরে চলে গেছে বা তালিকা ফাঁকা)।', pr_tip: 'টিপস: নিচের শ্রেণি থেকে ওপরের শ্রেণির দিকে এগোলে নতুন রোলে মেধাক্রম আগে পাবে। শেষ শ্রেণির পাসকরারা "বেরিয়ে গেছে" হিসেবে থাকবে, মুছে যাবে না।', cp_btn: 'নতুন বছরের জন্য কপি', cp_title: 'নতুন বছরের পরীক্ষা (বিষয়সহ কপি)', cp_done: 'পরীক্ষা ও বিষয় কপি হয়েছে',
       m_certs: 'প্রশংসাপত্র ও ছাড়পত্র', ce_ts: 'প্রশংসাপত্র', ce_tc: 'ছাড়পত্র', ce_new_ts: 'নতুন প্রশংসাপত্র', ce_new_tc: 'নতুন ছাড়পত্র', ce_intro: 'পঞ্চম শ্রেণি শেষে বা অন্য স্কুলে যাওয়ার সময় শিক্ষার্থীকে প্রশংসাপত্র/ছাড়পত্র দিন। প্রতিটির সিরিয়াল নম্বর নিজে থেকে বসে এবং তালিকা থেকে যেকোনো সময় আবার প্রিন্ট করা যায়।', ce_serial: 'সিরিয়াল', ce_type: 'ধরন', ce_date: 'ইস্যুর তারিখ', ce_view: 'দেখুন / প্রিন্ট', ce_class: 'শ্রেণি', ce_student: 'শিক্ষার্থী', ce_lang: 'সনদের ভাষা', ce_father: 'পিতা / অভিভাবকের নাম', ce_mother: 'মাতার নাম', ce_dob: 'জন্ম তারিখ (যেমন ১২/০৩/২০১৪)', ce_addr: 'ঠিকানা', ce_conduct: 'আচরণ ও চরিত্র', ce_remarks: 'মন্তব্য (ঐচ্ছিক)', ce_exam: 'যে পরীক্ষার ফল উল্লেখ হবে', ce_noexam: '— ফল ছাড়া —', ce_reason: 'বিদ্যালয় ত্যাগের কারণ', ce_leave: 'ত্যাগের তারিখ', ce_to: 'যে বিদ্যালয়ে ভর্তি হবে (ঐচ্ছিক)', ce_dues: 'বিদ্যালয়ের পাওনা', ce_dues_y: 'সব পরিশোধিত', ce_dues_n: 'বকেয়া আছে', ce_markleft: 'শিক্ষার্থীকে বিদ্যালয় ত্যাগী হিসেবে চিহ্নিত করুন (ক্লাসের তালিকা থেকে সরে যাবে, পুরোনো ফল অক্ষত থাকবে)', ce_issue: 'ইস্যু করুন', ce_issued: 'ইস্যু হয়েছে', ce_empty: 'এখনো কোনো সনদ ইস্যু হয়নি', ce_nostu: 'এই শ্রেণিতে শিক্ষার্থী নেই', ce_print: 'প্রিন্ট', ce_pdf: 'PDF ডাউনলোড', ce_void: 'বাতিল', ce_voided: 'বাতিলকৃত', ce_delnote: 'ভুল হলে "বাতিল" করে নতুন করে ইস্যু করুন; বাতিল সিরিয়াল আর ব্যবহার হয় না। ছাড়পত্রে "ত্যাগী" চিহ্নিত শিক্ষার্থী ফিরিয়ে আনতে শিক্ষার্থী পাতার "বেরিয়ে গেছে" তালিকা ব্যবহার করুন।', st_active: 'বর্তমান', st_left: 'বিদ্যালয় ত্যাগী', st_restore: 'ফিরিয়ে আনুন',
@@ -29,7 +29,7 @@
       c_classes: 'Classes', c_students: 'Students', c_exams: 'Exams', c_days: 'Subscription days left',
       sub_active: 'Active', sub_expired: 'Expired', sub_suspended: 'Suspended', sub_none: 'No subscription',
       sub_warn: 'Your subscription is not active. Marks entry and new results are disabled; previously saved results can still be viewed and printed.',
-      p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
+      p_nameBn: 'School name (Bangla)', p_nameEn: 'School name (English)', p_addr: 'Address', p_addrEn: 'Address (English) — printed on English marksheets', p_headEn: 'Head teacher (English)', p_head: 'Head teacher', p_mobile: 'Mobile', p_email: 'Email', p_logo: 'Logo', p_eiin: 'EIIN', p_photo: 'Show student photo box on result sheets', p_photo_note: 'When off, the photo box is removed from result sheets.',
       sh_btn: 'Class-wise Short Result (Notice Board)', sh_title: 'Class-wise Short Result', sh_sort: 'Order', sh_roll: 'By roll', sh_merit: 'By merit position', sh_orient: 'Page orientation', sh_land: 'Landscape', sh_port: 'Portrait', sh_detail: 'Contents', sh_marks: 'With subject-wise marks', sh_summary: 'Total, GPA and result only', sh_date: 'Date of publication (optional)', sh_prev: 'Preview', sh_pages: 'pages', sh_print: 'Print', sh_pdf: 'Download PDF', sh_close: 'Close',
       m_promote: 'Promote to Next Class (New Year)', pr_intro: 'Move students to the next class by annual-exam merit and give them new rolls. Old-year results, marks and prints stay intact. Results for that exam must be saved first.', pr_from: 'From class', pr_exam: 'Annual exam (merit basis)', pr_year: 'New academic year', pr_load: 'Show list', pr_merit: 'Merit', pr_res: 'Result', pr_pass: 'Pass', pr_fail: 'Fail', pr_nores: 'No result', pr_action: 'Action', pr_up: 'Promote to ', pr_stay: 'Stay in same class', pr_leave: 'Passed out', pr_newroll: 'New roll', pr_oldroll: 'Old roll', pr_auto: 'Assign rolls by merit', pr_apply: 'Confirm & promote', pr_sure: 'This will change the students\' class and roll. Old-year results stay intact. Continue?', pr_done: 'Done', pr_empty: 'No students left to promote in this class.', pr_tip: 'Tip: going from the lowest class upward gives promoted students the first rolls. Top-class pass-outs are kept as "left", not deleted.', cp_btn: 'Copy for new year', cp_title: 'New-year exam (copies subjects)', cp_done: 'Exam and subjects copied',
       m_certs: 'Testimonials & Transfer Certificates', ce_ts: 'Testimonial', ce_tc: 'Transfer Certificate', ce_new_ts: 'New Testimonial', ce_new_tc: 'New Transfer Certificate', ce_intro: 'Issue a testimonial (e.g. after Class 5) or a transfer certificate when a student leaves. Serial numbers are automatic and any certificate can be reprinted from the list.', ce_serial: 'Serial', ce_type: 'Type', ce_date: 'Issue date', ce_view: 'View / Print', ce_class: 'Class', ce_student: 'Student', ce_lang: 'Certificate language', ce_father: 'Father / Guardian', ce_mother: 'Mother', ce_dob: 'Date of birth (e.g. 12/03/2014)', ce_addr: 'Address', ce_conduct: 'Conduct & character', ce_remarks: 'Remarks (optional)', ce_exam: 'Exam whose result to mention', ce_noexam: '— without result —', ce_reason: 'Reason for leaving', ce_leave: 'Date of leaving', ce_to: 'Admitted to (optional)', ce_dues: 'School dues', ce_dues_y: 'All cleared', ce_dues_n: 'Dues pending', ce_markleft: 'Mark student as left (removed from class lists; old results stay intact)', ce_issue: 'Issue', ce_issued: 'Issued', ce_empty: 'No certificate issued yet', ce_nostu: 'No students in this class', ce_print: 'Print', ce_pdf: 'Download PDF', ce_void: 'Void', ce_voided: 'Void', ce_delnote: 'If there is a mistake, void it and issue a new one; voided serials are never reused. To bring back a student marked as left, use the "Left" list on the Students page.', st_active: 'Current', st_left: 'Left school', st_restore: 'Restore',
@@ -48,10 +48,10 @@
     bn: {
       m_online: 'অনলাইনে রেজাল্ট',
       s_gmob: 'অভিভাবকের মোবাইল (SMS-এর জন্য)',
-      on_at: 'প্রকাশের সময় (ঐচ্ছিক)', on_at_hint: 'ফাঁকা রাখলে এখনই দেখা যাবে। সময় দিলে ওই সময়ের আগে কেউ দেখতে পারবে না।', on_sched: 'সময়সূচি', on_save_at: 'সময় সংরক্ষণ',
-      sm_title: 'অভিভাবককে SMS (ঐচ্ছিক)', sm_intro: 'পরীক্ষার তারিখ ও রেজাল্ট দেখার লিংক অভিভাবকদের মোবাইলে SMS করতে পারেন। এটা না করলেও চলবে, লিংক নিজে শেয়ার করা যাবে। অনুরোধ জমা দিয়ে খরচ পাঠালে অ্যাডমিন অনুমোদন দিলে তালিকার সব নম্বরে SMS যাবে।',
-      sm_exam: 'পরীক্ষা', sm_classes: 'কোন কোন শ্রেণির অভিভাবক', sm_type: 'বার্তার ধরন', sm_t_both: 'পরীক্ষার তারিখ + রেজাল্টের লিংক', sm_t_schedule: 'শুধু পরীক্ষার তারিখ', sm_t_result: 'শুধু রেজাল্টের লিংক',
-      sm_dates: 'পরীক্ষার তারিখ (যেমন ১০-২০ জানুয়ারি)', sm_prev: 'বার্তা ও খরচ দেখুন', sm_text: 'বার্তা', sm_rec: 'প্রাপক (আলাদা নম্বর)', sm_miss: 'নম্বর নেই এমন শিক্ষার্থী', sm_seg: 'প্রতি বার্তা কত SMS', sm_total: 'মোট খরচ',
+      on_at: 'প্রকাশের সময়', on_at_hint: 'সময় দিলে ওই সময়ের আগে কেউ রেজাল্ট দেখতে পারবে না। সময় না দিয়ে উপরের "প্রকাশ করুন" চাপলে এখনই দেখা যাবে।', on_sched: 'নির্ধারিত', on_save_at: 'এই সময়ে প্রকাশ করুন', on_now: 'এখনই প্রকাশ',
+      op_title: 'ঐচ্ছিক সুবিধা: নির্ধারিত সময়ে রেজাল্ট প্রকাশ ও অভিভাবককে SMS', op_intro: 'এটা না করলেও চলবে। উপরের নিয়মেই আপনি রেজাল্ট প্রকাশ করতে ও লিংক নিজে শেয়ার করতে পারবেন।', op_sched: 'রেজাল্ট দেখার সময় নির্ধারণ',
+      sm_title: 'অভিভাবককে SMS (ঐচ্ছিক)', sm_intro: 'রেজাল্ট দেখার লিংক (ও সময়) অভিভাবকদের মোবাইলে SMS করতে পারেন। অনুরোধ জমা দিয়ে খরচ পাঠালে অ্যাডমিন অনুমোদন দিলে তালিকার সব নম্বরে SMS যাবে।',
+      sm_exam: 'পরীক্ষা', sm_classes: 'কোন কোন শ্রেণির অভিভাবক', sm_prev: 'বার্তা ও খরচ দেখুন', sm_text: 'বার্তা', sm_rec: 'প্রাপক (আলাদা নম্বর)', sm_miss: 'নম্বর নেই এমন শিক্ষার্থী', sm_seg: 'প্রতি বার্তা কত SMS', sm_total: 'মোট খরচ',
       sm_calc: 'জন × SMS × ৳', sm_note: 'বাংলা বার্তায় ৭০ অক্ষরে ১ SMS গণ্য হয়; লম্বা বার্তায় একাধিক SMS লাগে এবং প্রতিটির জন্য মূল্য কাটে। একই নম্বর একবারই ধরা হয়।',
       sm_pay: 'এই টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID দিন', sm_submit: 'অনুরোধ পাঠান', sm_sent_ok: 'অনুরোধ জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে SMS যাবে।', sm_hist: 'আপনার SMS অনুরোধ', sm_cancel: 'বাতিল', sm_cancel_ok: 'বাতিল হয়েছে',
       sm_s_pending: 'অনুমোদনের অপেক্ষায়', sm_s_queued: 'পাঠানো হচ্ছে', sm_s_done: 'সম্পন্ন', sm_s_rejected: 'বাতিল (অ্যাডমিন)', sm_s_canceled: 'বাতিল', sm_sent: 'গেছে', sm_failed: 'যায়নি', sm_none: 'এখনো কোনো অনুরোধ নেই', sm_need_online: 'SMS-এ রেজাল্টের লিংক পাঠাতে আগে উপরে "অনলাইনে রেজাল্ট দেখা চালু" করে সংরক্ষণ করুন।', sm_pickcls: 'কমপক্ষে একটি শ্রেণি বাছুন', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজে স্কুল কোড দিয়ে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
@@ -64,10 +64,10 @@
     en: {
       m_online: 'Online result',
       s_gmob: "Guardian's mobile (for SMS)",
-      on_at: 'Publish time (optional)', on_at_hint: 'Leave empty to publish now. With a time, nobody can view before it.', on_sched: 'Scheduled', on_save_at: 'Save time',
-      sm_title: 'SMS to guardians (optional)', sm_intro: 'You can SMS exam dates and the result link to guardians. This is optional; you can also share the link yourself. Submit a request and pay the cost; after admin approval the SMS goes to every number in the list.',
-      sm_exam: 'Exam', sm_classes: 'Classes whose guardians get the SMS', sm_type: 'Message type', sm_t_both: 'Exam dates + result link', sm_t_schedule: 'Exam dates only', sm_t_result: 'Result link only',
-      sm_dates: 'Exam dates (e.g. 10-20 January)', sm_prev: 'Preview message and cost', sm_text: 'Message', sm_rec: 'Recipients (unique numbers)', sm_miss: 'Students without a number', sm_seg: 'SMS per message', sm_total: 'Total cost',
+      on_at: 'Publish time', on_at_hint: 'With a time, nobody can view the result before it. Using Publish above without a time makes it visible now.', on_sched: 'Scheduled', on_save_at: 'Publish at this time', on_now: 'Publish now',
+      op_title: 'Optional: scheduled result publishing and SMS to guardians', op_intro: 'You can skip this. You can still publish above and share the link yourself.', op_sched: 'Set the time results become visible',
+      sm_title: 'SMS to guardians (optional)', sm_intro: 'You can SMS the result link (and time) to guardians. Submit a request and pay the cost; after admin approval the SMS goes to every number in the list.',
+      sm_exam: 'Exam', sm_classes: 'Classes whose guardians get the SMS', sm_prev: 'Preview message and cost', sm_text: 'Message', sm_rec: 'Recipients (unique numbers)', sm_miss: 'Students without a number', sm_seg: 'SMS per message', sm_total: 'Total cost',
       sm_calc: 'people × SMS × ৳', sm_note: 'A Bangla message counts 1 SMS per 70 characters; longer messages use several SMS and each one is charged. A repeated number is counted once.',
       sm_pay: 'Send this amount to any number below, then enter the Transaction ID', sm_submit: 'Send request', sm_sent_ok: 'Request submitted. SMS will go out after admin approval.', sm_hist: 'Your SMS requests', sm_cancel: 'Cancel', sm_cancel_ok: 'Cancelled',
       sm_s_pending: 'Awaiting approval', sm_s_queued: 'Sending', sm_s_done: 'Done', sm_s_rejected: 'Rejected', sm_s_canceled: 'Cancelled', sm_sent: 'sent', sm_failed: 'failed', sm_none: 'No requests yet', sm_need_online: 'To send the result link, first turn on "Enable viewing results online" above and save.', sm_pickcls: 'Pick at least one class', on_intro: 'Parents and students can open your school link (or enter your school code on the "View Result" page), enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
@@ -174,11 +174,10 @@
         '<div class="fld full"><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(link) + '">' + t('on_open') + ' ↗</a></div></div>' : '<p class="muted" style="color:#6b7280;margin-bottom:0">' + t('on_off') + '</p>') +
       '</div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">' + t('on_exams') + '</h3>' +
-      table([t('m_exams'), t('on_at'), ''], B.exams.map(function (e) {
-        return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + (e.pub ? ' <span class="badge ok">' + t('on_pub') + '</span>' : '') + (e.pub && e.pubAt ? '<br><small>' + t('on_sched') + ': ' + esc(fmtAt(e.pubAt)) + '</small>' : '') + '</td>' +
-          '<td><input type="datetime-local" data-at="' + esc(e.id) + '" value="' + esc((e.pubAt || '').replace(' ', 'T')) + '" style="max-width:220px"></td>' +
-          '<td style="white-space:nowrap"><button class="btn sm" data-p="' + esc(e.id) + '" data-v="1">' + (e.pub ? t('on_save_at') : t('on_unpub')) + '</button>' + (e.pub ? ' <button class="btn sm sec" data-p="' + esc(e.id) + '" data-v="0">' + t('on_hide') + '</button>' : '') + '</td></tr>';
-      }).join('')) + '<p style="color:#6b7280;font-size:14px;margin-bottom:4px">' + t('on_at_hint') + '</p><p style="color:#6b7280;font-size:14px;margin-top:0">' + t('on_note') + '</p></div>' +
+      table([t('m_exams'), ''], B.exams.map(function (e) {
+        var sch = e.pub && e.pubAt && e.pubAt > nowDhaka();
+        return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + (e.pub ? (sch ? ' <span class="badge wait">' + t('on_sched') + ': ' + esc(fmtAt(e.pubAt)) + '</span>' : ' <span class="badge ok">' + t('on_pub') + '</span>') : '') + '</td><td style="white-space:nowrap"><button class="btn sm ' + (e.pub && !sch ? 'sec' : '') + '" data-p="' + esc(e.id) + '" data-v="' + (e.pub && !sch ? '0' : '1') + '">' + (e.pub && !sch ? t('on_hide') : (sch ? t('on_now') : t('on_unpub'))) + '</button>' + (sch ? ' <button class="btn sm sec" data-p="' + esc(e.id) + '" data-v="0">' + t('on_hide') + '</button>' : '') + '</td></tr>';
+      }).join('')) + '<p style="color:#6b7280;font-size:14px">' + t('on_note') + '</p></div>' +
       '<div id="smsbox"></div>';
     $('#os', box).onclick = function () {
       R.run(R.api('setOnline', { enabled: $('#oe', box).checked, verify: 'roll' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
@@ -192,26 +191,29 @@
     });
     $$('[data-p]', box).forEach(function (b) {
       b.onclick = function () {
-        var id = b.getAttribute('data-p'), on = b.getAttribute('data-v') === '1', at = $('[data-at="' + id + '"]', box);
-        R.run(R.api('setExamPub', { examId: id, pub: on, at: on && at ? at.value : '' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
+        R.run(R.api('setExamPub', { examId: b.getAttribute('data-p'), pub: b.getAttribute('data-v') === '1' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
       };
     });
     smsCard($('#smsbox', box));
   };
+  function nowDhaka() { return new Date(Date.now() + 6 * 3600000).toISOString().slice(0, 16).replace('T', ' '); }
   function fmtAt(s) { var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(s || ''); return m ? TL.N(m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5], R.lang) : ''; }
 
-  /* ---------- অভিভাবককে SMS (ঐচ্ছিক) ---------- */
+  /* ---------- ঐচ্ছিক: নির্ধারিত সময়ে প্রকাশ + অভিভাবককে SMS (পুরনো অংশের নিচে আলাদা) ---------- */
   function smsCard(el) {
     var sc = B.school;
     var stMap = { pending: ['wait', 'sm_s_pending'], queued: ['wait', 'sm_s_queued'], done: ['ok', 'sm_s_done'], rejected: ['no', 'sm_s_rejected'], canceled: ['', 'sm_s_canceled'] };
     Promise.all([R.api('smsList', {}, 'school'), R.api('publicInfo', {}, null, true)]).then(function (r) {
       var list = r[0], info = r[1], last = null;
-      var head = '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">' + t('sm_title') + '</h3><p style="margin-top:0">' + t('sm_intro') + '</p>';
+      var head = '<div class="card" style="margin-top:16px;border-style:dashed"><h3 style="margin-top:0">' + t('op_title') + '</h3><p style="margin-top:0;color:#6b7280">' + t('op_intro') + '</p>';
+      var sched = '<h4 style="margin:14px 0 6px">' + t('op_sched') + '</h4>' + table([t('m_exams'), t('on_at'), ''], B.exams.map(function (e) {
+        return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + '</td><td><input type="datetime-local" data-at="' + esc(e.id) + '" value="' + esc((e.pubAt || '').replace(' ', 'T')) + '" style="max-width:220px"></td>' +
+          '<td><button class="btn sm" data-sa="' + esc(e.id) + '">' + t('on_save_at') + '</button></td></tr>';
+      }).join('')) + '<p style="color:#6b7280;font-size:14px;margin-top:6px">' + t('on_at_hint') + '</p>';
+      var smsH = '<h4 style="margin:18px 0 6px">' + t('sm_title') + '</h4><p style="margin-top:0">' + t('sm_intro') + '</p>';
       var form = !B.exams.length || !B.classes.length ? '<p class="muted" style="color:#6b7280">' + t('none') + '</p>' :
         '<form class="form cols" id="sf">' +
         fld(t('sm_exam'), '<select name="examId">' + B.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('') + '</select>') +
-        fld(t('sm_type'), '<select name="type"><option value="both">' + t('sm_t_both') + '</option><option value="schedule">' + t('sm_t_schedule') + '</option><option value="result">' + t('sm_t_result') + '</option></select>') +
-        fld(t('sm_dates'), '<input name="dates" maxlength="40">', true) +
         fld(t('sm_classes'), B.classes.map(function (c) { return '<label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><input type="checkbox" name="cls" value="' + esc(c.id) + '"> ' + esc(c.name) + '</label>'; }).join(''), true) +
         '<div class="fld full"><button type="button" class="btn sec" id="sp">' + t('sm_prev') + '</button></div></form>' +
         (sc.online ? '' : '<div class="alert" style="margin-top:8px">' + t('sm_need_online') + '</div>') +
@@ -222,10 +224,17 @@
           (q.status === 'queued' || q.status === 'done' ? ' <small>' + t('sm_sent') + ': ' + TL.N(q.sent, R.lang) + (q.failed ? ', ' + t('sm_failed') + ': ' + TL.N(q.failed, R.lang) : '') + '</small>' : '') + (q.note ? ' <small>' + esc(q.note) + '</small>' : '') +
           (q.status === 'pending' ? ' <button class="btn sm sec" data-sc="' + esc(q.id) + '">' + t('sm_cancel') + '</button>' : '') + '</td></tr>';
       }).join('') || ('<tr><td colspan="5">' + t('sm_none') + '</td></tr>'));
-      el.innerHTML = head + form + hist + '</div>';
+      el.innerHTML = head + sched + smsH + form + hist + '</div>';
+      $$('[data-sa]', el).forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-sa'), at = $('[data-at="' + id + '"]', el);
+          if (!at || !at.value) { R.toast(t('on_at'), 'no'); return; }
+          R.run(R.api('setExamPub', { examId: id, pub: true, at: at.value }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online($('#sec', root) || el.parentNode); }); });
+        };
+      });
       $$('[data-sc]', el).forEach(function (b) { b.onclick = function () { R.run(R.api('smsCancel', { id: b.getAttribute('data-sc') }, 'school'), t('sm_cancel_ok')).then(function () { smsCard(el); }); }; });
       var sf = $('#sf', el); if (!sf) return;
-      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); return { examId: sf.examId.value, type: sf.type.value, dates: sf.dates.value.trim(), classIds: cl }; }
+      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); return { examId: sf.examId.value, classIds: cl }; }
       $$('select,input', sf).forEach(function (x) { x.addEventListener('change', function () { $('#spv', el).innerHTML = ''; last = null; }); });
       $('#sp', el).onclick = function () {
         var p = params(); if (!p.classIds.length) { R.toast(t('sm_pickcls'), 'no'); return; }
@@ -244,7 +253,7 @@
             '<div class="fld full"><button class="btn">' + t('sm_submit') + '</button></div></form></div>';
           $('#sy', el).onsubmit = function (ev) {
             ev.preventDefault(); if (!last) return;
-            var q = R.formData(ev.target); q.examId = last.examId; q.type = last.type; q.dates = last.dates; q.classIds = last.classIds;
+            var q = R.formData(ev.target); q.examId = last.examId; q.classIds = last.classIds;
             R.run(R.api('smsRequest', q, 'school'), t('sm_sent_ok')).then(function () { smsCard(el); });
           };
         });
@@ -267,7 +276,8 @@
     box.innerHTML = '<form class="form cols card" id="f">' +
       fld(t('p_nameBn'), '<input name="nameBn" required value="' + esc(s.nameBn) + '">') + fld(t('p_nameEn'), '<input name="nameEn" required value="' + esc(s.nameEn) + '">') +
       fld(t('p_addr'), '<input name="address" required value="' + esc(s.address) + '">', true) +
-      fld(t('p_head'), '<input name="head" required value="' + esc(s.head) + '">') + fld(t('p_mobile'), '<input name="mobile" required value="' + esc(s.mobile) + '">') +
+      fld(t('p_addrEn'), '<input name="addressEn" maxlength="300" value="' + esc(s.addressEn || '') + '">', true) +
+      fld(t('p_head'), '<input name="head" required value="' + esc(s.head) + '">') + fld(t('p_headEn'), '<input name="headEn" maxlength="100" value="' + esc(s.headEn || '') + '">') + fld(t('p_mobile'), '<input name="mobile" required value="' + esc(s.mobile) + '">') +
       fld(t('p_email'), '<input name="email" type="email" value="' + esc(s.email) + '">') + fld(t('p_eiin'), '<input value="' + esc(s.eiin) + '" disabled>') +
       fld(t('p_logo'), '<input type="file" accept="image/*" data-img="logo" data-max="240"><input type="hidden" name="logo" value="' + esc(s.logo) + '"><img class="imgprev" data-prev="logo" src="' + esc(s.logo) + '" style="' + (s.logo ? '' : 'display:none') + '">', true) +
       '<div class="fld full"><button class="btn">' + t('save') + '</button></div></form>' +
@@ -641,7 +651,7 @@
   SEC.templates = function (box) {
     box.innerHTML = '<p>' + t('tpl_note') + '</p><div id="g"></div>';
     var d = TL.sample(R.lang);
-    d.school = { nameBn: B.school.nameBn, nameEn: B.school.nameEn, address: B.school.address, logo: B.school.logo, eiin: B.school.eiin, head: B.school.head, showPhoto: B.school.showPhoto };
+    d.school = { nameBn: B.school.nameBn, nameEn: B.school.nameEn, address: B.school.address, addressEn: B.school.addressEn, logo: B.school.logo, eiin: B.school.eiin, head: B.school.head, headEn: B.school.headEn, showPhoto: B.school.showPhoto };
     R.gallery($('#g', box), {
       lang: R.lang, data: d, selectedId: B.school.templateId,
       onSelect: function (id) { return R.run(R.api('setTemplate', { templateId: id }, 'school'), t('ok_saved')).then(function () { B.school.templateId = id; }); }

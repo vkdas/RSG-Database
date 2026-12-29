@@ -34,6 +34,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function N(v, lang) { var s = String(v); if (lang === 'bn') s = s.replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); return s; }
   function M(v) { return +(+v).toFixed(2); }
+  /** ঠিকানা ও প্রধান শিক্ষকের নাম: ইংরেজি সংস্করণে ইংরেজি তথ্য (না থাকলে বাংলাটাই) */
+  function adr(sc, lang) { return lang === 'en' ? (sc.addressEn || sc.address || '') : (sc.address || sc.addressEn || ''); }
+  function hdn(sc, lang) { return lang === 'en' ? (sc.headEn || sc.head || '') : (sc.head || sc.headEn || ''); }
   function pick(bn, en, lang) { return lang === 'en' ? (en || bn || '') : (bn || en || ''); }
 
   /* ---------------- ১০০ ডিজাইন জেনারেটর ---------------- */
@@ -102,7 +105,7 @@
     });
     var total = lines.reduce(function (a, l) { return a + l.obtained; }, 0);
     return {
-      school: { nameBn: 'আদর্শ উচ্চ বিদ্যালয়', nameEn: 'Adarsha High School', address: 'মিরপুর, ঢাকা-১২১৬', logo: '', eiin: '123456', head: '', showPhoto: true },
+      school: { nameBn: 'আদর্শ উচ্চ বিদ্যালয়', nameEn: 'Adarsha High School', address: 'মিরপুর, ঢাকা-১২১৬', addressEn: 'Mirpur, Dhaka-1216', logo: '', eiin: '123456', head: '', showPhoto: true },
       exam: { id: 'e1', name: lang === 'en' ? 'Half Yearly Examination' : 'অর্ধবার্ষিক পরীক্ষা', year: '2026' },
       cls: { id: 'c1', name: lang === 'en' ? 'Class Six' : 'ষষ্ঠ শ্রেণি' },
       scale: [{ min: 80, grade: 'A+', point: 5 }, { min: 70, grade: 'A', point: 4 }, { min: 60, grade: 'A-', point: 3.5 }, { min: 50, grade: 'B', point: 3 }, { min: 40, grade: 'C', point: 2 }, { min: 33, grade: 'D', point: 1 }, { min: 0, grade: 'F', point: 0 }],
@@ -155,7 +158,7 @@
       '<div class="rt-in">' +
       (cfg.cert ? '<div class="rt-cert">' + L.cert + '</div>' : '') +
       '<div class="rt-head"><div class="rt-logo"><img src="' + esc(logo) + '" alt=""></div>' +
-      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + '</p>' + (sc.eiin ? '<p class="rt-eiin">' + L.eiin + ': ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
+      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(adr(sc, lang)) + '</p>' + (sc.eiin ? '<p class="rt-eiin">' + L.eiin + ': ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
       '<div class="rt-hr"><b>' + N(esc(d.exam.year), lang) + '</b></div></div>' +
       '<div class="rt-titlewrap"><div class="rt-title">' + esc(d.exam.name) + ' — ' + L.title + '</div></div>' +
       '<div class="rt-info' + (showPhoto ? '' : ' rt-nophoto') + '">' + (showPhoto ? '<div class="rt-photo"><img src="' + esc(photo) + '" alt=""></div>' : '') + '<div class="rt-fs">' + finfo + '</div></div>' +
@@ -168,7 +171,7 @@
       '<div class="' + (st.passed ? 'rt-ok' : 'rt-no') + '"><span>' + L.result + '</span><b>' + res + '</b></div></div>' +
       '<div class="rt-cm"><span>' + L.comment + ':</span> ' + esc(comment) + '</div>' +
       '<div class="rt-scale"><b>' + L.scale + ':</b> ' + scale + '</div>' +
-      '<div class="rt-sigs"><div><i></i><span>' + L.ct + '</span></div><div><i></i><span>' + L.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
+      '<div class="rt-sigs"><div><i></i><span>' + L.ct + '</span></div><div><i></i><span>' + L.ht + (hdn(sc, lang) ? '<br><small>' + esc(hdn(sc, lang)) + '</small>' : '') + '</span></div></div>' +
       '</div></div>';
   }
 
@@ -230,12 +233,12 @@
       }).join('');
       var last = p === pages - 1;
       out.push('<div class="' + cls + '" style="' + cssVars(cfg) + '" data-border="' + (cfg.border || 'solid') + '" data-table="' + (cfg.table || 'grid') + '" data-title="' + (cfg.title || 'plain') + '" data-deco="none"><div class="rt-in">' +
-        '<div class="rt-sh-head"><img src="' + esc(logo) + '" alt=""><div class="hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + (sc.eiin ? ' &nbsp;|&nbsp; EIIN: ' + N(esc(sc.eiin), lang) : '') + '</p></div></div>' +
+        '<div class="rt-sh-head"><img src="' + esc(logo) + '" alt=""><div class="hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(adr(sc, lang)) + (sc.eiin ? ' &nbsp;|&nbsp; EIIN: ' + N(esc(sc.eiin), lang) : '') + '</p></div></div>' +
         '<div class="rt-titlewrap"><div class="rt-title">' + S.title + ' &#8211; ' + esc(d.exam.name) + ' ' + N(esc(d.exam.year), lang) + ' &#8211; ' + S.cls + ': ' + esc(d.cls.name) + '</div></div>' +
         '<table class="rt-tbl rt-sh-tbl">' + head + '<tbody>' + body + '</tbody></table>' +
         '<div class="rt-sh-foot">' +
         (last ? '<div class="rt-sh-stats"><span>' + S.students + ': <b>' + N(list.length, lang) + '</b></span><span>' + S.pcount + ': <b>' + N(passN, lang) + '</b></span><span>' + S.fcount + ': <b>' + N(failN, lang) + '</b></span><span>' + S.rate + ': <b>' + N(rate, lang) + '%</b></span></div>' +
-          '<div class="rt-sigs"><div><i></i><span>' + S.ct + '</span></div><div><i></i><span>' + S.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
+          '<div class="rt-sigs"><div><i></i><span>' + S.ct + '</span></div><div><i></i><span>' + S.ht + (hdn(sc, lang) ? '<br><small>' + esc(hdn(sc, lang)) + '</small>' : '') + '</span></div></div>' +
           (date ? '<div class="rt-sh-date">' + S.date + ': ' + date + '</div>' : '') : '') +
         '<div class="rt-sh-pg">' + S.page + ' ' + N(p + 1, lang) + '/' + N(pages, lang) + '</div></div>' +
         '</div></div>');
@@ -369,12 +372,12 @@
       (cfg.wm ? '<img class="rt-wm" src="' + esc(logo) + '" alt="">' : '') +
       '<div class="rt-in">' +
       '<div class="rt-head"><div class="rt-logo"><img src="' + esc(logo) + '" alt=""></div>' +
-      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(sc.address) + '</p>' + (sc.eiin ? '<p class="rt-eiin">EIIN: ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
+      '<div class="rt-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(adr(sc, lang)) + '</p>' + (sc.eiin ? '<p class="rt-eiin">EIIN: ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div>' +
       '<div class="rt-hr"><b>' + N(esc(year), lang) + '</b></div></div>' +
       '<div class="rt-ct-meta"><span>' + T.serial + ': <b>' + N(esc(c.serial || '—'), lang) + '</b></span><span>' + T.date + ': <b>' + N(esc(c.issueDate || ''), lang) + '</b></span></div>' +
       '<div class="rt-titlewrap"><div class="rt-title">' + title + '</div></div>' +
       '<div class="rt-ct-body">' + body + '</div>' +
-      '<div class="rt-sigs rt-ct-sigs"><div><i></i><span>' + T.ct + '</span></div><div><i></i><span>' + T.ht + (sc.head ? '<br><small>' + esc(sc.head) + '</small>' : '') + '</span></div></div>' +
+      '<div class="rt-sigs rt-ct-sigs"><div><i></i><span>' + T.ct + '</span></div><div><i></i><span>' + T.ht + (hdn(sc, lang) ? '<br><small>' + esc(hdn(sc, lang)) + '</small>' : '') + '</span></div></div>' +
       '</div></div>';
   }
 

@@ -445,8 +445,10 @@
     mount(el, 'register', '<div class="wrap"><div class="auth2 reg">' + authSide('২ মিনিটে শুরু করুন', ['স্কুলের নাম ও লোগোসহ অ্যাকাউন্ট খুলুন', '১০০টি A4 ডিজাইনের যেকোনোটি বেছে নিন', 'সাবস্ক্রিপশন ১০০ টাকা থেকে', 'পাসওয়ার্ড নিরাপদে হ্যাশ করে রাখা হয়']) + '<div class="card authbox wide"><h2>স্কুল রেজিস্ট্রেশন</h2><div id="e"></div><form class="form cols" id="f">' +
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (বাংলা) *</label><input name="nameBn" required maxlength="150"></div>' +
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (ইংরেজি) *</label><input name="nameEn" required maxlength="150"></div>' +
-      '<div class="fld full"><label>ঠিকানা *</label><input name="address" required maxlength="300"></div>' +
-      '<div class="fld"><label>প্রধান শিক্ষকের নাম *</label><input name="head" required></div>' +
+      '<div class="fld full"><label>ঠিকানা (বাংলা) *</label><input name="address" required maxlength="300"></div>' +
+      '<div class="fld full"><label>Address (English) *</label><input name="addressEn" required maxlength="300" placeholder="Village/Road, Upazila, District"><small>ইংরেজি সংস্করণের মার্কশিটে এটি ছাপা হবে</small></div>' +
+      '<div class="fld"><label>প্রধান শিক্ষকের নাম (বাংলা) *</label><input name="head" required></div>' +
+      '<div class="fld"><label>Head teacher name (English) *</label><input name="headEn" required maxlength="100" placeholder="Md. Abdul Karim"><small>ইংরেজি সংস্করণের মার্কশিটে এটি ছাপা হবে</small></div>' +
       '<div class="fld"><label>EIIN (যদি থাকে)</label><input name="eiin" inputmode="numeric" maxlength="8"></div>' +
       '<div class="fld"><label>মোবাইল নম্বর *</label><input name="mobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></div>' +
       '<div class="fld"><label>ইমেইল (ঐচ্ছিক)</label><input name="email" type="email"></div>' +

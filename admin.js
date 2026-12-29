@@ -79,17 +79,30 @@
     var f = 'pending';
     var ST = { pending: 'অপেক্ষমাণ', queued: 'পাঠানো হচ্ছে', done: 'সম্পন্ন', rejected: 'বাতিল', canceled: 'স্কুল বাতিল করেছে' };
     function load() {
-      A('adminSmsList', {}).then(function (d) {
+      Promise.all([A('adminSmsList', {}), A('adminSmsConfigGet', {})]).then(function (rs) {
+        var d = rs[0], cfg = rs[1];
         var l = d.requests.filter(function (q) { return !f || q.status === f; });
-        box.innerHTML = '<div class="card" style="margin-bottom:12px"><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">' +
-          '<div>গেটওয়ে: ' + (d.ready ? '<span class="badge ok">সেট আছে</span>' : '<span class="badge no">সেট নেই — Script Properties-এ SMS_URL দিন</span>') + '</div>' +
-          '<div>প্রতি SMS-এর মূল্য: <b>৳' + d.rate + '</b> <button class="btn sm sec" id="rt">বদলান</button></div></div></div>' +
+        box.innerHTML = '<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">গেটওয়ে সেটিং ' + (cfg.ready ? '<span class="badge ok">প্রস্তুত</span>' : '<span class="badge no">সেট নেই</span>') + '</h3>' +
+          '<form class="form cols" id="gf">' +
+          '<div class="fld full"><label>গেটওয়ের ঠিকানা (API URL)</label><input name="url" value="' + esc(cfg.url) + '" placeholder="http://bulksmsbd.net/api/smsapi"></div>' +
+          '<div class="fld"><label>API Key ' + (cfg.keySet ? '<small>(সেট আছে, শেষ ৪ অক্ষর: ' + esc(cfg.keyHint) + ')</small>' : '') + '</label><input name="apiKey" type="password" autocomplete="new-password" placeholder="' + (cfg.keySet ? 'বদলাতে চাইলে নতুনটি লিখুন' : 'এখানে লিখুন') + '"></div>' +
+          '<div class="fld"><label>Sender ID</label><input name="senderId" value="' + esc(cfg.senderId) + '" placeholder="8809600000000"></div>' +
+          '<div class="fld full"><label>সাইটের ঠিকানা (SMS-এর লিংকে যাবে)</label><input name="siteUrl" value="' + esc(cfg.siteUrl) + '" placeholder="https://rsg.bdjobsinfo.com"></div>' +
+          '<div class="fld full"><label>সফলতার প্যাটার্ন (ঐচ্ছিক) <small>ফাঁকা রাখলে response_code 202 ধরা হয়</small></label><input name="ok" value="' + esc(cfg.ok) + '" placeholder="&quot;response_code&quot;\\s*:\\s*202"></div>' +
+          '<div class="fld full row"><button class="btn">সংরক্ষণ</button></div></form>' +
+          '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><input id="smtn" placeholder="টেস্ট নম্বর 01XXXXXXXXX" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px"><button class="btn sm sec" id="smtb">টেস্ট SMS পাঠান (১টি SMS-এর খরচ)</button></div><div id="smtr" style="margin-top:6px;font-size:13px;word-break:break-all"></div>' +
+          '<div style="margin-top:10px">প্রতি SMS-এর মূল্য: <b>৳' + d.rate + '</b> <button class="btn sm sec" id="rt">বদলান</button></div></div>' +
           '<div class="tabs">' + [['pending', 'অপেক্ষমাণ'], ['queued', 'পাঠানো হচ্ছে'], ['done', 'সম্পন্ন'], ['rejected', 'বাতিল'], ['', 'সব']].map(function (x) { return '<button data-f="' + x[0] + '" class="' + (x[0] === f ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
           table(['তারিখ', 'স্কুল', 'পরীক্ষা / বার্তা', 'প্রাপক × SMS', '৳', 'মাধ্যম / Trx', 'অবস্থা', 'কাজ'], l.map(function (q) {
-            return '<tr><td>' + R.fmtDate(q.at) + '</td><td>' + esc(q.school) + '<br><small>' + esc(q.mobile) + '</small></td><td>' + esc(q.examName) + '<br><small style="white-space:pre-wrap;word-break:break-word">' + esc(q.message) + '</small></td><td>' + q.recipients + ' × ' + q.segments + '</td><td><b>' + q.amount + '</b></td><td>' + esc(q.method) + '<br><b>' + esc(q.trxId) + '</b></td><td>' + ST[q.status] + (q.status === 'queued' || q.status === 'done' ? '<br><small>গেছে: ' + q.sent + (q.failed ? ' · যায়নি: ' + q.failed : '') + (q.unknown ? ' · অনিশ্চিত: ' + q.unknown : '') + '</small>' : '') + (q.note ? '<br><small>' + esc(q.note) + '</small>' : '') + '</td><td>' +
+            return '<tr><td>' + R.fmtDate(q.at) + '</td><td>' + esc(q.school) + '<br><small>' + esc(q.mobile) + '</small></td><td>' + esc(q.examName) + '<br><small style="white-space:pre-wrap;word-break:break-word">' + esc(q.message) + '</small></td><td>' + q.recipients + ' × ' + q.segments + '</td><td><b>' + q.amount + '</b></td><td>' + esc(q.method) + '<br><b>' + esc(q.trxId) + '</b></td><td>' + ST[q.status] + (q.status === 'queued' || q.status === 'done' ? '<br><small>গেছে: ' + q.sent + (q.failed ? ' · যায়নি: ' + q.failed : '') + (q.unknown ? ' · অনিশ্চিত: ' + q.unknown : '') + '</small>' : '') + (q.note ? '<br><small>' + esc(q.note) + '</small>' : '') + (q.failed && q.lastResp ? '<br><small style="color:#b91c1c;word-break:break-all">' + esc(q.lastResp) + '</small>' : '') + '</td><td>' +
               (q.status === 'pending' ? '<button class="btn sm ok" data-ap="' + q.id + '">অনুমোদন</button> <button class="btn sm no" data-rj="' + q.id + '">বাতিল</button>' : '') + (q.failed ? '<button class="btn sm sec" data-rt="' + q.id + '">ব্যর্থগুলো আবার</button>' : '') + '</td></tr>';
           }).join(''));
         $$('[data-f]', box).forEach(function (b) { b.onclick = function () { f = b.getAttribute('data-f'); load(); }; });
+        $('#gf', box).onsubmit = function (ev) { ev.preventDefault(); run(A('adminSmsConfigSet', R.formData(ev.target)), 'সংরক্ষিত').then(load); };
+        $('#smtb', box).onclick = function () {
+          var n = $('#smtn', box).value.trim(); if (!n) return;
+          run(A('adminSmsTest', { number: n })).then(function (r) { $('#smtr', box).innerHTML = (r.ok ? '<span style="color:#15803d">✔ সফল</span>' : '<span style="color:#b91c1c">✖ ব্যর্থ — সফলতার প্যাটার্ন বা সেটিং দেখুন</span>') + '<br><code>' + esc(r.resp) + '</code>'; });
+        };
         $('#rt', box).onclick = function () { var v = prompt('প্রতি SMS-এর নতুন মূল্য (টাকায়):', d.rate); if (v === null) return; run(A('adminSmsRate', { rate: v }), 'মূল্য বদলেছে').then(load); };
         $$('[data-ap]', box).forEach(function (b) {
           var q = d.requests.filter(function (x) { return x.id === b.getAttribute('data-ap'); })[0] || {};
