@@ -448,7 +448,7 @@
       '<div class="fld full"><label>ঠিকানা (বাংলা) *</label><input name="address" required maxlength="300"></div>' +
       '<div class="fld full"><label>ঠিকানা (English) *</label><input name="addressEn" required maxlength="300" placeholder="Village/Road, Upazila, District"><small></small></div>' +
       '<div class="fld"><label>প্রধান শিক্ষকের নাম (বাংলা) *</label><input name="head" required></div>' +
-      '<div class="fld"><label>প্রধান শিক্ষকের নাম (English) *</label><input name="headEn" required maxlength="100" placeholder="Md. Abdul Karim"><small></small></div>' +
+      '<div class="fld"><label>প্রধান শিক্ষকের নাম (English) *</label><input name="headEn" required maxlength="100" placeholder=""><small></small></div>' +
       '<div class="fld"><label>EIIN (যদি থাকে)</label><input name="eiin" inputmode="numeric" maxlength="8"></div>' +
       '<div class="fld"><label>মোবাইল নম্বর *</label><input name="mobile" required inputmode="numeric" placeholder="01XXXXXXXXX"></div>' +
       '<div class="fld"><label>ইমেইল (ঐচ্ছিক)</label><input name="email" type="email"></div>' +
