@@ -446,7 +446,7 @@
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (বাংলা) *</label><input name="nameBn" required maxlength="150"></div>' +
       '<div class="fld"><label>প্রতিষ্ঠানের নাম (English) *</label><input name="nameEn" required maxlength="150"></div>' +
       '<div class="fld full"><label>ঠিকানা (বাংলা) *</label><input name="address" required maxlength="300"></div>' +
-      '<div class="fld full"><label>ঠিকানা (English) *</label><input name="addressEn" required maxlength="300" placeholder="Village/Road, Upazila, District"><small></small></div>' +
+      '<div class="fld full"><label>ঠিকানা (English) *</label><input name="addressEn" required maxlength="300" placeholder=""><small></small></div>' +
       '<div class="fld"><label>প্রধান শিক্ষকের নাম (বাংলা) *</label><input name="head" required></div>' +
       '<div class="fld"><label>প্রধান শিক্ষকের নাম (English) *</label><input name="headEn" required maxlength="100" placeholder=""><small></small></div>' +
       '<div class="fld"><label>EIIN (যদি থাকে)</label><input name="eiin" inputmode="numeric" maxlength="8"></div>' +
