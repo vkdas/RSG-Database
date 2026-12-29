@@ -373,7 +373,7 @@
       var sn = info.school.lang === 'en' ? (info.school.nameEn || info.school.nameBn) : (info.school.nameBn || info.school.nameEn);
       var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2>' + '' + '</div>';
       if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
-      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('');
+      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')' + (e.soon && e.at ? ' — ' + e.at + ' থেকে' : '')) + '</option>'; }).join('');
       var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
       draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
         '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +

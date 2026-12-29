@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var R = window.RSG, TL = R.TemplateLib, esc = R.esc, $ = R.$, $$ = R.$$;
-  var TABS = [['stats', 'সারসংক্ষেপ'], ['payments', 'পেমেন্ট'], ['schools', 'স্কুল ও সাবস্ক্রিপশন'], ['sheets', 'আলাদা শিট'], ['templates', 'ডিজাইন (১০০)'], ['reports', 'রিপোর্ট'], ['settings', 'নিরাপত্তা ও ব্যাকআপ']];
+  var TABS = [['stats', 'সারসংক্ষেপ'], ['payments', 'পেমেন্ট'], ['sms', 'SMS'], ['schools', 'স্কুল ও সাবস্ক্রিপশন'], ['sheets', 'আলাদা শিট'], ['templates', 'ডিজাইন (১০০)'], ['reports', 'রিপোর্ট'], ['settings', 'নিরাপত্তা ও ব্যাকআপ']];
   var root, cur = 'stats';
   var A = function (a, p, silent) { return R.api(a, p, 'admin', silent); };
   var run = function (p, ok) { return R.run(p, ok); };
@@ -69,6 +69,34 @@
         $$('[data-r]', box).forEach(function (b) {
           b.onclick = function () { var n = prompt('বাতিলের কারণ (ঐচ্ছিক):'); if (n === null) return; run(A('adminReview', { paymentId: b.getAttribute('data-r'), decision: 'reject', note: n }), 'বাতিল করা হয়েছে').then(load); };
         });
+      });
+    }
+    load();
+  };
+
+  /* ---------- SMS অনুরোধ ---------- */
+  V.sms = function (box) {
+    var f = 'pending';
+    var ST = { pending: 'অপেক্ষমাণ', queued: 'পাঠানো হচ্ছে', done: 'সম্পন্ন', rejected: 'বাতিল', canceled: 'স্কুল বাতিল করেছে' };
+    function load() {
+      A('adminSmsList', {}).then(function (d) {
+        var l = d.requests.filter(function (q) { return !f || q.status === f; });
+        box.innerHTML = '<div class="card" style="margin-bottom:12px"><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap">' +
+          '<div>গেটওয়ে: ' + (d.ready ? '<span class="badge ok">সেট আছে</span>' : '<span class="badge no">সেট নেই — Script Properties-এ SMS_URL দিন</span>') + '</div>' +
+          '<div>প্রতি SMS-এর মূল্য: <b>৳' + d.rate + '</b> <button class="btn sm sec" id="rt">বদলান</button></div></div></div>' +
+          '<div class="tabs">' + [['pending', 'অপেক্ষমাণ'], ['queued', 'পাঠানো হচ্ছে'], ['done', 'সম্পন্ন'], ['rejected', 'বাতিল'], ['', 'সব']].map(function (x) { return '<button data-f="' + x[0] + '" class="' + (x[0] === f ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+          table(['তারিখ', 'স্কুল', 'পরীক্ষা / বার্তা', 'প্রাপক × SMS', '৳', 'মাধ্যম / Trx', 'অবস্থা', 'কাজ'], l.map(function (q) {
+            return '<tr><td>' + R.fmtDate(q.at) + '</td><td>' + esc(q.school) + '<br><small>' + esc(q.mobile) + '</small></td><td>' + esc(q.examName) + '<br><small style="white-space:pre-wrap;word-break:break-word">' + esc(q.message) + '</small></td><td>' + q.recipients + ' × ' + q.segments + '</td><td><b>' + q.amount + '</b></td><td>' + esc(q.method) + '<br><b>' + esc(q.trxId) + '</b></td><td>' + ST[q.status] + (q.status === 'queued' || q.status === 'done' ? '<br><small>গেছে: ' + q.sent + (q.failed ? ' · যায়নি: ' + q.failed : '') + (q.unknown ? ' · অনিশ্চিত: ' + q.unknown : '') + '</small>' : '') + (q.note ? '<br><small>' + esc(q.note) + '</small>' : '') + '</td><td>' +
+              (q.status === 'pending' ? '<button class="btn sm ok" data-ap="' + q.id + '">অনুমোদন</button> <button class="btn sm no" data-rj="' + q.id + '">বাতিল</button>' : '') + (q.failed ? '<button class="btn sm sec" data-rt="' + q.id + '">ব্যর্থগুলো আবার</button>' : '') + '</td></tr>';
+          }).join(''));
+        $$('[data-f]', box).forEach(function (b) { b.onclick = function () { f = b.getAttribute('data-f'); load(); }; });
+        $('#rt', box).onclick = function () { var v = prompt('প্রতি SMS-এর নতুন মূল্য (টাকায়):', d.rate); if (v === null) return; run(A('adminSmsRate', { rate: v }), 'মূল্য বদলেছে').then(load); };
+        $$('[data-ap]', box).forEach(function (b) {
+          var q = d.requests.filter(function (x) { return x.id === b.getAttribute('data-ap'); })[0] || {};
+          b.onclick = function () { if (confirm('পেমেন্ট যাচাই করেছেন? ৳' + q.amount + ' পেয়েছেন কি (Trx: ' + q.trxId + ')? অনুমোদনে ' + q.recipients + ' জনের নম্বরে SMS যাবে।')) run(A('adminSmsDecide', { id: q.id, decision: 'approve' }), 'অনুমোদিত, SMS পাঠানো শুরু হয়েছে').then(load); };
+        });
+        $$('[data-rj]', box).forEach(function (b) { b.onclick = function () { var n = prompt('বাতিলের কারণ (ঐচ্ছিক):'); if (n === null) return; run(A('adminSmsDecide', { id: b.getAttribute('data-rj'), decision: 'reject', note: n }), 'বাতিল করা হয়েছে').then(load); }; });
+        $$('[data-rt]', box).forEach(function (b) { b.onclick = function () { run(A('adminSmsRetry', { id: b.getAttribute('data-rt') }), 'আবার পাঠানো হচ্ছে').then(load); }; });
       });
     }
     load();
