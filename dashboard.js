@@ -50,7 +50,7 @@
       s_gmob: 'অভিভাবকের মোবাইল (SMS-এর জন্য)',
       on_at: 'প্রকাশের সময়', on_at_hint: 'সময় দিলে ওই সময়ের আগে কেউ রেজাল্ট দেখতে পারবে না। সময় না দিয়ে উপরের "প্রকাশ করুন" চাপলে এখনই দেখা যাবে।', on_sched: 'নির্ধারিত', on_save_at: 'এই সময়ে প্রকাশ করুন', on_now: 'এখনই প্রকাশ',
       op_title: 'ঐচ্ছিক সুবিধা: নির্ধারিত সময়ে রেজাল্ট প্রকাশ ও অভিভাবককে SMS', op_intro: 'এটা না করলেও চলবে। উপরের নিয়মেই আপনি রেজাল্ট প্রকাশ করতে ও লিংক নিজে শেয়ার করতে পারবেন।', op_sched: 'রেজাল্ট দেখার সময় নির্ধারণ',
-      sm_title: 'অভিভাবককে SMS (ঐচ্ছিক)', sm_intro: 'রেজাল্ট দেখার লিংক (ও সময়) অভিভাবকদের মোবাইলে SMS করতে পারেন। অনুরোধ জমা দিয়ে খরচ পাঠালে অ্যাডমিন অনুমোদন দিলে তালিকার সব নম্বরে SMS যাবে।',
+      sm_title: 'অভিভাবককে SMS (ঐচ্ছিক)', sm_style: 'বার্তার ধরন', sm_style_full: 'বিস্তারিত বার্তা — স্কুল ও পরীক্ষার নাম, সময় ও লিংকসহ (সাধারণত ২ SMS)', sm_style_short: 'ছোট বার্তা — শুধু "রেজাল্ট প্রকাশিত" ও লিংক (১ SMS, খরচ কম)', sm_alt_short: 'ছোট বার্তা পাঠালে', sm_alt_full: 'বিস্তারিত বার্তা পাঠালে', sm_intro: 'রেজাল্ট দেখার লিংক (ও সময়) অভিভাবকদের মোবাইলে SMS করতে পারেন। অনুরোধ জমা দিয়ে খরচ পাঠালে অ্যাডমিন অনুমোদন দিলে তালিকার সব নম্বরে SMS যাবে।',
       sm_exam: 'পরীক্ষা', sm_classes: 'কোন কোন শ্রেণির অভিভাবক', sm_prev: 'বার্তা ও খরচ দেখুন', sm_text: 'বার্তা', sm_rec: 'প্রাপক (আলাদা নম্বর)', sm_miss: 'নম্বর নেই এমন শিক্ষার্থী', sm_seg: 'প্রতি বার্তা কত SMS', sm_total: 'মোট খরচ',
       sm_calc: 'জন × SMS × ৳', sm_note: 'বাংলা বার্তায় ৭০ অক্ষরে ১ SMS গণ্য হয়; লম্বা বার্তায় একাধিক SMS লাগে এবং প্রতিটির জন্য মূল্য কাটে। একই নম্বর একবারই ধরা হয়।',
       sm_pay: 'এই টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID দিন', sm_submit: 'অনুরোধ পাঠান', sm_sent_ok: 'অনুরোধ জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে SMS যাবে।', sm_hist: 'আপনার SMS অনুরোধ', sm_cancel: 'বাতিল', sm_cancel_ok: 'বাতিল হয়েছে',
@@ -66,7 +66,7 @@
       s_gmob: "Guardian's mobile (for SMS)",
       on_at: 'Publish time', on_at_hint: 'With a time, nobody can view the result before it. Using Publish above without a time makes it visible now.', on_sched: 'Scheduled', on_save_at: 'Publish at this time', on_now: 'Publish now',
       op_title: 'Optional: scheduled result publishing and SMS to guardians', op_intro: 'You can skip this. You can still publish above and share the link yourself.', op_sched: 'Set the time results become visible',
-      sm_title: 'SMS to guardians (optional)', sm_intro: 'You can SMS the result link (and time) to guardians. Submit a request and pay the cost; after admin approval the SMS goes to every number in the list.',
+      sm_title: 'SMS to guardians (optional)', sm_style: 'Message type', sm_style_full: 'Detailed — school and exam name, time and link (usually 2 SMS)', sm_style_short: 'Short — only "result published" and the link (1 SMS, cheaper)', sm_alt_short: 'With the short message', sm_alt_full: 'With the detailed message', sm_intro: 'You can SMS the result link (and time) to guardians. Submit a request and pay the cost; after admin approval the SMS goes to every number in the list.',
       sm_exam: 'Exam', sm_classes: 'Classes whose guardians get the SMS', sm_prev: 'Preview message and cost', sm_text: 'Message', sm_rec: 'Recipients (unique numbers)', sm_miss: 'Students without a number', sm_seg: 'SMS per message', sm_total: 'Total cost',
       sm_calc: 'people × SMS × ৳', sm_note: 'A Bangla message counts 1 SMS per 70 characters; longer messages use several SMS and each one is charged. A repeated number is counted once.',
       sm_pay: 'Send this amount to any number below, then enter the Transaction ID', sm_submit: 'Send request', sm_sent_ok: 'Request submitted. SMS will go out after admin approval.', sm_hist: 'Your SMS requests', sm_cancel: 'Cancel', sm_cancel_ok: 'Cancelled',
@@ -215,6 +215,7 @@
         '<form class="form cols" id="sf">' +
         fld(t('sm_exam'), '<select name="examId">' + B.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('') + '</select>') +
         fld(t('sm_classes'), B.classes.map(function (c) { return '<label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><input type="checkbox" name="cls" value="' + esc(c.id) + '"> ' + esc(c.name) + '</label>'; }).join(''), true) +
+        fld(t('sm_style'), '<label style="display:flex;gap:6px;align-items:flex-start;margin:2px 0"><input type="radio" name="style" value="full" checked> <span>' + t('sm_style_full') + '</span></label><label style="display:flex;gap:6px;align-items:flex-start;margin:6px 0 2px"><input type="radio" name="style" value="short"> <span>' + t('sm_style_short') + '</span></label>', true) +
         '<div class="fld full"><button type="button" class="btn sec" id="sp">' + t('sm_prev') + '</button></div></form>' +
         (sc.online ? '' : '<div class="alert" style="margin-top:8px">' + t('sm_need_online') + '</div>') +
         '<div id="spv"></div>';
@@ -234,7 +235,7 @@
       });
       $$('[data-sc]', el).forEach(function (b) { b.onclick = function () { R.run(R.api('smsCancel', { id: b.getAttribute('data-sc') }, 'school'), t('sm_cancel_ok')).then(function () { smsCard(el); }); }; });
       var sf = $('#sf', el); if (!sf) return;
-      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); return { examId: sf.examId.value, classIds: cl }; }
+      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); var st = $('input[name=style]:checked', sf); return { examId: sf.examId.value, classIds: cl, style: st ? st.value : 'full' }; }
       $$('select,input', sf).forEach(function (x) { x.addEventListener('change', function () { $('#spv', el).innerHTML = ''; last = null; }); });
       $('#sp', el).onclick = function () {
         var p = params(); if (!p.classIds.length) { R.toast(t('sm_pickcls'), 'no'); return; }
@@ -245,6 +246,7 @@
             '<p style="margin:10px 0 0">' + t('sm_rec') + ': <b>' + TL.N(v.recipients, R.lang) + '</b>' + (v.missing ? ' — ' + t('sm_miss') + ': <b>' + TL.N(v.missing, R.lang) + '</b>' : '') + '</p>' +
             '<p style="margin:4px 0">' + t('sm_seg') + ': <b>' + TL.N(v.segments, R.lang) + '</b></p>' +
             '<p style="margin:4px 0;font-size:22px;font-weight:800;color:var(--c1)">' + t('sm_total') + ': ৳' + TL.N(v.amount, R.lang) + ' <small style="font-size:13px;font-weight:400;color:#6b7280">(' + TL.N(v.recipients, R.lang) + ' × ' + TL.N(v.segments, R.lang) + ' × ৳' + TL.N(v.rate, R.lang) + ')</small></p>' +
+            (v.alt ? '<p style="margin:4px 0;color:#374151">' + t(v.alt.style === 'short' ? 'sm_alt_short' : 'sm_alt_full') + ': ' + TL.N(v.alt.segments, R.lang) + ' SMS, ৳' + TL.N(v.alt.amount, R.lang) + '</p>' : '') +
             '<small style="color:#6b7280">' + t('sm_note') + '</small>' +
             '<form class="form cols" id="sy" style="margin-top:12px"><div class="fld full"><p style="margin:0">' + t('sm_pay') + '</p><ul style="margin:6px 0">' +
             [['bkash', 'বিকাশ / bKash'], ['nagad', 'নগদ / Nagad'], ['rocket', 'রকেট / Rocket']].map(function (m) { return '<li>' + m[1] + ': <b>' + esc(info.pay[m[0]] || '—') + '</b></li>'; }).join('') + '</ul></div>' +
@@ -253,7 +255,7 @@
             '<div class="fld full"><button class="btn">' + t('sm_submit') + '</button></div></form></div>';
           $('#sy', el).onsubmit = function (ev) {
             ev.preventDefault(); if (!last) return;
-            var q = R.formData(ev.target); q.examId = last.examId; q.classIds = last.classIds;
+            var q = R.formData(ev.target); q.examId = last.examId; q.classIds = last.classIds; q.style = last.style;
             R.run(R.api('smsRequest', q, 'school'), t('sm_sent_ok')).then(function () { smsCard(el); });
           };
         });
