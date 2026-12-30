@@ -5,7 +5,10 @@
 
   R.addI18n({
     bn: {
-      m_admit: 'এডমিট কার্ড', ex_subj: 'এই পরীক্ষায় যে বিষয়গুলো হবে', ex_subj_hint: 'টিক তোলা বিষয়গুলোর পরীক্ষা হবে। মাসিক পরীক্ষায় কিছু বিষয় না থাকলে টিক তুলে দিন। (নম্বর এন্ট্রি ও রেজাল্ট শুধু টিক দেওয়া বিষয়ে হবে; পরে বদলালে রেজাল্ট আবার তৈরি করুন)', ad_intro: 'পরীক্ষা ও শ্রেণি বেছে এডমিট কার্ড (প্রবেশপত্র) তৈরি করুন। A4 পাতায় ২টি করে কার্ড প্রিন্ট হবে।', ad_load: 'শিক্ষার্থী আনুন', ad_design: 'ডিজাইন', ad_color: 'রঙ', ad_theme: 'স্কুলের থিমের রঙ', ad_photo: 'ছবি দেখান', ad_subj: 'পরীক্ষার বিষয় দেখান', ad_guard: 'অভিভাবকের নাম দেখান', ad_rules: 'নির্দেশনা (প্রতি লাইনে একটি)', ad_reset: 'ডিফল্ট নির্দেশনা', ad_lang: 'ভাষা', ad_print_sel: 'নির্বাচিতদের প্রিন্ট', ad_print_all: 'সবার প্রিন্ট', ad_pdf_sel: 'নির্বাচিতদের PDF', ad_pdf_all: 'সবার PDF', ad_all: 'সব', ad_none: 'কেউ নেই', ad_empty: 'এই শ্রেণিতে শিক্ষার্থী নেই', ad_pick: 'কমপক্ষে একজন শিক্ষার্থী বাছুন',
+      m_admit: 'এডমিট কার্ড, রুটিন ও সিট প্ল্যান',
+      stk_title: 'সিট স্টিকার', stk_hint: 'প্রতি শিক্ষার্থীর জন্য একটি ছোট স্টিকার: স্কুলের লোগো ও নাম, শিক্ষার্থীর নাম, শ্রেণি, রোল এবং আসন নম্বর। প্রিন্ট করে কেটে শিক্ষকরা বেঞ্চে আঠা দিয়ে লাগাবেন; কোনটা ১ নম্বর আর কোনটা ২ নম্বর আসন সেটা শিক্ষকরাই ঠিক করবেন।', stk_12: 'এক পাতায় ১২টি', stk_10: 'এক পাতায় ১০টি', stk_roll: 'স্টিকারে শ্রেণি ও রোলও থাকুক', stk_print: 'স্টিকার প্রিন্ট', stk_pdf: 'স্টিকার PDF',
+      ad_t_card: 'এডমিট কার্ড', ad_t_routine: 'পরীক্ষার রুটিন', ad_t_seat: 'সিট প্ল্যান', rt_intro: 'শ্রেণি বেছে প্রতিটি বিষয়ের তারিখ ও সময় দিন, তারপর সংরক্ষণ করুন। যে বিষয়ের তারিখ খালি থাকবে সেটি রুটিনে আসবে না।', rt_nosub: 'এই শ্রেণির এই পরীক্ষায় কোনো বিষয় নেই। আগে বিষয় যোগ করুন।', rt_all_time: 'সব বিষয়ে একই সময়:', rt_apply: 'বসান', rt_date: 'তারিখ', rt_from: 'শুরু', rt_to: 'শেষ', rt_note: 'বিশেষ নির্দেশ (ঐচ্ছিক)', rt_save: 'রুটিন সংরক্ষণ', rt_print1: 'এই শ্রেণির প্রিন্ট', rt_print_all: 'সব শ্রেণির প্রিন্ট', rt_pdf1: 'এই শ্রেণির PDF', rt_pdf_all: 'সব শ্রেণির PDF', rt_none: 'কোনো শ্রেণির রুটিনে তারিখ দেওয়া নেই', st_intro: 'শ্রেণি ও কক্ষ বেছে নিলে স্বয়ংক্রিয়ভাবে আসন বণ্টন হবে। প্রতি কক্ষের আলাদা তালিকা ও একটি সারসংক্ষেপ পাতা তৈরি হবে।', st_classes: 'যে শ্রেণিগুলোর পরীক্ষা', st_rooms: 'কক্ষ ও আসন সংখ্যা', st_room: 'কক্ষ', st_seats: 'আসন', st_add_room: 'কক্ষ যোগ', st_mode: 'বণ্টনের ধরন', st_seq: 'শ্রেণি অনুযায়ী পর পর (রোল ক্রমে)', st_mix: 'মিশ্র — পাশাপাশি আলাদা শ্রেণি (নকল রোধে)', st_go: 'আসন বণ্টন করুন', st_pick: 'কমপক্ষে একটি শ্রেণি বাছুন', st_short: 'আসন কম পড়েছে: মোট {s} জন, আসন আছে {c}টি, {n}টি আসন আরও লাগবে। কক্ষ বা আসন বাড়ান।', st_done: '{s} জনের আসন {r}টি কক্ষে বণ্টন হয়েছে।', st_print: 'প্রিন্ট', st_pdf: 'PDF',
+ ex_subj: 'এই পরীক্ষায় যে বিষয়গুলো হবে', ex_subj_hint: 'টিক তোলা বিষয়গুলোর পরীক্ষা হবে। মাসিক পরীক্ষায় কিছু বিষয় না থাকলে টিক তুলে দিন। (নম্বর এন্ট্রি ও রেজাল্ট শুধু টিক দেওয়া বিষয়ে হবে; পরে বদলালে রেজাল্ট আবার তৈরি করুন)', ad_intro: 'পরীক্ষা ও ডিজাইন (১০০টির যেকোনোটি) বেছে এডমিট কার্ড, পরীক্ষার রুটিন বা সিট প্ল্যান তৈরি করুন। কার্ড A4 পাতায় ২টি করে প্রিন্ট হয়।', ad_load: 'শিক্ষার্থী আনুন', ad_design: 'ডিজাইন', ad_color: 'রঙ', ad_theme: 'স্কুলের থিমের রঙ', ad_photo: 'ছবি দেখান', ad_subj: 'পরীক্ষার বিষয় দেখান', ad_guard: 'অভিভাবকের নাম দেখান', ad_rules: 'নির্দেশনা (প্রতি লাইনে একটি)', ad_reset: 'ডিফল্ট নির্দেশনা', ad_lang: 'ভাষা', ad_print_sel: 'নির্বাচিতদের প্রিন্ট', ad_print_all: 'সবার প্রিন্ট', ad_pdf_sel: 'নির্বাচিতদের PDF', ad_pdf_all: 'সবার PDF', ad_all: 'সব', ad_none: 'কেউ নেই', ad_empty: 'এই শ্রেণিতে শিক্ষার্থী নেই', ad_pick: 'কমপক্ষে একজন শিক্ষার্থী বাছুন',
       m_home: 'ড্যাশবোর্ড', m_profile: 'প্রতিষ্ঠানের প্রোফাইল', m_lang: 'ভাষা নির্বাচন', m_classes: 'শ্রেণি ব্যবস্থাপনা', m_students: 'শিক্ষার্থী ব্যবস্থাপনা', m_exams: 'পরীক্ষা ব্যবস্থাপনা', m_subjects: 'বিষয় ব্যবস্থাপনা', m_marks: 'নম্বর এন্ট্রি', m_results: 'রেজাল্ট তৈরি', m_templates: 'ডিজাইন টেমপ্লেট', m_grading: 'গ্রেডিং নিয়ম', m_sub: 'সাবস্ক্রিপশন ও পেমেন্ট', m_pass: 'পাসওয়ার্ড পরিবর্তন', m_logout: 'লগআউট',
       welcome: 'স্বাগতম', save: 'সংরক্ষণ', add: 'যোগ করুন', edit: 'সম্পাদনা', del: 'মুছুন', cancel: 'বাতিল', search: 'খুঁজুন', all: 'সব', cls: 'শ্রেণি', exam: 'পরীক্ষা', year: 'শিক্ষাবর্ষ', name: 'নাম', act: 'কাজ', sure: 'নিশ্চিত?', none: 'কিছু নেই', pick: 'নির্বাচন করুন',
       c_classes: 'শ্রেণি', c_students: 'শিক্ষার্থী', c_exams: 'পরীক্ষা', c_days: 'সাবস্ক্রিপশনের বাকি দিন',
@@ -25,7 +28,10 @@
       pw_old: 'বর্তমান পাসওয়ার্ড', pw_new: 'নতুন পাসওয়ার্ড (কমপক্ষে ৮)', tpl_note: 'ডিজাইন বেছে নিলে সেটি আপনার ডিফল্ট হবে। রেজাল্ট তৈরির সময়ও বদলানো যায়।'
     },
     en: {
-      m_admit: 'Admit Cards', ex_subj: 'Subjects in this exam', ex_subj_hint: 'Ticked subjects will be examined. Untick subjects not held (e.g. a monthly test). Marks entry and results use only ticked subjects; regenerate results after changing.', ad_intro: 'Choose an exam and class to create admit cards. Two cards are printed on each A4 page.', ad_load: 'Load students', ad_design: 'Design', ad_color: 'Colour', ad_theme: 'School theme colour', ad_photo: 'Show photo', ad_subj: 'Show subjects', ad_guard: 'Show guardian name', ad_rules: 'Instructions (one per line)', ad_reset: 'Default instructions', ad_lang: 'Language', ad_print_sel: 'Print selected', ad_print_all: 'Print all', ad_pdf_sel: 'PDF (selected)', ad_pdf_all: 'PDF (all)', ad_all: 'All', ad_none: 'None', ad_empty: 'No students in this class', ad_pick: 'Select at least one student',
+      m_admit: 'Admit Cards, Routine & Seat Plan',
+      stk_title: 'Seat stickers', stk_hint: 'One small sticker per student: school logo and name, student name, class, roll and seat number. Print, cut and let teachers glue them on the benches; teachers decide which bench is seat 1, 2 and so on.', stk_12: '12 per page', stk_10: '10 per page', stk_roll: 'Also show class and roll', stk_print: 'Print stickers', stk_pdf: 'Stickers PDF',
+      ad_t_card: 'Admit Cards', ad_t_routine: 'Exam Routine', ad_t_seat: 'Seat Plan', rt_intro: 'Choose a class, give the date and time of each subject, then save. Subjects without a date are left out of the routine.', rt_nosub: 'This class has no subjects in this exam. Add subjects first.', rt_all_time: 'Same time for all:', rt_apply: 'Apply', rt_date: 'Date', rt_from: 'Start', rt_to: 'End', rt_note: 'Special notes (optional)', rt_save: 'Save routine', rt_print1: 'Print this class', rt_print_all: 'Print all classes', rt_pdf1: 'PDF (this class)', rt_pdf_all: 'PDF (all classes)', rt_none: 'No class has dates in its routine', st_intro: 'Pick classes and rooms and seats are allotted automatically. You get one list per room and a summary page.', st_classes: 'Classes taking the exam', st_rooms: 'Rooms and seats', st_room: 'Room', st_seats: 'seats', st_add_room: 'Add room', st_mode: 'Allotment', st_seq: 'Class by class (roll order)', st_mix: 'Mixed — different classes side by side', st_go: 'Allot seats', st_pick: 'Select at least one class', st_short: 'Not enough seats: {s} students, {c} seats, {n} more needed. Add rooms or seats.', st_done: '{s} students seated in {r} rooms.', st_print: 'Print', st_pdf: 'PDF',
+ ex_subj: 'Subjects in this exam', ex_subj_hint: 'Ticked subjects will be examined. Untick subjects not held (e.g. a monthly test). Marks entry and results use only ticked subjects; regenerate results after changing.', ad_intro: 'Choose an exam and a design (any of the 100) to create admit cards, an exam routine or a seat plan. Admit cards print two per A4 page.', ad_load: 'Load students', ad_design: 'Design', ad_color: 'Colour', ad_theme: 'School theme colour', ad_photo: 'Show photo', ad_subj: 'Show subjects', ad_guard: 'Show guardian name', ad_rules: 'Instructions (one per line)', ad_reset: 'Default instructions', ad_lang: 'Language', ad_print_sel: 'Print selected', ad_print_all: 'Print all', ad_pdf_sel: 'PDF (selected)', ad_pdf_all: 'PDF (all)', ad_all: 'All', ad_none: 'None', ad_empty: 'No students in this class', ad_pick: 'Select at least one student',
       m_home: 'Dashboard', m_profile: 'School Profile', m_lang: 'Language', m_classes: 'Classes', m_students: 'Students', m_exams: 'Examinations', m_subjects: 'Subjects', m_marks: 'Marks Entry', m_results: 'Generate Results', m_templates: 'Design Templates', m_grading: 'Grading Rules', m_sub: 'Subscription & Payment', m_pass: 'Change Password', m_logout: 'Logout',
       welcome: 'Welcome', save: 'Save', add: 'Add', edit: 'Edit', del: 'Delete', cancel: 'Cancel', search: 'Search', all: 'All', cls: 'Class', exam: 'Examination', year: 'Session', name: 'Name', act: 'Actions', sure: 'Are you sure?', none: 'Nothing here', pick: 'Select',
       c_classes: 'Classes', c_students: 'Students', c_exams: 'Exams', c_days: 'Subscription days left',
@@ -552,64 +558,164 @@
   };
 
 
-  /* ---------- এডমিট কার্ড ---------- */
+  /* ---------- এডমিট কার্ড, রুটিন ও সিট প্ল্যান (১০০ ডিজাইনের যেকোনোটিতে) ---------- */
   SEC.admit = function (box) {
     if (!B.classes.length || !B.exams.length) return needSetup(box, t('m_classes') + ' / ' + t('m_exams') + ' →');
-    var D = null, checked = {}, design = 1, lang = R.lang, tpls = [], color = '';
-    var COLORS = ['', '#1e3a8a', '#0f766e', '#15803d', '#b45309', '#b91c1c', '#7e22ce', '#be185d', '#0e7490', '#111827'];
-    var sty = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit';
-    box.innerHTML = '<p>' + t('ad_intro') + '</p><div class="row" style="margin-bottom:12px"><select id="e">' + opts(B.exams, B.exams[B.exams.length - 1].id) + '</select><select id="c">' + opts(B.classes, '') + '</select><button class="btn" id="ld">' + t('ad_load') + '</button></div><div id="out"></div>';
+    var tab = 'card', lang = R.lang, tpls = [], refresh = function () { }, keep = { d: null, ex: '', checked: {} }, sty = 'padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit';
+    box.innerHTML = '<p>' + t('ad_intro') + '</p><div class="card"><div class="row"><select id="e">' + opts(B.exams, B.exams[B.exams.length - 1].id) + '</select><select id="t"></select><select id="ln"><option value="bn">বাংলা</option><option value="en">English</option></select></div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn" data-tab="card">' + t('ad_t_card') + '</button><button class="btn sec" data-tab="routine">' + t('ad_t_routine') + '</button><button class="btn sec" data-tab="seat">' + t('ad_t_seat') + '</button></div></div><div id="tb" style="margin-top:14px"></div>';
     $$('select', box).forEach(function (x) { x.style.cssText = sty; });
-    function cfg() { var x = tpls.filter(function (y) { return y.id === B.school.templateId; })[0] || tpls[0]; return x ? x.config : TL.defaults()[0].config; }
-    function opt() {
-      var rl = $('#ru', box).value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-      return { design: design, color: color, photo: $('#op', box).checked, subjects: $('#os', box).checked, guardian: $('#og', box).checked, rules: rl };
+    $('#ln', box).value = lang;
+    function examId() { return $('#e', box).value; }
+    function exam() { return B.exams.filter(function (x) { return x.id === examId(); })[0]; }
+    function cfg() { var x = tpls.filter(function (y) { return y.id === $('#t', box).value; })[0] || tpls[0]; return x ? x.config : TL.defaults()[0].config; }
+    function nm() { return safeName(exam().name + '-' + exam().year); }
+    function printBtn(html) { TL.print(html.join('')); }
+    function pdfBtn(pages, name) { TL.pdf(pages, name + '.pdf', function () { }).then(function () { }, function (e) { R.toast(e.message, 'no'); }); }
+    function preview(el, pages) { el.innerHTML = pages.length ? TL.scaled(pages[0]) : ''; TL.loadFonts(); setTimeout(function () { TL.fit(el); }, 30); }
+    function classOpts() { return opts(B.classes, ''); }
+    function subjectsOf(cid) {
+      var ex = exam().exSubj || [];
+      return B.subjects.filter(function (s) { return s.classId === cid && (!s.examId || s.examId === examId()) && ex.indexOf(s.id) < 0; }).sort(function (a, b2) { return a.order - b2.order; });
     }
-    function pickStudents() { return D.students.filter(function (s) { return checked[s.id]; }); }
-    function pages(list) { return TL.renderAdmit(cfg(), B.school, { exam: D.exam, cls: D.cls, subjects: D.subjects, students: list }, opt(), lang); }
-    function preview() {
-      var first = pickStudents()[0] || D.students[0];
-      var h = pages([first, D.students[1] || first])[0];
-      $('#pv', box).innerHTML = TL.scaled(h); TL.loadFonts(); setTimeout(function () { TL.fit($('#pv', box)); }, 30);
+    function clsName2(cid) { var c = B.classes.filter(function (x) { return x.id === cid; })[0]; return c ? c.name : ''; }
+    var routineCache = {};
+    function getRoutine() {
+      if (routineCache[examId()]) return Promise.resolve(routineCache[examId()]);
+      return R.api('getRoutine', { examId: examId() }, 'school').then(function (r) { routineCache[examId()] = r; return r; });
     }
-    function draw() {
-      if (!D.students.length) { $('#out', box).innerHTML = '<div class="alert">' + t('ad_empty') + '</div>'; return; }
-      var defRules = TL.ADMIT_RULES[lang].rules.join('\n');
-      $('#out', box).innerHTML =
-        '<div class="card"><div class="form cols">' +
-        fld(t('ad_lang'), '<select id="ln"><option value="bn"' + (lang === 'bn' ? ' selected' : '') + '>বাংলা</option><option value="en"' + (lang === 'en' ? ' selected' : '') + '>English</option></select>') +
-        fld(t('ad_design'), '<select id="dz">' + Array.apply(null, Array(TL.ADMIT_COUNT)).map(function (_, i) { return '<option value="' + (i + 1) + '"' + (design === i + 1 ? ' selected' : '') + '>' + t('ad_design') + ' ' + TL.N(i + 1, R.lang) + '</option>'; }).join('') + '</select>') +
-        '<div class="fld full"><label>' + t('ad_color') + '</label><div class="row" style="gap:8px">' + COLORS.map(function (c) { return '<button type="button" data-col="' + c + '" title="' + (c || t('ad_theme')) + '" style="width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid ' + (c === color ? '#111' : '#e5e7eb') + ';background:' + (c || 'conic-gradient(#1e3a8a,#15803d,#b91c1c,#7e22ce,#1e3a8a)') + '"></button>'; }).join('') + '</div></div>' +
-        '<div class="fld full row" style="gap:14px"><label><input type="checkbox" id="op" style="width:auto" checked> ' + t('ad_photo') + '</label><label><input type="checkbox" id="os" style="width:auto"> ' + t('ad_subj') + '</label><label><input type="checkbox" id="og" style="width:auto"> ' + t('ad_guard') + '</label></div>' +
-        '<div class="fld full"><label>' + t('ad_rules') + ' <a href="#" id="rr" style="font-size:13px">(' + t('ad_reset') + ')</a></label><textarea id="ru" rows="5" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">' + esc(defRules) + '</textarea></div></div></div>' +
-        '<div class="row" style="margin:12px 0"><button class="btn sec" id="ps">' + t('ad_print_sel') + '</button><button class="btn sec" id="pa">' + t('ad_print_all') + '</button><button class="btn" id="ds">' + t('ad_pdf_sel') + '</button><button class="btn" id="da">' + t('ad_pdf_all') + '</button><span class="sp"></span><button class="btn sm sec" id="ca">' + t('ad_all') + '</button><button class="btn sm sec" id="cn">' + t('ad_none') + '</button></div>' +
-        '<div class="rv"><div class="card rvl">' + D.students.map(function (s) {
-          return '<div class="it"><input type="checkbox" data-k="' + esc(s.id) + '" ' + (checked[s.id] ? 'checked' : '') + '><span class="sp">' + TL.N(s.roll, R.lang) + '. ' + esc(R.lang === 'en' ? (s.nameEn || s.nameBn) : (s.nameBn || s.nameEn)) + '</span></div>';
-        }).join('') + '</div><div id="pv"></div></div>';
-      preview();
-      function ref() { preview(); }
-      $('#ln', box).onchange = function () { lang = this.value; draw(); };
-      $$('[data-col]', box).forEach(function (b) { b.onclick = function () { color = b.getAttribute('data-col'); $$('[data-col]', box).forEach(function (x) { x.style.borderColor = x === b ? '#111' : '#e5e7eb'; }); ref(); }; });
-      $('#dz', box).onchange = function () { design = +this.value; ref(); };
-      $$('#op,#os,#og', box).forEach(function (x) { x.onchange = ref; });
-      $('#ru', box).oninput = ref;
-      $('#rr', box).onclick = function (ev) { ev.preventDefault(); $('#ru', box).value = defRules; ref(); };
-      $$('[data-k]', box).forEach(function (c) { c.onchange = function () { checked[c.getAttribute('data-k')] = c.checked; ref(); }; });
-      $('#ca', box).onclick = function () { D.students.forEach(function (s) { checked[s.id] = true; }); draw(); };
-      $('#cn', box).onclick = function () { checked = {}; draw(); };
-      function need() { var l = pickStudents(); if (!l.length) { R.toast(t('ad_pick'), 'no'); return null; } return l; }
-      var nm = function () { return safeName(D.cls.name + '-' + D.exam.name) + '-admit'; };
-      $('#ps', box).onclick = function () { var l = need(); if (l) TL.print(pages(l).join('')); };
-      $('#pa', box).onclick = function () { TL.print(pages(D.students).join('')); };
-      $('#ds', box).onclick = function () { var l = need(); if (l) TL.pdf(pages(l), nm() + '.pdf', function () { }).then(function () { }, function (e) { R.toast(e.message, 'no'); }); };
-      $('#da', box).onclick = function () { TL.pdf(pages(D.students), nm() + '.pdf', function () { }).then(function () { }, function (e) { R.toast(e.message, 'no'); }); };
+    function show(which) {
+      tab = which; refresh = function () { }; $$('[data-tab]', box).forEach(function (b2) { b2.className = 'btn' + (b2.getAttribute('data-tab') === tab ? '' : ' sec'); });
+      ({ card: tabCard, routine: tabRoutine, seat: tabSeat })[tab]();
     }
-    $('#ld', box).onclick = function () {
-      R.api('admitData', { examId: $('#e', box).value, classId: $('#c', box).value }, 'school').then(function (d) {
-        D = d; checked = {}; d.students.forEach(function (s) { checked[s.id] = true; });
-        (tpls.length ? Promise.resolve(tpls) : R.getTemplates().then(function (l) { tpls = l; return l; })).then(draw);
-      }, function (e) { R.toast(R.errMsg(e), 'no'); });
-    };
+
+    /* --- এডমিট কার্ড --- */
+    function tabCard() {
+      var D = keep.ex === examId() ? keep.d : null, checked = keep.checked, out = $('#tb', box);
+      out.innerHTML = '<div class="row" style="margin-bottom:12px"><select id="c">' + classOpts() + '</select><button class="btn" id="ld">' + t('ad_load') + '</button></div><div id="o"></div>';
+      $('#c', box).style.cssText = sty;
+      function opt() { return { photo: $('#op', box).checked, subjects: $('#os', box).checked, guardian: $('#og', box).checked, rules: $('#ru', box).value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) }; }
+      function pick() { return D.students.filter(function (s) { return checked[s.id]; }); }
+      function pages(list) { return TL.renderAdmit(cfg(), B.school, { exam: D.exam, cls: D.cls, subjects: D.subjects, students: list }, opt(), lang); }
+      function prev() { var f = pick()[0] || D.students[0]; preview($('#pv', box), pages([f, D.students[1] || f])); }
+      function draw() {
+        var o = $('#o', box);
+        if (!D.students.length) { o.innerHTML = '<div class="alert">' + t('ad_empty') + '</div>'; return; }
+        var defRules = TL.ADMIT_RULES[lang].rules.join('\n');
+        o.innerHTML = '<div class="card"><div class="form cols"><div class="fld full row" style="gap:14px"><label><input type="checkbox" id="op" style="width:auto" checked> ' + t('ad_photo') + '</label><label><input type="checkbox" id="os" style="width:auto" checked> ' + t('ad_subj') + '</label><label><input type="checkbox" id="og" style="width:auto" checked> ' + t('ad_guard') + '</label></div>' +
+          '<div class="fld full"><label>' + t('ad_rules') + ' <a href="#" id="rr" style="font-size:13px">(' + t('ad_reset') + ')</a></label><textarea id="ru" rows="5" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">' + esc(defRules) + '</textarea></div></div></div>' +
+          '<div class="row" style="margin:12px 0"><button class="btn sec" id="ps">' + t('ad_print_sel') + '</button><button class="btn sec" id="pa">' + t('ad_print_all') + '</button><button class="btn" id="ds">' + t('ad_pdf_sel') + '</button><button class="btn" id="da">' + t('ad_pdf_all') + '</button><span class="sp"></span><button class="btn sm sec" id="ca">' + t('ad_all') + '</button><button class="btn sm sec" id="cn">' + t('ad_none') + '</button></div>' +
+          '<div class="rv"><div class="card rvl">' + D.students.map(function (s) { return '<div class="it"><input type="checkbox" data-k="' + esc(s.id) + '" ' + (checked[s.id] ? 'checked' : '') + '><span class="sp">' + TL.N(s.roll, R.lang) + '. ' + esc(R.lang === 'en' ? (s.nameEn || s.nameBn) : (s.nameBn || s.nameEn)) + '</span></div>'; }).join('') + '</div><div id="pv"></div></div>';
+        prev(); refresh = prev;
+        $$('#op,#os,#og', box).forEach(function (x) { x.onchange = prev; });
+        $('#ru', box).oninput = prev;
+        $('#rr', box).onclick = function (ev) { ev.preventDefault(); $('#ru', box).value = defRules; prev(); };
+        $$('[data-k]', box).forEach(function (c) { c.onchange = function () { checked[c.getAttribute('data-k')] = c.checked; prev(); }; });
+        $('#ca', box).onclick = function () { D.students.forEach(function (s) { checked[s.id] = true; }); draw(); };
+        $('#cn', box).onclick = function () { checked = {}; draw(); };
+        function need() { var l = pick(); if (!l.length) { R.toast(t('ad_pick'), 'no'); return null; } return l; }
+        var fn = function () { return safeName(D.cls.name) + '-' + nm() + '-admit'; };
+        $('#ps', box).onclick = function () { var l = need(); if (l) printBtn(pages(l)); };
+        $('#pa', box).onclick = function () { printBtn(pages(D.students)); };
+        $('#ds', box).onclick = function () { var l = need(); if (l) pdfBtn(pages(l), fn()); };
+        $('#da', box).onclick = function () { pdfBtn(pages(D.students), fn()); };
+      }
+      if (D) { $('#c', box).value = D.cls.id; draw(); }
+      $('#ld', box).onclick = function () {
+        R.api('admitData', { examId: examId(), classId: $('#c', box).value }, 'school').then(function (d) { D = d; keep.d = d; keep.ex = examId(); checked = keep.checked = {}; d.students.forEach(function (s) { checked[s.id] = true; }); draw(); }, function (e) { R.toast(R.errMsg(e), 'no'); });
+      };
+    }
+
+    /* --- পরীক্ষার রুটিন --- */
+    function tabRoutine() {
+      var out = $('#tb', box), cid = B.classes[0].id, saved = {};
+      out.innerHTML = '<p style="color:#64748b;font-size:14px">' + t('rt_intro') + '</p><div class="row" style="margin-bottom:12px"><select id="c">' + classOpts() + '</select></div><div id="o"></div>';
+      $('#c', box).style.cssText = sty;
+      function cur() {
+        var rows = $$('[data-r]', box).map(function (tr) { var s = tr.getAttribute('data-r'); return { sid: s, name: tr.getAttribute('data-n'), date: $('[data-d]', tr).value, from: $('[data-f]', tr).value, to: $('[data-t]', tr).value }; });
+        return { rows: rows, note: $('#nt', box) ? $('#nt', box).value : '' };
+      }
+      function pg(list) { return TL.renderRoutine(cfg(), B.school, { exam: exam(), classes: list }, {}, lang); }
+      function classEntry(cid2, c) { return { name: clsName2(cid2), rows: (c.rows || []).filter(function (r) { return r.date; }), note: c.note || '' }; }
+      function prev() { var c = cur(); preview($('#pv', box), pg([classEntry(cid, c)])); }
+      refresh = function () { if ($('#pv', box)) prev(); };
+      function load() {
+        getRoutine().then(function (all) {
+          saved = all; var c = all[cid] || { rows: [], note: '' }, subs = subjectsOf(cid), m = {};
+          (c.rows || []).forEach(function (r) { m[r.sid] = r; });
+          var o = $('#o', box);
+          if (!subs.length) { o.innerHTML = '<div class="alert">' + t('rt_nosub') + '</div>'; return; }
+          o.innerHTML = '<div class="card"><div class="row" style="margin-bottom:8px;gap:8px"><b>' + t('rt_all_time') + '</b><input type="time" id="af" value="10:00"><input type="time" id="at" value="13:00"><button class="btn sm sec" id="aa">' + t('rt_apply') + '</button></div>' +
+            table([t('sj_name'), t('rt_date'), t('rt_from'), t('rt_to')], subs.map(function (s) { var r = m[s.id] || {}; return '<tr data-r="' + esc(s.id) + '" data-n="' + esc(s.name) + '"><td>' + esc(s.name) + '</td><td><input type="date" data-d value="' + esc(r.date || '') + '"></td><td><input type="time" data-f value="' + esc(r.from || '') + '"></td><td><input type="time" data-t value="' + esc(r.to || '') + '"></td></tr>'; }).join('')) +
+            '<div class="fld full" style="margin-top:8px"><label>' + t('rt_note') + '</label><input id="nt" maxlength="300" value="' + esc(c.note || '') + '" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"></div>' +
+            '<div class="row" style="margin-top:10px"><button class="btn ok" id="sv">' + t('rt_save') + '</button><button class="btn sec" id="p1">' + t('rt_print1') + '</button><button class="btn sec" id="pa">' + t('rt_print_all') + '</button><button class="btn" id="d1">' + t('rt_pdf1') + '</button><button class="btn" id="da">' + t('rt_pdf_all') + '</button></div></div><div id="pv" style="margin-top:12px"></div>';
+          $$('input', o).forEach(function (x) { if (x.id !== 'af' && x.id !== 'at') x.oninput = prev; });
+          $('#aa', box).onclick = function () { $$('[data-f]', box).forEach(function (x) { x.value = $('#af', box).value; }); $$('[data-t]', box).forEach(function (x) { x.value = $('#at', box).value; }); prev(); };
+          prev();
+          $('#sv', box).onclick = function () { var c2 = cur(); R.run(R.api('saveRoutine', { examId: examId(), classId: cid, rows: c2.rows, note: c2.note }, 'school'), t('ok_saved')).then(function () { delete routineCache[examId()]; return getRoutine().then(function (a) { saved = a; }); }, function () { }); };
+          $('#p1', box).onclick = function () { printBtn(pg([classEntry(cid, cur())])); };
+          $('#d1', box).onclick = function () { pdfBtn(pg([classEntry(cid, cur())]), safeName(clsName2(cid)) + '-' + nm() + '-routine'); };
+          function allList() {
+            var l = []; B.classes.forEach(function (c3) { var e = c3.id === cid ? cur() : saved[c3.id]; if (e && (e.rows || []).some(function (r) { return r.date; })) l.push(classEntry(c3.id, e)); });
+            return l;
+          }
+          $('#pa', box).onclick = function () { var l = allList(); if (!l.length) return R.toast(t('rt_none'), 'no'); printBtn(pg(l)); };
+          $('#da', box).onclick = function () { var l = allList(); if (!l.length) return R.toast(t('rt_none'), 'no'); pdfBtn(pg(l), nm() + '-routine'); };
+        }, function (e) { R.toast(R.errMsg(e), 'no'); });
+      }
+      $('#c', box).onchange = function () { cid = this.value; load(); };
+      load();
+    }
+
+    /* --- সিট প্ল্যান --- */
+    function tabSeat() {
+      var out = $('#tb', box), rooms = [{ name: t('st_room') + ' ১', cap: 30 }], plan = null;
+      function draw() {
+        out.innerHTML = '<p style="color:#64748b;font-size:14px">' + t('st_intro') + '</p><div class="card"><div class="fld full"><label><b>' + t('st_classes') + '</b></label><div class="row" style="gap:6px 16px;flex-wrap:wrap">' + B.classes.map(function (c) { return '<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" name="cl" value="' + esc(c.id) + '" style="width:auto" checked> ' + esc(c.name) + '</label>'; }).join('') + '</div></div>' +
+          '<div class="fld full" style="margin-top:10px"><label><b>' + t('st_rooms') + '</b></label>' + rooms.map(function (r, i) { return '<div class="row" style="gap:8px;margin:4px 0"><input data-rn="' + i + '" value="' + esc(r.name) + '" placeholder="' + t('st_room') + '" style="padding:8px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;flex:1;min-width:110px"><input data-rc="' + i + '" type="number" min="1" max="500" value="' + r.cap + '" style="padding:8px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;width:90px"><span style="color:#64748b">' + t('st_seats') + '</span>' + (rooms.length > 1 ? '<button class="btn sm sec" data-rx="' + i + '">✕</button>' : '') + '</div>'; }).join('') + '<button class="btn sm sec" id="ar" style="margin-top:6px">+ ' + t('st_add_room') + '</button></div>' +
+          '<div class="fld full" style="margin-top:10px"><label><b>' + t('st_mode') + '</b></label><select id="md" style="' + sty + '"><option value="seq">' + t('st_seq') + '</option><option value="mix">' + t('st_mix') + '</option></select></div>' +
+          '<div class="row" style="margin-top:12px"><button class="btn" id="go">' + t('st_go') + '</button></div></div><div id="res" style="margin-top:14px"></div>';
+        function sync() { $$('[data-rn]', out).forEach(function (x) { rooms[+x.getAttribute('data-rn')].name = x.value; }); $$('[data-rc]', out).forEach(function (x) { rooms[+x.getAttribute('data-rc')].cap = Math.max(1, Math.min(500, +x.value || 1)); }); }
+        $('#ar', out).onclick = function () { sync(); rooms.push({ name: t('st_room') + ' ' + TL.N(rooms.length + 1, R.lang), cap: 30 }); draw(); };
+        $$('[data-rx]', out).forEach(function (b2) { b2.onclick = function () { sync(); rooms.splice(+b2.getAttribute('data-rx'), 1); draw(); }; });
+        $('#go', out).onclick = function () {
+          sync();
+          var cl = $$('input[name=cl]:checked', out).map(function (x) { return x.value; });
+          if (!cl.length) return R.toast(t('st_pick'), 'no');
+          Promise.all(cl.map(function (c) { return R.api('admitData', { examId: examId(), classId: c }, 'school'); })).then(function (all) { build(all); }, function (e) { R.toast(R.errMsg(e), 'no'); });
+        };
+      }
+      function build(all) {
+        var lists = all.map(function (d) { return d.students.map(function (s) { return { cls: d.cls.name, roll: s.roll, name: (R.lang === 'en' ? (s.nameEn || s.nameBn) : (s.nameBn || s.nameEn)), nb: s.nameBn, ne: s.nameEn }; }); }), seq = [];
+        if ($('#md', out).value === 'mix') { var more = true, i = 0; while (more) { more = false; lists.forEach(function (l) { if (i < l.length) { seq.push(l[i]); more = true; } }); i++; } }
+        else lists.forEach(function (l) { l.forEach(function (x) { seq.push(x); }); });
+        var cap = rooms.reduce(function (a, r) { return a + r.cap; }, 0), res = $('#res', out);
+        if (!seq.length) { res.innerHTML = '<div class="alert">' + t('ad_empty') + '</div>'; return; }
+        if (seq.length > cap) { res.innerHTML = '<div class="alert">' + t('st_short').replace('{n}', TL.N(seq.length - cap, R.lang)).replace('{c}', TL.N(cap, R.lang)).replace('{s}', TL.N(seq.length, R.lang)) + '</div>'; return; }
+        var pos = 0, rs = [];
+        rooms.forEach(function (r) { var seats = []; for (var k = 0; k < r.cap && pos < seq.length; k++, pos++) seats.push({ no: k + 1, cls: seq[pos].cls, roll: seq[pos].roll, name: seq[pos].name, nb: seq[pos].nb, ne: seq[pos].ne }); if (seats.length) rs.push({ name: r.name || t('st_room'), seats: seats }); });
+        plan = { exam: exam(), rooms: rs };
+        function pg() { return TL.renderSeat(cfg(), B.school, plan, {}, lang); }
+        res.innerHTML = '<div class="alert ok" style="margin-bottom:10px">' + t('st_done').replace('{s}', TL.N(seq.length, R.lang)).replace('{r}', TL.N(rs.length, R.lang)) + '</div><div class="row" style="margin-bottom:12px"><button class="btn sec" id="sp">' + t('st_print') + '</button><button class="btn" id="sd">' + t('st_pdf') + '</button></div>' +
+          '<div class="card" style="margin-bottom:12px"><b>' + t('stk_title') + '</b><p style="margin:4px 0 8px;color:#64748b;font-size:14px">' + t('stk_hint') + '</p><div class="row" style="gap:12px"><select id="sk" style="' + sty + '"><option value="12">' + t('stk_12') + '</option><option value="10">' + t('stk_10') + '</option></select><button class="btn sec" id="kp">' + t('stk_print') + '</button><button class="btn" id="kd">' + t('stk_pdf') + '</button></div></div><div id="pv"></div>';
+        preview($('#pv', res), pg()); refresh = function () { if ($('#pv', res)) preview($('#pv', res), pg()); };
+        $('#sp', res).onclick = function () { printBtn(pg()); };
+        $('#sd', res).onclick = function () { pdfBtn(pg(), nm() + '-seatplan'); };
+        function stk() { return TL.renderStickers(cfg(), B.school, plan, { per: +$('#sk', res).value }, lang); }
+        $('#kp', res).onclick = function () { printBtn(stk()); };
+        $('#kd', res).onclick = function () { pdfBtn(stk(), nm() + '-seat-stickers'); };
+      }
+      draw();
+    }
+    R.getTemplates().then(function (l) {
+      tpls = l;
+      $('#t', box).innerHTML = l.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === B.school.templateId ? ' selected' : '') + '>' + esc(x.name) + ' (' + esc(x.id) + ')</option>'; }).join('');
+      $('#t', box).onchange = function () { refresh(); };
+      $('#ln', box).onchange = function () { lang = this.value; refresh(); };
+      $('#e', box).onchange = function () { show(tab); };
+      $$('[data-tab]', box).forEach(function (b2) { b2.onclick = function () { show(b2.getAttribute('data-tab')); }; });
+      show('card');
+    });
   };
 
   /* ---------- নম্বর এন্ট্রি ---------- */

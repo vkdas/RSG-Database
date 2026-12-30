@@ -382,52 +382,147 @@
   }
 
 
-  /* ---------------- এডমিট কার্ড (প্রবেশপত্র): A4-এ ২টি ---------------- */
+  /* ---------------- এডমিট কার্ড, রুটিন, সিট প্ল্যান (১০০ ডিজাইনের যেকোনোটিতে) ---------------- */
   var AD = {
     bn: {
-      title: 'প্রবেশপত্র', exam: 'পরীক্ষা', perm1: 'উপরোক্ত পরীক্ষার্থীকে', perm2: 'এ অংশগ্রহণ করার অনুমতি প্রদান করা হলো।', intro: 'এই মর্মে,', nm: 'নাম', cls: 'শ্রেণী', sec: 'শাখা', roll: 'রোল', ke: 'কে', tail: 'এ অংশগ্রহণ করার অনুমতি প্রদান করা হলো।', subj: 'পরীক্ষার বিষয়', guard: 'পিতা/অভিভাবক',
-      ctrl: 'পরীক্ষা নিয়ন্ত্রকের স্বাক্ষর', head: 'প্রধান শিক্ষকের স্বাক্ষর', ins: 'নির্দেশনা', yr: 'খ্রি.',
-      rules: ['প্রত্যেক পরীক্ষার্থীকে অবশ্যই প্রবেশপত্র পরীক্ষার সময় সঙ্গে আনতে হবে।', 'প্রবেশপত্র ছাড়া কোনো পরীক্ষার্থী পরীক্ষায় অংশগ্রহণ করতে পারবে না।', 'সকল পরীক্ষা রুটিনে উল্লেখিত সময়ে শুরু হইবে।', 'পরীক্ষা শুরুর ৩০ মিনিট পূর্বে প্রত্যেক পরীক্ষার্থীকে পরীক্ষার হলে প্রবেশ করতে হবে।', 'পরীক্ষার হল রুমে প্রবেশের পূর্বে পরীক্ষার প্রয়োজনীয় জিনিসপত্র যেমন: কলম, পেন্সিল, রুল, রাবার, বোর্ড, স্কেল ইত্যাদি সঙ্গে নিয়ে আসতে হবে।']
+      title: 'প্রবেশপত্র', ctrl: 'পরীক্ষা নিয়ন্ত্রকের স্বাক্ষর', head: 'প্রধান শিক্ষকের স্বাক্ষর', ins: 'নির্দেশনা', yr: 'খ্রি.', subj: 'পরীক্ষার বিষয়সমূহ',
+      rules: ['প্রত্যেক পরীক্ষার্থীকে অবশ্যই প্রবেশপত্র পরীক্ষার সময় সঙ্গে আনতে হবে।', 'প্রবেশপত্র ছাড়া কোনো পরীক্ষার্থী পরীক্ষায় অংশগ্রহণ করতে পারবে না।', 'সকল পরীক্ষা রুটিনে উল্লেখিত সময়ে শুরু হইবে।', 'পরীক্ষা শুরুর ৩০ মিনিট পূর্বে প্রত্যেক পরীক্ষার্থীকে পরীক্ষার হলে প্রবেশ করতে হবে।', 'পরীক্ষার হল রুমে প্রবেশের পূর্বে পরীক্ষার প্রয়োজনীয় জিনিসপত্র যেমন: কলম, পেন্সিল, রুল, রাবার, বোর্ড, স্কেল ইত্যাদি সঙ্গে নিয়ে আসতে হবে।'],
+      rt: 'পরীক্ষার রুটিন', rcls: 'শ্রেণি', sl: 'ক্রম', dt: 'তারিখ', dy: 'বার', sb: 'বিষয়', tm: 'সময়', note: 'বিশেষ নির্দেশ', days: ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'],
+      st: 'সিট প্ল্যান', room: 'কক্ষ', seat: 'আসন', roll: 'রোল', nm: 'নাম', total: 'মোট', sum: 'কক্ষভিত্তিক সারসংক্ষেপ', rolls: 'রোল', cnt: 'জন'
     },
     en: {
-      title: 'Admit Card', exam: 'Examination', perm1: 'The above-named examinee is allowed to sit for the', perm2: 'examination.', intro: 'This is to certify that', nm: 'Name', cls: 'Class', sec: 'Section', roll: 'Roll', ke: 'is', tail: 'allowed to sit for the examination.', subj: 'Subjects', guard: 'Father/Guardian',
-      ctrl: 'Controller of Examinations', head: 'Head Teacher', ins: 'Instructions', yr: '',
-      rules: ['Every examinee must bring this admit card to the examination.', 'No examinee will be allowed to sit for the examination without the admit card.', 'All examinations will start at the time mentioned in the routine.', 'Every examinee must enter the examination hall 30 minutes before the start.', 'Bring all necessary items such as pen, pencil, ruler, eraser, board and scale before entering the examination hall.']
+      title: 'Admit Card', ctrl: 'Controller of Examinations', head: 'Head Teacher', ins: 'Instructions', yr: '', subj: 'Subjects',
+      rules: ['Every examinee must bring this admit card to the examination.', 'No examinee will be allowed to sit for the examination without the admit card.', 'All examinations will start at the time mentioned in the routine.', 'Every examinee must enter the examination hall 30 minutes before the start.', 'Bring all necessary items such as pen, pencil, ruler, eraser, board and scale before entering the examination hall.'],
+      rt: 'Examination Routine', rcls: 'Class', sl: 'SL', dt: 'Date', dy: 'Day', sb: 'Subject', tm: 'Time', note: 'Special notes', days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      st: 'Seat Plan', room: 'Room', seat: 'Seat', roll: 'Roll', nm: 'Name', total: 'Total', sum: 'Room-wise summary', rolls: 'Rolls', cnt: 'students'
     }
   };
-  var ADMIT_COUNT = 10;
-  /** d = { exam, cls, subjects:[{name}], students:[...] }, o = { design:1..10, photo:bool, subjects:bool, guardian:bool, rules:[...] } → A4 পৃষ্ঠার HTML-এর তালিকা (প্রতি পৃষ্ঠায় ২টি) */
+  function pageOpen(cfg, cls, deco) {
+    return '<div class="rt-page ' + cls + '" style="' + cssVars(cfg) + '" data-header="' + (cfg.header || 'center') + '" data-border="' + (cfg.border || 'solid') + '" data-table="' + (cfg.table || 'grid') + '" data-info="' + (cfg.info || 'plain') + '" data-title="' + (cfg.title || 'plain') + '" data-deco="' + (deco === false ? 'none' : (cfg.deco || 'none')) + '">';
+  }
+  function headBlock(sc, lang, logo, year) {
+    return '<div class="rt-head"><div class="rt-logo"><img src="' + esc(logo) + '" alt=""></div><div class="rt-hn"><h1>' + esc(pick(sc.nameBn, sc.nameEn, lang)) + '</h1><p>' + esc(adr(sc, lang)) + '</p>' + (sc.eiin ? '<p class="rt-eiin">EIIN: ' + N(esc(sc.eiin), lang) + '</p>' : '') + '</div><div class="rt-hr"><b>' + N(esc(year || ''), lang) + '</b></div></div>';
+  }
+  function exTitle(d, lang) { var T = AD[lang]; return esc(d.exam.name) + (d.exam.year ? '- ' + N(esc(d.exam.year), lang) + (T.yr ? ' ' + T.yr : '') : ''); }
+  function sigs(T, sc, lang) { return '<div class="rt-sigs"><div><i></i><span>' + T.ctrl + '</span></div><div><i></i><span>' + T.head + (hdn(sc, lang) ? '<br><small>' + esc(hdn(sc, lang)) + '</small>' : '') + '</span></div></div>'; }
+
+  /** d = { exam, cls, subjects:[{name}], students:[...] }, o = { photo, subjects, guardian, rules:[...] } → A4 পৃষ্ঠার তালিকা (প্রতি পৃষ্ঠায় ২টি কার্ড) */
   function renderAdmit(cfg, sc, d, o, lang) {
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
-    var T = AD[lang], dz = Math.max(1, Math.min(ADMIT_COUNT, parseInt(o.design, 10) || 1));
+    var T = AD[lang], logo = sc.logo || PHL;
     var rules = (o.rules && o.rules.length ? o.rules : T.rules);
-    var logo = sc.logo || PHL, schoolName = pick(sc.nameBn, sc.nameEn, lang);
-    var exName = esc(d.exam.name) + (d.exam.year ? '- ' + N(esc(d.exam.year), lang) + (T.yr ? ' ' + T.yr : '') : '');
-    var subj = (d.subjects || []).map(function (x) { return esc(x.name); }).join(', ');
+    var ex = exTitle(d, lang), subj = (d.subjects || []).map(function (x) { return esc(x.name); }).join(', ');
+    function f(v) { return '<b class="rt-fill">' + v + '</b>'; }
     function card(st) {
-      var nm = pick(st.nameBn, st.nameEn, lang);
+      var nm = pick(st.nameBn, st.nameEn, lang), cn = esc(d.cls.name), rl = N(esc(st.roll), lang), sec = st.section ? esc(st.section) : '';
+      var p1 = lang === 'en'
+        ? 'This is to certify that ' + f(esc(nm)) + (o.guardian && st.guardian ? ', son/daughter of ' + f(esc(st.guardian)) : '') + ', Class ' + f(cn) + (sec ? ' (Section ' + f(sec) + ')' : '') + ', Roll No. ' + f(rl) + ', is a student of this school. S/he is hereby allowed to sit for the ' + f(ex) + '.'
+        : 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, ' + f(esc(nm)) + (o.guardian && st.guardian ? ', পিতা/অভিভাবক: ' + f(esc(st.guardian)) : '') + ', শ্রেণি: ' + f(cn) + (sec ? ' (শাখা: ' + f(sec) + ')' : '') + ', রোল নং: ' + f(rl) + ' এই বিদ্যালয়ের একজন শিক্ষার্থী। তাকে ' + f(ex) + ' এ অংশগ্রহণ করার অনুমতি প্রদান করা হলো।';
+      var p2 = lang === 'en'
+        ? 'During the examination the examinee must obey all rules of the school and must keep this admit card with him/her in the examination hall.'
+        : 'পরীক্ষা চলাকালীন বিদ্যালয়ের সকল নিয়মকানুন মেনে চলা এবং পরীক্ষার হলে এই প্রবেশপত্রটি সঙ্গে রাখা তার জন্য বাধ্যতামূলক।';
       var photo = o.photo ? '<div class="ac-ph">' + (st.photo ? '<img src="' + esc(st.photo) + '" alt="">' : '') + '</div>' : '';
-      return '<div class="ac-card"' + (o.color ? ' style="--ac:' + esc(o.color) + '"' : '') + '><img class="ac-wm" src="' + esc(logo) + '" alt="">' +
-        '<div class="ac-top"><div class="ac-logo"><img src="' + esc(logo) + '" alt=""></div><div class="ac-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(adr(sc, lang)) + '</p></div>' + (photo || '<div class="ac-logo ac-sp"></div>') + '</div>' +
-        '<div class="ac-exam"><span>' + exName + '</span></div>' +
-        '<div class="ac-tw"><div class="ac-title">' + T.title + '</div></div>' +
-        '<div class="ac-grid"><div class="ac-g ac-g1"><i>' + T.nm + '</i><b>' + esc(nm) + '</b></div><div class="ac-g"><i>' + T.cls + '</i><b>' + esc(d.cls.name) + (st.section ? ' (' + esc(st.section) + ')' : '') + '</b></div><div class="ac-g ac-g3"><i>' + T.roll + '</i><b>' + N(esc(st.roll), lang) + '</b></div></div>' +
-        '<p class="ac-body">' + T.perm1 + ' <b>' + exName + '</b> ' + T.perm2 + '</p>' +
-        (o.guardian && st.guardian ? '<p class="ac-line">' + T.guard + ': <b>' + esc(st.guardian) + '</b></p>' : '') +
-        (o.subjects && subj ? '<p class="ac-line">' + T.subj + ': <b>' + subj + '</b></p>' : '') +
-        '<div class="ac-sig"><span>' + T.ctrl + '</span><span>' + T.head + '</span></div>' +
-        '<div class="ac-ins"><h3>' + T.ins + '</h3><ul>' + rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' +
-        '</div>';
+      return '<div class="rt-in rt-ac">' + headBlock(sc, lang, logo, d.exam.year) +
+        '<div class="ac-exam">' + ex + '</div>' +
+        '<div class="rt-titlewrap"><div class="rt-title">' + T.title + '</div></div>' +
+        '<div class="ac-main"><div class="ac-txt"><p>' + p1 + '</p><p>' + p2 + '</p>' + (o.subjects && subj ? '<p class="ac-sj">' + T.subj + ': <b>' + subj + '</b></p>' : '') + '</div>' + photo + '</div>' +
+        sigs(T, sc, lang) +
+        '<div class="ac-ins"><h3>' + T.ins + '</h3><ul>' + rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></div>';
     }
     var pages = [], list = d.students || [];
-    for (var i = 0; i < list.length; i += 2) {
-      pages.push('<div class="rt-page rt-adm" data-adm="' + dz + '" style="' + cssVars(cfg) + '"><div class="ac-in">' + card(list[i]) + '<div class="ac-cut"></div>' + (list[i + 1] ? card(list[i + 1]) : '<div class="ac-card ac-empty"></div>') + '</div></div>');
+    for (var i = 0; i < list.length; i += 2)
+      pages.push(pageOpen(cfg, 'rt-sheet', false) + card(list[i]) + '<div class="ac-cut"></div>' + (list[i + 1] ? card(list[i + 1]) : '<div class="rt-in rt-ac ac-empty"></div>') + '</div>');
+    return pages;
+  }
+
+  function fmtDate(iso, lang, T) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return { d: '', w: '' };
+    var dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return { d: N(m[3] + '/' + m[2] + '/' + m[1], lang), w: T.days[dt.getUTCDay()] };
+  }
+  function fmtTime(hm, lang) {
+    var m = /^(\d{2}):(\d{2})$/.exec(hm || ''); if (!m) return '';
+    var h = +m[1], mi = m[2], h12 = h % 12 === 0 ? 12 : h % 12;
+    if (lang === 'en') return h12 + ':' + mi + ' ' + (h < 12 ? 'AM' : 'PM');
+    var per = h < 4 ? 'রাত' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 17 ? 'বিকাল' : h < 19 ? 'সন্ধ্যা' : 'রাত';
+    return per + ' ' + N(h12 + ':' + mi, 'bn');
+  }
+  /** d = { exam, classes:[{ name, rows:[{name,date,from,to}], note }] } → প্রতি শ্রেণি একটি A4 পৃষ্ঠা */
+  function renderRoutine(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {};
+    var T = AD[lang], logo = sc.logo || PHL;
+    return (d.classes || []).map(function (c) {
+      var rows = c.rows.slice().sort(function (a, b) { return (a.date || '9').localeCompare(b.date || '9') || (a.from || '').localeCompare(b.from || ''); });
+      var body = rows.map(function (r, i) {
+        var fd = fmtDate(r.date, lang, T), t1 = fmtTime(r.from, lang), t2 = fmtTime(r.to, lang);
+        return '<tr><td>' + N(i + 1, lang) + '</td><td>' + fd.d + '</td><td>' + fd.w + '</td><td class="rt-l">' + esc(r.name) + '</td><td>' + (t1 ? t1 + (t2 ? ' – ' + t2 : '') : '') + '</td></tr>';
+      }).join('');
+      return pageOpen(cfg, 'rt-rp') + '<div class="rt-in">' + headBlock(sc, lang, logo, d.exam.year) +
+        '<div class="ac-exam">' + exTitle(d, lang) + '</div><div class="rt-titlewrap"><div class="rt-title">' + T.rt + '</div></div>' +
+        '<div class="rp-cls">' + T.rcls + ': <b>' + esc(c.name) + '</b></div>' +
+        '<table class="rt-tbl rp-tbl"><thead><tr><th>' + T.sl + '</th><th>' + T.dt + '</th><th>' + T.dy + '</th><th>' + T.sb + '</th><th>' + T.tm + '</th></tr></thead><tbody>' + body + '</tbody></table>' +
+        (c.note ? '<p class="rp-note"><b>' + T.note + ':</b> ' + esc(c.note) + '</p>' : '') + sigs(T, sc, lang) + '</div></div>';
+    });
+  }
+
+
+  /** সিট স্টিকার: প্রতি শিক্ষার্থীর জন্য — লোগো, স্কুলের নাম, শিক্ষার্থীর নাম, শ্রেণি ও রোল এবং আসন নম্বর; o = { per: 10|12 } */
+  function renderStickers(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
+    var T = AD[lang], per = +o.per === 10 ? 10 : 12, pages = [], logo = sc.logo || PHL;
+    d.rooms.forEach(function (r) {
+      for (var i = 0; i < r.seats.length; i += per) {
+        var cells = r.seats.slice(i, i + per).map(function (s) {
+          var nm = s.nb || s.ne ? pick(s.nb, s.ne, lang) : s.name;
+          return '<div class="st-c"><div class="st-lg"><img src="' + esc(logo) + '" alt=""></div>' +
+            '<div class="st-mid"><div class="st-sc">' + esc(pick(sc.nameBn, sc.nameEn, lang)) + '</div><div class="st-nm">' + esc(nm) + '</div><div class="st-ln">' + esc(s.cls) + ' &nbsp;|&nbsp; ' + T.roll + ': <b>' + N(s.roll, lang) + '</b></div></div>' +
+            '<div class="st-bd"><span>' + T.seat + '</span><b>' + N(s.no, lang) + '</b><small>' + T.room + ': ' + esc(r.name) + '</small></div></div>';
+        }).join('');
+        pages.push(pageOpen(cfg, 'rt-st st-' + per, false) + '<div class="st-g">' + cells + '</div></div>');
+      }
+    });
+    return pages;
+  }
+
+  function ranges(rolls) {
+    var a = rolls.slice().sort(function (x, y) { return x - y; }), out = [], s = null, p = null;
+    a.forEach(function (n) { if (s === null) { s = p = n; } else if (n === p + 1) { p = n; } else { out.push([s, p]); s = p = n; } });
+    if (s !== null) out.push([s, p]);
+    return out.map(function (r) { return r[0] === r[1] ? r[0] : r[0] + '–' + r[1]; }).join(', ');
+  }
+  /** d = { exam, rooms:[{ name, seats:[{no, cls, roll, name}] }] } → সারসংক্ষেপ পৃষ্ঠা + প্রতি কক্ষের পৃষ্ঠা */
+  function renderSeat(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {};
+    var T = AD[lang], logo = sc.logo || PHL, pages = [];
+    function open(title, sub) {
+      return pageOpen(cfg, 'rt-rp') + '<div class="rt-in">' + headBlock(sc, lang, logo, '') + '<div class="rt-titlewrap"><div class="rt-title">' + title + '</div></div>' + (sub ? '<div class="rp-cls">' + sub + '</div>' : '');
     }
+    function byClass(seats) {
+      var m = {}, ord = [];
+      seats.forEach(function (s) { if (!m[s.cls]) { m[s.cls] = []; ord.push(s.cls); } m[s.cls].push(+s.roll || 0); });
+      return ord.map(function (c) { return { cls: c, n: m[c].length, r: ranges(m[c]) }; });
+    }
+    var sum = d.rooms.map(function (r) {
+      var bc = byClass(r.seats);
+      return '<tr><td class="rt-l">' + esc(r.name) + '</td><td>' + N(r.seats.length, lang) + '</td><td class="rt-l">' + bc.map(function (x) { return esc(x.cls) + ' — ' + T.rolls + ' ' + N(x.r, lang) + ' (' + N(x.n, lang) + ')'; }).join('<br>') + '</td></tr>';
+    }).join('');
+    var tot = d.rooms.reduce(function (a, r) { return a + r.seats.length; }, 0);
+    pages.push(open(T.st, T.sum) + '<table class="rt-tbl rp-tbl"><thead><tr><th>' + T.room + '</th><th>' + T.total + '</th><th>' + T.rcls + ' / ' + T.rolls + '</th></tr></thead><tbody>' + sum + '<tr><td class="rt-l"><b>' + T.total + '</b></td><td><b>' + N(tot, lang) + '</b></td><td></td></tr></tbody></table>' + sigs(T, sc, lang) + '</div></div>');
+    var PER = 44, HALF = 22;
+    d.rooms.forEach(function (r) {
+      for (var o2 = 0; o2 < Math.max(r.seats.length, 1); o2 += PER) {
+        var chunk = r.seats.slice(o2, o2 + PER), left = chunk.slice(0, HALF), right = chunk.slice(HALF);
+        function tb(list) {
+          return '<table class="rt-tbl rp-tbl rp-seat"><thead><tr><th>' + T.seat + '</th><th>' + T.rcls + '</th><th>' + T.roll + '</th><th>' + T.nm + '</th></tr></thead><tbody>' + list.map(function (s) { return '<tr><td>' + N(s.no, lang) + '</td><td>' + esc(s.cls) + '</td><td>' + N(s.roll, lang) + '</td><td class="rt-l">' + esc(s.name) + '</td></tr>'; }).join('') + '</tbody></table>';
+        }
+        pages.push(open(T.st, T.room + ': <b>' + esc(r.name) + '</b> (' + N(r.seats.length, lang) + ' ' + T.cnt + ')') + '<div class="rp-two">' + tb(left) + (right.length ? tb(right) : '') + '</div>' + sigs(T, sc, lang) + '</div></div>');
+      }
+    });
     return pages;
   }
 
   R.TemplateLib = {
-    defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, renderAdmit: renderAdmit, ADMIT_COUNT: ADMIT_COUNT, ADMIT_RULES: AD, scaled: scaled, fit: fit,
+    defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, renderAdmit: renderAdmit, renderRoutine: renderRoutine, renderSeat: renderSeat, renderStickers: renderStickers, ADMIT_RULES: AD, scaled: scaled, fit: fit,
     print: doPrint, pdf: makePdf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
   };
 })();
