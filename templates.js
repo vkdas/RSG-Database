@@ -517,12 +517,17 @@
       seats.forEach(function (s) { if (!m[s.cls]) { m[s.cls] = []; ord.push(s.cls); } m[s.cls].push(+s.roll || 0); });
       return ord.map(function (c) { return { cls: c, n: m[c].length, r: ranges(m[c]) }; });
     }
-    var sum = d.rooms.map(function (r) {
-      var bc = byClass(r.seats);
-      return '<tr><td class="rt-l">' + esc(r.name) + '</td><td>' + N(r.seats.length, lang) + '</td><td class="rt-l">' + bc.map(function (x) { return esc(x.cls) + ' — ' + T.rolls + ' ' + N(x.r, lang) + ' (' + N(x.n, lang) + ')'; }).join('<br>') + '</td></tr>';
-    }).join('');
-    var tot = d.rooms.reduce(function (a, r) { return a + r.seats.length; }, 0);
-    pages.push(open(T.st, T.sum) + '<table class="rt-tbl rp-tbl"><thead><tr><th>' + T.room + '</th><th>' + T.total + '</th><th>' + T.rcls + ' / ' + T.rolls + '</th></tr></thead><tbody>' + sum + '<tr><td class="rt-l"><b>' + T.total + '</b></td><td><b>' + N(tot, lang) + '</b></td><td></td></tr></tbody></table>' + sigs(T, sc, lang) + '</div></div>');
+    var tot = d.rooms.reduce(function (a, r) { return a + r.seats.length; }, 0), CAP = 30, groups = [[]], used = 0;
+    d.rooms.forEach(function (r) {
+      var bc = byClass(r.seats), ln = Math.max(1, bc.length) + 0.6;
+      if (used + ln > CAP && groups[groups.length - 1].length) { groups.push([]); used = 0; }
+      used += ln;
+      groups[groups.length - 1].push('<tr><td class="rt-l">' + esc(r.name) + '</td><td>' + N(r.seats.length, lang) + '</td><td class="rt-l">' + bc.map(function (x) { return esc(x.cls) + ' — ' + T.rolls + ' ' + N(x.r, lang) + ' (' + N(x.n, lang) + ')'; }).join('<br>') + '</td></tr>');
+    });
+    groups.forEach(function (g, gi) {
+      var last = gi === groups.length - 1;
+      pages.push(open(T.st, T.sum) + '<table class="rt-tbl rp-tbl rp-sum"><thead><tr><th>' + T.room + '</th><th>' + T.total + '</th><th>' + T.rcls + ' / ' + T.rolls + '</th></tr></thead><tbody>' + g.join('') + (last ? '<tr><td class="rt-l"><b>' + T.total + '</b></td><td><b>' + N(tot, lang) + '</b></td><td></td></tr>' : '') + '</tbody></table>' + sigs(T, sc, lang) + '</div></div>');
+    });
     var PER = 40, HALF = 20;
     d.rooms.forEach(function (r) {
       for (var o2 = 0; o2 < Math.max(r.seats.length, 1); o2 += PER) {
