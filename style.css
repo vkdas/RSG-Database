@@ -435,3 +435,125 @@ details.card[open] summary:after{content:"−"}
 .rs-item:hover,.rs-item:focus{border-color:#2563eb;background:#f8fafc}
 .rs-item b{font-size:16px}
 .rs-item span{font-size:13px;color:#6b7280}
+
+/* ---------- এডমিট কার্ড (A4-এ ২টি, ১০টি ডিজাইন) ---------- */
+.rt-adm{padding:7mm 10mm;font-size:12px;line-height:1.35;--ac:var(--p,#111)}
+.rt-adm .ac-in{display:flex;flex-direction:column;height:100%;gap:0}
+.rt-adm .ac-card{height:136mm;flex:none;border:2px solid #111;padding:3mm 5mm;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#fff;color:#111}
+.rt-adm .ac-cut{flex:none;height:0;border-top:1px dashed #9ca3af;margin:3.4mm -4mm}
+.rt-adm .ac-empty{border-color:transparent;background:none}
+.rt-adm .ac-top{display:flex;align-items:center;gap:8px;min-height:27mm}
+.rt-adm .ac-logo{width:22mm;height:22mm;flex:none}.rt-adm .ac-logo img{width:100%;height:100%;object-fit:contain}
+.rt-adm .ac-ph{width:21mm;height:26mm;flex:none;border:1px solid #6b7280;background:#f8fafc;overflow:hidden}.rt-adm .ac-ph img{width:100%;height:100%;object-fit:cover}
+.rt-adm .ac-hn{flex:1;text-align:center}
+.rt-adm .ac-hn h1{margin:0;font-size:28px;line-height:1.15;font-weight:800}
+.rt-adm .ac-hn p{margin:2px 0 0;font-size:14px}
+.rt-adm .ac-exam{text-align:center;margin:2mm 0 1.4mm;font-size:17.5px;font-weight:700}.rt-adm .ac-exam span{border-bottom:1px solid #111;padding-bottom:1px}
+.rt-adm .ac-tw{text-align:center;margin:1mm 0 2.4mm}
+.rt-adm .ac-title{display:inline-block;font-size:25px;font-weight:800;padding:1mm 12mm;border:1px solid #111;border-radius:50%}
+.rt-adm .ac-body{margin:1.5mm 0 0;font-size:15px;line-height:1.8;text-align:justify}
+.rt-adm .ac-body b{font-weight:700}
+.rt-adm .ac-f{display:inline-block;min-width:10mm;border-bottom:1px dotted #111;padding:0 2px}
+.rt-adm .ac-fn{min-width:42mm}.rt-adm .ac-fr{min-width:8mm}
+.rt-adm .ac-line{margin:1mm 0 0;font-size:14px}
+.rt-adm .ac-sig{display:flex;justify-content:space-between;margin:auto 0 2.2mm;padding-top:5mm;font-size:13.5px}
+.rt-adm .ac-sig span{border-top:1px solid #111;padding-top:1px;min-width:42mm;text-align:center}
+.rt-adm .ac-ins{border-top:1.5px solid #111;padding-top:1.6mm}
+.rt-adm .ac-ins h3{margin:0 0 .8mm;text-align:center;font-size:17px}
+.rt-adm .ac-ins ul{margin:0;padding:0;list-style:none}
+.rt-adm .ac-ins li{position:relative;padding-left:5.5mm;font-size:12px;line-height:1.35;margin:.3mm 0}
+.rt-adm .ac-ins li::before{content:"\2756";position:absolute;left:0;font-size:10px;top:1px}
+/* ২: দ্বিগুণ বর্ডার, আয়তাকার শিরোনাম */
+.rt-adm[data-adm="2"] .ac-card{border:3px double #111}
+.rt-adm[data-adm="2"] .ac-title{border-radius:0;border:2px solid #111;letter-spacing:1px}
+/* ৩: রঙিন হেডার ব্যান্ড */
+.rt-adm[data-adm="3"] .ac-card{border:2px solid var(--ac)}
+.rt-adm[data-adm="3"] .ac-top{background:var(--ac);color:#fff;margin:-3mm -5mm 0;padding:1.5mm 5mm}
+.rt-adm[data-adm="3"] .ac-title{background:var(--ac);color:#fff;border:0;border-radius:999px}
+.rt-adm[data-adm="3"] .ac-ins{border-top-color:var(--ac)}
+/* ৪: বাঁ পাশে মোটা পট্টি */
+.rt-adm[data-adm="4"] .ac-card{border:1.5px solid var(--ac);border-left:9mm solid var(--ac)}
+.rt-adm[data-adm="4"] .ac-title{border:0;border-radius:0;border-bottom:3px solid var(--ac);padding:0 8mm}
+.rt-adm[data-adm="4"] .ac-hn h1{color:var(--ac)}
+/* ৫: গোলাকার কোণ, ভরাট পিল */
+.rt-adm[data-adm="5"] .ac-card{border:2.5px solid var(--ac);border-radius:14px}
+.rt-adm[data-adm="5"] .ac-title{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:1.2mm 14mm}
+.rt-adm[data-adm="5"] .ac-hn h1{color:var(--ac)}
+/* ৬: ড্যাশ বর্ডার, দুই পাশে রেখা */
+.rt-adm[data-adm="6"] .ac-card{border:2px dashed #111}
+.rt-adm[data-adm="6"] .ac-title{border:0;border-radius:0;padding:0 4mm;position:relative}
+.rt-adm[data-adm="6"] .ac-title::before,.rt-adm[data-adm="6"] .ac-title::after{content:"";position:absolute;top:52%;width:28mm;border-top:2px solid #111}
+.rt-adm[data-adm="6"] .ac-title::before{right:100%;margin-right:3mm}.rt-adm[data-adm="6"] .ac-title::after{left:100%;margin-left:3mm}
+/* ৭: ওয়াটারমার্ক লোগো, রিবন শিরোনাম */
+.rt-adm[data-adm="7"] .ac-card{border:2px solid var(--ac);border-top:6px solid var(--ac);border-bottom:6px solid var(--ac)}
+.rt-adm[data-adm="7"] .ac-title{background:var(--ac);color:#fff;border:0;border-radius:3px;transform:skewX(-12deg);padding:1.3mm 14mm}
+.rt-adm[data-adm="7"] .ac-hn h1{color:var(--ac)}
+/* ৮: হালকা ধূসর হেডার, রঙিন আউটলাইন */
+.rt-adm[data-adm="8"] .ac-card{border:1.5px solid #6b7280}
+.rt-adm[data-adm="8"] .ac-top{background:#f1f5f9;margin:-3mm -5mm 0;padding:1.5mm 5mm;border-bottom:2px solid var(--ac)}
+.rt-adm[data-adm="8"] .ac-title{border:2px solid var(--ac);color:var(--ac);border-radius:8px}
+/* ৯: উপর-নিচে মোটা বর্ডার, তারকা */
+.rt-adm[data-adm="9"] .ac-card{border:0;border-top:5px solid #111;border-bottom:5px solid #111}
+.rt-adm[data-adm="9"] .ac-title{border:0;border-radius:0;padding:0 4mm}
+.rt-adm[data-adm="9"] .ac-title::before{content:"\2605  "}.rt-adm[data-adm="9"] .ac-title::after{content:"  \2605"}
+/* ১০: অলংকৃত দ্বিস্তর বর্ডার ও ব্যানার */
+.rt-adm[data-adm="10"] .ac-card{border:2px solid var(--ac);outline:1.5px solid var(--ac);outline-offset:-2.6mm}
+.rt-adm[data-adm="10"] .ac-top{padding:1mm 2mm 0}
+.rt-adm[data-adm="10"] .ac-title{background:linear-gradient(90deg,transparent,var(--ac) 18%,var(--ac) 82%,transparent);color:#fff;border:0;border-radius:0;padding:1.2mm 18mm}
+.rt-adm[data-adm="10"] .ac-hn h1{color:var(--ac)}
+.rt-adm[data-adm="10"] .ac-exam,.rt-adm[data-adm="10"] .ac-body,.rt-adm[data-adm="10"] .ac-sig,.rt-adm[data-adm="10"] .ac-ins{margin-left:2mm;margin-right:2mm}
+@media print{.rt-adm .ac-card{break-inside:avoid}}
+/* ---- এডমিট কার্ড: সাজসজ্জা ও রঙ (v2) ---- */
+.rt-adm .ac-card{background:#fff}
+.rt-adm .ac-card::before{content:"";position:absolute;inset:0;background:var(--ac);opacity:.05;z-index:0;pointer-events:none}
+.rt-adm .ac-card>*:not(.ac-wm){position:relative;z-index:1}
+.rt-adm .ac-wm{position:absolute;left:50%;top:52%;width:62mm;height:62mm;margin:-31mm 0 0 -31mm;object-fit:contain;opacity:.07;z-index:0;pointer-events:none}
+.rt-adm .ac-hn h1{color:var(--ac)}
+.rt-adm .ac-exam span{border-bottom:2px solid var(--ac);color:#111}
+.rt-adm .ac-title{color:var(--ac);border-color:var(--ac);background:rgba(255,255,255,.85)}
+.rt-adm .ac-grid{display:flex;gap:3mm;margin:1.5mm 0 1mm}
+.rt-adm .ac-g{display:flex;flex-direction:column;border:1.5px solid var(--ac);border-radius:6px;background:#fff;padding:.8mm 2.5mm 1mm;min-width:0}
+.rt-adm .ac-g1{flex:1 1 auto}.rt-adm .ac-g3{flex:0 0 22mm}.rt-adm .ac-g:nth-child(2){flex:0 0 34mm}
+.rt-adm .ac-g i{font-style:normal;font-size:10.5px;color:var(--ac);font-weight:700;letter-spacing:.3px}
+.rt-adm .ac-g b{font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-adm .ac-body{text-align:center;font-size:14.5px;margin:1mm 0 0;line-height:1.6}
+.rt-adm .ac-body b{color:var(--ac)}
+.rt-adm .ac-line b{color:var(--ac)}
+.rt-adm .ac-sig span{border-top:1.5px solid var(--ac)}
+.rt-adm .ac-ins{border-top:2px solid var(--ac)}
+.rt-adm .ac-ins h3{display:table;margin:-3.8mm auto 1mm;padding:.2mm 7mm;background:var(--ac);color:#fff;border-radius:99px;font-size:14px;letter-spacing:.5px}
+.rt-adm .ac-ins li::before{color:var(--ac)}
+.rt-adm .ac-cut{border-top-color:#9ca3af}
+/* ১ */
+.rt-adm[data-adm="1"] .ac-card{border:2.5px solid var(--ac);border-radius:4px}
+.rt-adm[data-adm="1"] .ac-title{border-width:2px;background:var(--ac);color:#fff}
+/* ২ */
+.rt-adm[data-adm="2"] .ac-card{border:4px double var(--ac)}
+.rt-adm[data-adm="2"] .ac-title{border:2px solid var(--ac);background:var(--ac);color:#fff;border-radius:0}
+.rt-adm[data-adm="2"] .ac-card::after{content:"";position:absolute;inset:3.2mm;border:1px solid var(--ac);opacity:.5;pointer-events:none;z-index:0}
+/* ৩ */
+.rt-adm[data-adm="3"] .ac-hn h1{color:#fff}
+.rt-adm[data-adm="3"] .ac-g i{color:var(--ac)}
+/* ৪ */
+.rt-adm[data-adm="4"] .ac-title{color:var(--ac);background:transparent;border-bottom:3px solid var(--ac)}
+/* ৫ */
+.rt-adm[data-adm="5"] .ac-title{background:var(--ac);color:#fff}
+.rt-adm[data-adm="5"] .ac-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5mm;background:var(--ac);opacity:.9;z-index:0}
+.rt-adm[data-adm="5"] .ac-ins{padding-bottom:3mm}
+/* ৬ */
+.rt-adm[data-adm="6"] .ac-card{border:2.5px dashed var(--ac)}
+.rt-adm[data-adm="6"] .ac-title{color:var(--ac);background:transparent;border:0}
+.rt-adm[data-adm="6"] .ac-title::before,.rt-adm[data-adm="6"] .ac-title::after{border-top:2px solid var(--ac)}
+/* ৭ */
+.rt-adm[data-adm="7"] .ac-title{background:var(--ac);color:#fff}
+/* ৮ */
+.rt-adm[data-adm="8"] .ac-card{border:1.5px solid var(--ac)}
+.rt-adm[data-adm="8"] .ac-title{background:#fff;color:var(--ac)}
+/* ৯ */
+.rt-adm[data-adm="9"] .ac-card{border:0;border-top:6px solid var(--ac);border-bottom:6px solid var(--ac);border-left:1.5px solid var(--ac);border-right:1.5px solid var(--ac)}
+.rt-adm[data-adm="9"] .ac-title{color:var(--ac);background:transparent}
+.rt-adm[data-adm="9"] .ac-title::before,.rt-adm[data-adm="9"] .ac-title::after{color:var(--ac)}
+/* ১০ */
+.rt-adm[data-adm="10"] .ac-title{color:#fff;background:linear-gradient(90deg,transparent,var(--ac) 16%,var(--ac) 84%,transparent)}
+.rt-adm[data-adm="10"] .ac-card::after{content:"";position:absolute;inset:2.4mm;border:1.5px solid var(--ac);pointer-events:none;z-index:0;outline:none}
+.rt-adm[data-adm="10"] .ac-card{outline:0}

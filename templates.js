@@ -381,8 +381,53 @@
       '</div></div>';
   }
 
+
+  /* ---------------- এডমিট কার্ড (প্রবেশপত্র): A4-এ ২টি ---------------- */
+  var AD = {
+    bn: {
+      title: 'প্রবেশপত্র', exam: 'পরীক্ষা', perm1: 'উপরোক্ত পরীক্ষার্থীকে', perm2: 'এ অংশগ্রহণ করার অনুমতি প্রদান করা হলো।', intro: 'এই মর্মে,', nm: 'নাম', cls: 'শ্রেণী', sec: 'শাখা', roll: 'রোল', ke: 'কে', tail: 'এ অংশগ্রহণ করার অনুমতি প্রদান করা হলো।', subj: 'পরীক্ষার বিষয়', guard: 'পিতা/অভিভাবক',
+      ctrl: 'পরীক্ষা নিয়ন্ত্রকের স্বাক্ষর', head: 'প্রধান শিক্ষকের স্বাক্ষর', ins: 'নির্দেশনা', yr: 'খ্রি.',
+      rules: ['প্রত্যেক পরীক্ষার্থীকে অবশ্যই প্রবেশপত্র পরীক্ষার সময় সঙ্গে আনতে হবে।', 'প্রবেশপত্র ছাড়া কোনো পরীক্ষার্থী পরীক্ষায় অংশগ্রহণ করতে পারবে না।', 'সকল পরীক্ষা রুটিনে উল্লেখিত সময়ে শুরু হইবে।', 'পরীক্ষা শুরুর ৩০ মিনিট পূর্বে প্রত্যেক পরীক্ষার্থীকে পরীক্ষার হলে প্রবেশ করতে হবে।', 'পরীক্ষার হল রুমে প্রবেশের পূর্বে পরীক্ষার প্রয়োজনীয় জিনিসপত্র যেমন: কলম, পেন্সিল, রুল, রাবার, বোর্ড, স্কেল ইত্যাদি সঙ্গে নিয়ে আসতে হবে।']
+    },
+    en: {
+      title: 'Admit Card', exam: 'Examination', perm1: 'The above-named examinee is allowed to sit for the', perm2: 'examination.', intro: 'This is to certify that', nm: 'Name', cls: 'Class', sec: 'Section', roll: 'Roll', ke: 'is', tail: 'allowed to sit for the examination.', subj: 'Subjects', guard: 'Father/Guardian',
+      ctrl: 'Controller of Examinations', head: 'Head Teacher', ins: 'Instructions', yr: '',
+      rules: ['Every examinee must bring this admit card to the examination.', 'No examinee will be allowed to sit for the examination without the admit card.', 'All examinations will start at the time mentioned in the routine.', 'Every examinee must enter the examination hall 30 minutes before the start.', 'Bring all necessary items such as pen, pencil, ruler, eraser, board and scale before entering the examination hall.']
+    }
+  };
+  var ADMIT_COUNT = 10;
+  /** d = { exam, cls, subjects:[{name}], students:[...] }, o = { design:1..10, photo:bool, subjects:bool, guardian:bool, rules:[...] } → A4 পৃষ্ঠার HTML-এর তালিকা (প্রতি পৃষ্ঠায় ২টি) */
+  function renderAdmit(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
+    var T = AD[lang], dz = Math.max(1, Math.min(ADMIT_COUNT, parseInt(o.design, 10) || 1));
+    var rules = (o.rules && o.rules.length ? o.rules : T.rules);
+    var logo = sc.logo || PHL, schoolName = pick(sc.nameBn, sc.nameEn, lang);
+    var exName = esc(d.exam.name) + (d.exam.year ? '- ' + N(esc(d.exam.year), lang) + (T.yr ? ' ' + T.yr : '') : '');
+    var subj = (d.subjects || []).map(function (x) { return esc(x.name); }).join(', ');
+    function card(st) {
+      var nm = pick(st.nameBn, st.nameEn, lang);
+      var photo = o.photo ? '<div class="ac-ph">' + (st.photo ? '<img src="' + esc(st.photo) + '" alt="">' : '') + '</div>' : '';
+      return '<div class="ac-card"' + (o.color ? ' style="--ac:' + esc(o.color) + '"' : '') + '><img class="ac-wm" src="' + esc(logo) + '" alt="">' +
+        '<div class="ac-top"><div class="ac-logo"><img src="' + esc(logo) + '" alt=""></div><div class="ac-hn"><h1>' + esc(schoolName) + '</h1><p>' + esc(adr(sc, lang)) + '</p></div>' + (photo || '<div class="ac-logo ac-sp"></div>') + '</div>' +
+        '<div class="ac-exam"><span>' + exName + '</span></div>' +
+        '<div class="ac-tw"><div class="ac-title">' + T.title + '</div></div>' +
+        '<div class="ac-grid"><div class="ac-g ac-g1"><i>' + T.nm + '</i><b>' + esc(nm) + '</b></div><div class="ac-g"><i>' + T.cls + '</i><b>' + esc(d.cls.name) + (st.section ? ' (' + esc(st.section) + ')' : '') + '</b></div><div class="ac-g ac-g3"><i>' + T.roll + '</i><b>' + N(esc(st.roll), lang) + '</b></div></div>' +
+        '<p class="ac-body">' + T.perm1 + ' <b>' + exName + '</b> ' + T.perm2 + '</p>' +
+        (o.guardian && st.guardian ? '<p class="ac-line">' + T.guard + ': <b>' + esc(st.guardian) + '</b></p>' : '') +
+        (o.subjects && subj ? '<p class="ac-line">' + T.subj + ': <b>' + subj + '</b></p>' : '') +
+        '<div class="ac-sig"><span>' + T.ctrl + '</span><span>' + T.head + '</span></div>' +
+        '<div class="ac-ins"><h3>' + T.ins + '</h3><ul>' + rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' +
+        '</div>';
+    }
+    var pages = [], list = d.students || [];
+    for (var i = 0; i < list.length; i += 2) {
+      pages.push('<div class="rt-page rt-adm" data-adm="' + dz + '" style="' + cssVars(cfg) + '"><div class="ac-in">' + card(list[i]) + '<div class="ac-cut"></div>' + (list[i + 1] ? card(list[i + 1]) : '<div class="ac-card ac-empty"></div>') + '</div></div>');
+    }
+    return pages;
+  }
+
   R.TemplateLib = {
-    defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, scaled: scaled, fit: fit,
+    defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, renderAdmit: renderAdmit, ADMIT_COUNT: ADMIT_COUNT, ADMIT_RULES: AD, scaled: scaled, fit: fit,
     print: doPrint, pdf: makePdf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
   };
 })();
