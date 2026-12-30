@@ -490,7 +490,7 @@
         var cells = r.seats.slice(i, i + per).map(function (s) {
           var nm = s.nb || s.ne ? pick(s.nb, s.ne, lang) : s.name;
           return '<div class="st-c"><div class="st-lg"><img src="' + esc(logo) + '" alt=""></div>' +
-            '<div class="st-mid"><div class="st-sc">' + esc(pick(sc.nameBn, sc.nameEn, lang)) + '</div><div class="st-nm">' + esc(nm) + '</div><div class="st-ln">' + esc(s.cls) + ' &nbsp;|&nbsp; ' + T.roll + ': <b>' + N(s.roll, lang) + '</b></div></div>' +
+            '<div class="st-mid"><div class="st-sc">' + esc(pick(sc.nameBn, sc.nameEn, lang)) + '</div><div class="st-nm' + (nm.length > 28 ? ' st-xs' : nm.length > 17 ? ' st-sm' : '') + '">' + esc(nm) + '</div><div class="st-ln">' + esc(s.cls) + ' &nbsp;|&nbsp; ' + T.roll + ': <b>' + N(s.roll, lang) + '</b></div></div>' +
             '<div class="st-bd"><span>' + T.seat + '</span><b>' + N(s.no, lang) + '</b><small>' + T.room + ': ' + esc(r.name) + '</small></div></div>';
         }).join('');
         pages.push(pageOpen(cfg, 'rt-st st-' + per, false) + '<div class="st-g">' + cells + '</div></div>');
