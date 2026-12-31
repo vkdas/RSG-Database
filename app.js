@@ -436,12 +436,13 @@
       var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2></div>';
       if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
       var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('');
-      var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+      function classOpts(id) { var e = info.exams.filter(function (x) { return x.id === id; })[0]; return '<option value="">' + L.pick + '</option>' + (e ? e.classes : []).map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join(''); }
       draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
         '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +
-        '<div class="fld"><label>' + L.cls + '</label><select name="classId" required><option value="">' + L.pick + '</option>' + co + '</select></div>' +
+        '<div class="fld"><label>' + L.cls + '</label><select name="classId" required>' + classOpts(info.exams.length === 1 ? info.exams[0].id : '') + '</select></div>' +
         '<div class="fld"><label>' + L.roll + '</label><input name="roll" required inputmode="numeric" maxlength="6" autocomplete="off"></div>' +
         '<button class="btn">' + L.go + '</button></form></div><div id="rr"></div>');
+      $('#rf select[name=examId]', el).onchange = function () { $('#rf select[name=classId]', el).innerHTML = classOpts(this.value); };
       $('#rf', el).onsubmit = function (ev) {
         ev.preventDefault();
         var d = R.formData(ev.target); d.code = code;
@@ -454,7 +455,7 @@
         TL.loadFonts();
         R.getTemplates().then(function (list) {
           var tp = list.filter(function (x) { return x.id === data.school.templateId; })[0] || list[0];
-          var adm = TL.renderAdmit(tp.config, data.school, { exam: data.exam, cls: data.cls, subjects: data.subjects, students: [data.student] }, { photo: false, subjects: true, guardian: false }, lg)[0];
+          var adm = TL.renderAdmit(tp.config, data.school, { exam: data.exam, cls: data.cls, subjects: data.subjects, students: [data.student] }, { photo: false, subjects: !!data.showSubj, guardian: false, rules: data.rules || [] }, lg)[0];
           var rt = data.routine && data.routine.rows.length ? TL.renderRoutine(tp.config, data.school, { exam: data.exam, classes: [{ name: data.cls.name, rows: data.routine.rows, note: data.routine.note }] }, {}, lg)[0] : '';
           var fn = String(data.cls.name + '-' + data.exam.name + '-' + data.student.roll).replace(/[^\w\u0980-\u09FF -]/g, '');
           function box(html, id, title) { return '<div class="card rs-card" style="padding:10px">' + (title ? '<h3 style="margin:4px 6px 8px">' + title + '</h3>' : '') + TL.scaled(html) + '<div class="row" style="margin:10px 6px 4px;gap:10px"><button class="btn" data-pr="' + id + '">🖨 ' + L.print + '</button><button class="btn ghost" data-pd="' + id + '">⬇ ' + L.pdf + '</button></div></div>'; }
