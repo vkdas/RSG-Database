@@ -248,6 +248,16 @@
 
   /* স্কেল করে প্রিভিউ দেখানোর র‍্যাপার */
   function scaled(html) { return '<div class="rt-scaler">' + html + '</div>'; }
+  /** আসল ফন্টে লেখা বড় হলে কার্ড/রুটিনের লেখা অল্প অল্প ছোট করে ঘরের ভেতরে আনে (শেষ নির্দেশনাও যেন না কাটে) */
+  var FIT_SEL = ['.ac-txt', '.ac-sj', '.ac-ins li', '.ac-seat', '.rp-tbl td', '.rp-tbl th', '.rp-note'];
+  function autofit(root) {
+    (root || document).querySelectorAll('.rt-ac:not(.ac-empty)').forEach(function (c) {
+      if (c.scrollHeight <= c.clientHeight + 1) return;
+      var els = [];
+      FIT_SEL.forEach(function (q) { c.querySelectorAll(q).forEach(function (e) { els.push([e, parseFloat(getComputedStyle(e).fontSize) || 12]); }); });
+      for (var k = 0.96, n = 0; n < 16 && c.scrollHeight > c.clientHeight + 1; n++, k -= 0.04) els.forEach(function (x) { x[0].style.setProperty('font-size', (x[1] * k) + 'px', 'important'); });
+    });
+  }
   function fit(root) {
     (root || document).querySelectorAll('.rt-scaler').forEach(function (sc) {
       var pg = sc.firstElementChild;
@@ -257,6 +267,8 @@
       pg.style.transformOrigin = '0 0'; pg.style.transform = 'scale(' + k + ')';
       sc.style.height = (PH2 * k) + 'px';
     });
+    autofit(root);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { autofit(root); });
   }
   window.addEventListener('resize', function () { fit(document); });
 
@@ -273,6 +285,7 @@
     var box = document.createElement('div'); box.id = 'rsg-print'; box.innerHTML = pagesHtml;
     document.body.appendChild(box);
     return Promise.all([waitFonts(), waitImages(box)]).then(function () {
+      autofit(box);
       var cleanup = function () { box.remove(); window.removeEventListener('afterprint', cleanup); };
       window.addEventListener('afterprint', cleanup);
       setTimeout(function () { window.print(); }, 150);
@@ -308,6 +321,7 @@
           stage.innerHTML = html;
           var el = stage.firstElementChild;
           return waitImages(stage).then(function () {
+            autofit(stage);
             return window.html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
           }).then(function (canvas) {
             var land = el.classList.contains('rt-land');
@@ -543,6 +557,6 @@
 
   R.TemplateLib = {
     defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, renderAdmit: renderAdmit, renderRoutine: renderRoutine, renderSeat: renderSeat, renderStickers: renderStickers, ADMIT_RULES: AD, scaled: scaled, fit: fit,
-    print: doPrint, pdf: makePdf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
+    print: doPrint, pdf: makePdf, autofit: autofit, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
   };
 })();

@@ -509,3 +509,9 @@ details.card[open] summary:after{content:"−"}
 .rt-ac.ac-hasph .rt-hr{display:none}
 .rt-ac.ac-en .ac-txt{font-size:14.5px;line-height:1.8}.rt-ac.ac-en .ac-sj{font-size:12.5px;line-height:1.5}.rt-ac.ac-en .ac-txt p{margin:0 0 1.5mm}
 .rt-ac.ac-en .ac-txt{font-size:14px;line-height:1.7}.rt-ac.ac-en .ac-ins li{font-size:11.8px;line-height:1.3}
+/* এডমিট কার্ড: আসল ফন্টে (বাংলা ফন্ট একটু লম্বা) যেন শেষ নির্দেশনাও আটকে না যায় */
+.rt-sheet .rt-ac{gap:3px}
+.rt-ac .ac-txt{line-height:1.72}.rt-ac .ac-txt p{margin:0 0 1.2mm}
+.rt-ac .rt-sigs i{margin-top:5mm}
+.rt-ac .ac-ins li{line-height:1.3}
+.rt-ac.ac-en .ac-txt{line-height:1.6}
