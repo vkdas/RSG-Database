@@ -499,3 +499,13 @@ details.card[open] summary:after{content:"−"}
 .rt-rp .rt-sigs{margin-top:auto;padding-bottom:6mm}
 .rt-rp>.rt-in>*:not(.ac-wm){position:relative;z-index:1}
 .rt-rh{gap:3px}.rt-rh .rt-logo img{width:14mm;height:14mm}.rt-rh .rt-hn h1{font-size:22px}.rt-rh .rt-sigs i{margin-top:5mm}
+.rt-ac .ac-main{flex:1 1 auto;min-height:min-content;margin-bottom:2mm}
+.rt-ac .ac-txt{line-height:1.9}.rt-ac .ac-txt p{margin:0 0 1.5mm}
+.rt-ac .ac-sj{margin-top:1mm;margin-bottom:0}
+.rt-ac .rt-sigs{margin-top:auto}.rt-ac .rt-sigs i{margin-top:5mm}
+/* এডমিট কার্ড: ছবি উপরের ডান কোণে (লেখার জায়গা কমে না) */
+.rt-ac .ac-ph.ac-top{position:absolute;top:3mm;right:5mm;width:20mm;height:24mm;margin:0;z-index:2}
+.rt-ac.ac-hasph .rt-head{padding-right:21mm}
+.rt-ac.ac-hasph .rt-hr{display:none}
+.rt-ac.ac-en .ac-txt{font-size:14.5px;line-height:1.8}.rt-ac.ac-en .ac-sj{font-size:12.5px;line-height:1.5}.rt-ac.ac-en .ac-txt p{margin:0 0 1.5mm}
+.rt-ac.ac-en .ac-txt{font-size:14px;line-height:1.7}.rt-ac.ac-en .ac-ins li{font-size:11.8px;line-height:1.3}

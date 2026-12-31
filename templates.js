@@ -421,14 +421,14 @@
       var p2 = lang === 'en'
         ? 'During the examination the examinee must obey all rules of the school and must keep this admit card with him/her in the examination hall.'
         : 'পরীক্ষা চলাকালীন বিদ্যালয়ের সকল নিয়মকানুন মেনে চলা এবং পরীক্ষার হলে এই প্রবেশপত্রটি সঙ্গে রাখা তার জন্য বাধ্যতামূলক।';
-      var photo = o.photo ? '<div class="ac-ph">' + (st.photo ? '<img src="' + esc(st.photo) + '" alt="">' : '') + '</div>' : '';
+      var photo = o.photo ? '<div class="ac-ph ac-top">' + (st.photo ? '<img src="' + esc(st.photo) + '" alt="">' : '') + '</div>' : '';
       var seatB = (o.seat && st.seat) ? '<span>' + T.room + ': <b>' + esc(st.seat.room) + '</b></span><span>' + T.seat + ': <b>' + N(st.seat.no, lang) + '</b></span>' : '';
       var webB = o.code ? '<span>' + T.web + ': ' + T.scode + ' <b>' + N(esc(o.code), lang) + '</b>' + (o.site ? ' · ' + esc(o.site) : '') + '</span>' : '';
       var strip = (seatB || webB) ? '<div class="ac-seat">' + seatB + webB + '</div>' : '';
-      return '<div class="rt-in rt-ac"><img class="ac-wm" src="' + esc(logo) + '" alt="">' + headBlock(sc, lang, logo, d.exam.year) +
+      return '<div class="rt-in rt-ac' + (o.photo ? ' ac-hasph' : '') + (lang === 'en' ? ' ac-en' : '') + '"><img class="ac-wm" src="' + esc(logo) + '" alt="">' + photo + headBlock(sc, lang, logo, d.exam.year) +
         '<div class="ac-exam">' + ex + '</div>' +
         '<div class="rt-titlewrap"><div class="rt-title">' + T.title + '</div></div>' +
-        '<div class="ac-main"><div class="ac-txt"><p>' + p1 + '</p><p>' + p2 + '</p>' + (o.subjects && subj ? '<p class="ac-sj">' + T.subj + ': <b>' + subj + '</b></p>' : '') + '</div>' + photo + '</div>' + strip +
+        '<div class="ac-main"><div class="ac-txt"><p>' + p1 + '</p><p>' + p2 + '</p>' + (o.subjects && subj ? '<p class="ac-sj">' + T.subj + ': <b>' + subj + '</b></p>' : '') + '</div></div>' + strip +
         sigs(T, sc, lang) +
         '<div class="ac-ins"><h3>' + T.ins + '</h3><ul>' + rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div></div>';
     }
