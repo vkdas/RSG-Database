@@ -87,13 +87,13 @@
           '<div class="fld full"><label>গেটওয়ের ঠিকানা (API URL)</label><input name="url" value="' + esc(cfg.url) + '" placeholder="http://bulksmsbd.net/api/smsapi"></div>' +
           '<div class="fld"><label>API Key ' + (cfg.keySet ? '<small>(সেট আছে, শেষ ৪ অক্ষর: ' + esc(cfg.keyHint) + ')</small>' : '') + '</label><input name="apiKey" type="password" autocomplete="new-password" placeholder="' + (cfg.keySet ? 'বদলাতে চাইলে নতুনটি লিখুন' : 'এখানে লিখুন') + '"></div>' +
           '<div class="fld"><label>Sender ID</label><input name="senderId" value="' + esc(cfg.senderId) + '" placeholder="8809600000000"></div>' +
-          '<div class="fld full"><label>সাইটের ঠিকানা (SMS-এর লিংকে যাবে)</label><input name="siteUrl" value="' + esc(cfg.siteUrl) + '" placeholder="https://rsg.bdjobsinfo.com"></div>' +
+          '<div class="fld full"><label>সাইটের ঠিকানা (এসএমএস-এর লিংকে যাবে)</label><input name="siteUrl" value="' + esc(cfg.siteUrl) + '" placeholder="https://rsg.bdjobsinfo.com"></div>' +
           '<div class="fld full"><label>সফলতার প্যাটার্ন (ঐচ্ছিক) <small>ফাঁকা রাখলে response_code 202 ধরা হয়</small></label><input name="ok" value="' + esc(cfg.ok) + '" placeholder="&quot;response_code&quot;\\s*:\\s*202"></div>' +
           '<div class="fld full row"><button class="btn">সংরক্ষণ</button></div></form>' +
-          '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><input id="smtn" placeholder="টেস্ট নম্বর 01XXXXXXXXX" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px"><button class="btn sm sec" id="smtb">টেস্ট SMS পাঠান (১টি SMS-এর খরচ)</button></div><div id="smtr" style="margin-top:6px;font-size:13px;word-break:break-all"></div>' +
-          '<div style="margin-top:10px">প্রতি SMS-এর মূল্য: <b>৳' + d.rate + '</b> <button class="btn sm sec" id="rt">বদলান</button></div></div>' +
+          '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><input id="smtn" placeholder="টেস্ট নম্বর 01XXXXXXXXX" style="padding:9px;border:1px solid #cbd5e1;border-radius:10px"><button class="btn sm sec" id="smtb">টেস্ট এসএমএস পাঠান (১টি এসএমএস-এর খরচ)</button></div><div id="smtr" style="margin-top:6px;font-size:13px;word-break:break-all"></div>' +
+          '<div style="margin-top:10px">প্রতি এসএমএস-এর মূল্য: <b>৳' + d.rate + '</b> <button class="btn sm sec" id="rt">বদলান</button></div></div>' +
           '<div class="tabs">' + [['pending', 'অপেক্ষমাণ'], ['queued', 'পাঠানো হচ্ছে'], ['done', 'সম্পন্ন'], ['rejected', 'বাতিল'], ['', 'সব']].map(function (x) { return '<button data-f="' + x[0] + '" class="' + (x[0] === f ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-          table(['তারিখ', 'স্কুল', 'পরীক্ষা / বার্তা', 'প্রাপক × SMS', '৳', 'মাধ্যম / Trx', 'অবস্থা', 'কাজ'], l.map(function (q) {
+          table(['তারিখ', 'স্কুল', 'পরীক্ষা / বার্তা', 'প্রাপক × এসএমএস', '৳', 'মাধ্যম / Trx', 'অবস্থা', 'কাজ'], l.map(function (q) {
             return '<tr><td>' + R.fmtDate(q.at) + '</td><td>' + esc(q.school) + '<br><small>' + esc(q.mobile) + '</small></td><td>' + esc(q.examName) + '<br><small style="white-space:pre-wrap;word-break:break-word">' + esc(q.message) + '</small></td><td>' + q.recipients + ' × ' + q.segments + '</td><td><b>' + q.amount + '</b></td><td>' + esc(q.method) + '<br><b>' + esc(q.trxId) + '</b></td><td>' + ST[q.status] + (q.status === 'queued' || q.status === 'done' ? '<br><small>গেছে: ' + q.sent + (q.failed ? ' · যায়নি: ' + q.failed : '') + (q.unknown ? ' · অনিশ্চিত: ' + q.unknown : '') + '</small>' : '') + (q.note ? '<br><small>' + esc(q.note) + '</small>' : '') + (q.failed && q.lastResp ? '<br><small style="color:#b91c1c;word-break:break-all">' + esc(q.lastResp) + '</small>' : '') + '</td><td>' +
               (q.status === 'pending' ? '<button class="btn sm ok" data-ap="' + q.id + '">অনুমোদন</button> <button class="btn sm no" data-rj="' + q.id + '">বাতিল</button>' : '') + (q.failed ? '<button class="btn sm sec" data-rt="' + q.id + '">ব্যর্থগুলো আবার</button>' : '') + '</td></tr>';
           }).join(''));
@@ -103,10 +103,10 @@
           var n = $('#smtn', box).value.trim(); if (!n) return;
           run(A('adminSmsTest', { number: n })).then(function (r) { $('#smtr', box).innerHTML = (r.ok ? '<span style="color:#15803d">✔ সফল</span>' : '<span style="color:#b91c1c">✖ ব্যর্থ — সফলতার প্যাটার্ন বা সেটিং দেখুন</span>') + '<br><code>' + esc(r.resp) + '</code>'; });
         };
-        $('#rt', box).onclick = function () { var v = prompt('প্রতি SMS-এর নতুন মূল্য (টাকায়):', d.rate); if (v === null) return; run(A('adminSmsRate', { rate: v }), 'মূল্য বদলেছে').then(load); };
+        $('#rt', box).onclick = function () { var v = prompt('প্রতি এসএমএস-এর নতুন মূল্য (টাকায়):', d.rate); if (v === null) return; run(A('adminSmsRate', { rate: v }), 'মূল্য বদলেছে').then(load); };
         $$('[data-ap]', box).forEach(function (b) {
           var q = d.requests.filter(function (x) { return x.id === b.getAttribute('data-ap'); })[0] || {};
-          b.onclick = function () { if (confirm('পেমেন্ট যাচাই করেছেন? ৳' + q.amount + ' পেয়েছেন কি (Trx: ' + q.trxId + ')? অনুমোদনে ' + q.recipients + ' জনের নম্বরে SMS যাবে।')) run(A('adminSmsDecide', { id: q.id, decision: 'approve' }), 'অনুমোদিত, SMS পাঠানো শুরু হয়েছে').then(load); };
+          b.onclick = function () { if (confirm('পেমেন্ট যাচাই করেছেন? ৳' + q.amount + ' পেয়েছেন কি (Trx: ' + q.trxId + ')? অনুমোদনে ' + q.recipients + ' জনের নম্বরে এসএমএস যাবে।')) run(A('adminSmsDecide', { id: q.id, decision: 'approve' }), 'অনুমোদিত, এসএমএস পাঠানো শুরু হয়েছে').then(load); };
         });
         $$('[data-rj]', box).forEach(function (b) { b.onclick = function () { var n = prompt('বাতিলের কারণ (ঐচ্ছিক):'); if (n === null) return; run(A('adminSmsDecide', { id: b.getAttribute('data-rj'), decision: 'reject', note: n }), 'বাতিল করা হয়েছে').then(load); }; });
         $$('[data-rt]', box).forEach(function (b) { b.onclick = function () { run(A('adminSmsRetry', { id: b.getAttribute('data-rt') }), 'আবার পাঠানো হচ্ছে').then(load); }; });
@@ -194,7 +194,7 @@
 
   V.templates = function (box) {
     A('adminTemplates').then(function (l) {
-      box.innerHTML = '<div class="card" style="margin-bottom:14px"><p>সার্ভারে টেমপ্লেট আছে: <b>' + l.length + '</b>টি। প্রথমবার "১০০ ডিজাইন যোগ করুন" চাপুন।</p><div class="row"><button class="btn" id="seed">১০০ ডিজাইন যোগ করুন (বাকি থাকলে)</button><button class="btn sec" id="ow">সব ১০০টি রিসেট (ওভাররাইট)</button><button class="btn sec" id="new">+ নতুন ডিজাইন</button></div></div>' +
+      box.innerHTML = '<div class="card" style="margin-bottom:14px"><p>সার্ভারে ডিজাইন আছে: <b>' + l.length + '</b>টি। প্রথমবার "১০০ ডিজাইন যোগ করুন" চাপুন।</p><div class="row"><button class="btn" id="seed">১০০ ডিজাইন যোগ করুন (বাকি থাকলে)</button><button class="btn sec" id="ow">সব ১০০টি রিসেট (ওভাররাইট)</button><button class="btn sec" id="new">+ নতুন ডিজাইন</button></div></div>' +
         table(['ID', 'নাম', 'ক্যাটাগরি', 'অবস্থা', 'কাজ'], l.map(function (t) {
           return '<tr><td>' + esc(t.id) + '</td><td>' + esc(t.name) + '</td><td>' + esc(t.category) + '</td><td>' + (t.active ? sbadge('active') : sbadge('disabled')) + '</td><td class="row"><button class="btn sm sec" data-e="' + esc(t.id) + '">সম্পাদনা</button><button class="btn sm" data-p="' + esc(t.id) + '">প্রিভিউ</button></td></tr>';
         }).join(''));

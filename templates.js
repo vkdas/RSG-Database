@@ -402,13 +402,13 @@
       title: 'প্রবেশপত্র', ctrl: 'পরীক্ষা নিয়ন্ত্রকের স্বাক্ষর', head: 'প্রধান শিক্ষকের স্বাক্ষর', ins: 'নির্দেশনা', yr: 'খ্রি.', subj: 'পরীক্ষার বিষয়সমূহ', room: 'কক্ষ', seat: 'আসন নং', web: 'অনলাইনে দেখুন', scode: 'স্কুল কোড',
       rules: ['প্রত্যেক পরীক্ষার্থীকে অবশ্যই প্রবেশপত্র পরীক্ষার সময় সঙ্গে আনতে হবে।', 'প্রবেশপত্র ছাড়া কোনো পরীক্ষার্থী পরীক্ষায় অংশগ্রহণ করতে পারবে না।', 'সকল পরীক্ষা রুটিনে উল্লেখিত সময়ে শুরু হইবে।', 'পরীক্ষা শুরুর ৩০ মিনিট পূর্বে প্রত্যেক পরীক্ষার্থীকে পরীক্ষার হলে প্রবেশ করতে হবে।', 'পরীক্ষার হল রুমে প্রবেশের পূর্বে পরীক্ষার প্রয়োজনীয় জিনিসপত্র যেমন: কলম, পেন্সিল, রুল, রাবার, বোর্ড, স্কেল ইত্যাদি সঙ্গে নিয়ে আসতে হবে।'],
       rt: 'পরীক্ষার রুটিন', rcls: 'শ্রেণি', sl: 'ক্রম', dt: 'তারিখ', dy: 'বার', sb: 'বিষয়', tm: 'সময়', note: 'বিশেষ নির্দেশ', days: ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'],
-      st: 'সিট প্ল্যান', room: 'কক্ষ', seat: 'আসন', roll: 'রোল', nm: 'নাম', total: 'মোট', sum: 'কক্ষভিত্তিক সারসংক্ষেপ', rolls: 'রোল', cnt: 'জন'
+      st: 'আসন বিন্যাস', room: 'কক্ষ', seat: 'আসন', roll: 'রোল', nm: 'নাম', total: 'মোট', sum: 'কক্ষভিত্তিক সারসংক্ষেপ', rolls: 'রোল', cnt: 'জন'
     },
     en: {
       title: 'Admit Card', ctrl: 'Controller of Examinations', head: 'Head Teacher', ins: 'Instructions', yr: '', subj: 'Subjects', room: 'Room', seat: 'Seat No.', web: 'Check online', scode: 'School code',
       rules: ['Every examinee must bring this admit card to the examination.', 'No examinee will be allowed to sit for the examination without the admit card.', 'All examinations will start at the time mentioned in the routine.', 'Every examinee must enter the examination hall 30 minutes before the start.', 'Bring all necessary items such as pen, pencil, ruler, eraser, board and scale before entering the examination hall.'],
       rt: 'Examination Routine', rcls: 'Class', sl: 'SL', dt: 'Date', dy: 'Day', sb: 'Subject', tm: 'Time', note: 'Special notes', days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      st: 'Seat Plan', room: 'Room', seat: 'Seat', roll: 'Roll', nm: 'Name', total: 'Total', sum: 'Room-wise summary', rolls: 'Rolls', cnt: 'students'
+      st: 'Seating Arrangement', room: 'Room', seat: 'Seat', roll: 'Roll', nm: 'Name', total: 'Total', sum: 'Room-wise summary', rolls: 'Rolls', cnt: 'students'
     }
   };
   function pageOpen(cfg, cls, deco) {
