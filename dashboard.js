@@ -64,7 +64,7 @@
       sm_pay: 'এই টাকা নিচের যেকোনো নম্বরে পাঠিয়ে Transaction ID দিন', sm_submit: 'অনুরোধ পাঠান', sm_sent_ok: 'অনুরোধ জমা হয়েছে। অ্যাডমিন অনুমোদন দিলে SMS যাবে।', sm_hist: 'আপনার SMS অনুরোধ', sm_cancel: 'বাতিল', sm_cancel_ok: 'বাতিল হয়েছে',
       sm_s_pending: 'অনুমোদনের অপেক্ষায়', sm_s_queued: 'পাঠানো হচ্ছে', sm_s_done: 'সম্পন্ন', sm_s_rejected: 'বাতিল (অ্যাডমিন)', sm_s_canceled: 'বাতিল', sm_sent: 'গেছে', sm_failed: 'যায়নি', sm_none: 'এখনো কোনো অনুরোধ নেই', sm_need_online: 'SMS-এ রেজাল্টের লিংক পাঠাতে আগে উপরে "অনলাইনে রেজাল্ট দেখা চালু" করে সংরক্ষণ করুন।', sm_pickcls: 'কমপক্ষে একটি শ্রেণি বাছুন', on_intro: 'অভিভাবক ও শিক্ষার্থী স্কুলের লিংকে (বা এই সাইটের "রেজাল্ট দেখুন" পেজে স্কুল কোড দিয়ে) গিয়ে শ্রেণি ও রোল দিয়ে নিজের রেজাল্ট দেখতে, প্রিন্ট ও PDF করতে পারবেন। আপনি যে পরীক্ষা প্রকাশ করবেন শুধু সেটিই দেখা যাবে।',
       on_enable: 'অনলাইনে রেজাল্ট দেখা চালু', on_verify: 'যাচাই পদ্ধতি', on_v_name: 'শ্রেণি + রোল + শিক্ষার্থীর নাম (নিরাপদ, প্রস্তাবিত)', on_v_roll: 'শুধু শ্রেণি + রোল (সহজ, কিন্তু যে কেউ রোল ঘুরিয়ে অন্যের ফল দেখতে পারবে)',
-      on_code: 'আপনার স্কুল কোড', on_link: 'রেজাল্ট দেখার লিংক', on_hint: 'এই লিংক অভিভাবকদের নোটিশ, মেসেজ বা গ্রুপে জানিয়ে দিন। অভিভাবক এই সাইটেই রেজাল্ট দেখবেন।', on_copy: 'কপি', on_copied: 'কপি হয়েছে', on_open: 'খুলে দেখুন',
+      on_code: 'আপনার স্কুল কোড', ao_on: 'এডমিট কার্ড অনলাইনে চালু করুন', ao_off: 'এডমিট কার্ড বন্ধ করুন', ao_badge: 'এডমিট কার্ড অনলাইনে', ao_link: 'এডমিট কার্ডের লিংক (অভিভাবককে দিন)', ao_hint: 'চালু করলে অভিভাবক স্কুল কোড, শ্রেণি ও রোল দিয়ে নিজের এডমিট কার্ড দেখে প্রিন্ট বা PDF করতে পারবেন। শুধু পরীক্ষার আগের কয়েকদিন চালু রাখাই ভালো।', sm_type: 'কী জানাবেন', sm_type_result: 'রেজাল্ট প্রকাশের খবর', sm_type_admit: 'এডমিট কার্ড ডাউনলোডের লিংক', on_link: 'রেজাল্ট দেখার লিংক', on_hint: 'এই লিংক অভিভাবকদের নোটিশ, মেসেজ বা গ্রুপে জানিয়ে দিন। অভিভাবক এই সাইটেই রেজাল্ট দেখবেন।', on_copy: 'কপি', on_copied: 'কপি হয়েছে', on_open: 'খুলে দেখুন',
       on_exams: 'কোন পরীক্ষার ফল অনলাইনে প্রকাশ হবে', on_pub: 'প্রকাশিত', on_unpub: 'প্রকাশ করুন', on_hide: 'প্রকাশ বন্ধ', on_none: 'এখনো কোনো পরীক্ষা নেই।',
       on_note: 'শুধু "ফলাফল সংরক্ষণ" করা শিক্ষার্থীর রেজাল্ট দেখা যায়। সাবস্ক্রিপশন সক্রিয় না থাকলে অনলাইন রেজাল্ট বন্ধ থাকে। একই শ্রেণিতে একই রোলের একাধিক শিক্ষার্থী থাকলে (যেমন আলাদা শাখায়) সেই রোলের রেজাল্ট দেখানো হয় না, তাই রোল অনন্য রাখুন।',
       on_saved: 'সংরক্ষিত', on_off: 'বন্ধ আছে। চালু করলে একটি স্কুল কোড ও লিংক তৈরি হবে।'
@@ -80,7 +80,7 @@
       sm_pay: 'Send this amount to any number below, then enter the Transaction ID', sm_submit: 'Send request', sm_sent_ok: 'Request submitted. SMS will go out after admin approval.', sm_hist: 'Your SMS requests', sm_cancel: 'Cancel', sm_cancel_ok: 'Cancelled',
       sm_s_pending: 'Awaiting approval', sm_s_queued: 'Sending', sm_s_done: 'Done', sm_s_rejected: 'Rejected', sm_s_canceled: 'Cancelled', sm_sent: 'sent', sm_failed: 'failed', sm_none: 'No requests yet', sm_need_online: 'To send the result link, first turn on "Enable viewing results online" above and save.', sm_pickcls: 'Pick at least one class', on_intro: 'Parents and students can open your school link (or enter your school code on the "View Result" page), enter class and roll, then view, print or download their result. Only the exams you publish are visible.',
       on_enable: 'Enable viewing results online', on_verify: 'Verification', on_v_name: 'Class + roll + student name (safer, recommended)', on_v_roll: 'Class + roll only (simple, but anyone can try other rolls)',
-      on_code: 'Your school code', on_link: 'Result link', on_hint: 'Share this link with parents by notice, message or group. Parents view the result on this site.', on_copy: 'Copy', on_copied: 'Copied', on_open: 'Open',
+      on_code: 'Your school code', ao_on: 'Turn admit cards online', ao_off: 'Turn admit cards off', ao_badge: 'Admit card online', ao_link: 'Admit card link (share with guardians)', ao_hint: 'When on, a guardian can view, print or save their child\'s admit card with the school code, class and roll. Keep it on only for the days before the exam.', sm_type: 'What to announce', sm_type_result: 'Result is published', sm_type_admit: 'Admit card download link', on_link: 'Result link', on_hint: 'Share this link with parents by notice, message or group. Parents view the result on this site.', on_copy: 'Copy', on_copied: 'Copied', on_open: 'Open',
       on_exams: 'Which exams are published online', on_pub: 'Published', on_unpub: 'Publish', on_hide: 'Unpublish', on_none: 'No exams yet.',
       on_note: 'Only students whose results are saved can be viewed. Online results are off while the subscription is inactive. If two students in a class share a roll (e.g. different sections), that roll will not show a result, so keep rolls unique.',
       on_saved: 'Saved', on_off: 'Currently off. Turning it on creates a school code and link.'
@@ -178,13 +178,13 @@
       '<div class="fld full row"><button class="btn" id="os">' + t('save') + '</button></div></div>' +
       (sc.online && sc.pubCode ? '<hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><div class="form cols">' +
         fld(t('on_code'), '<input readonly value="' + esc(sc.pubCode) + '" style="font-weight:800;letter-spacing:2px;max-width:200px">') +
-        copyBox(t('on_link'), link, 'ol') + '<div class="fld full"><small>' + t('on_hint') + '</small></div>' +
+        copyBox(t('on_link'), link, 'ol') + '<div class="fld full"><small>' + t('on_hint') + '</small></div>' + copyBox(t('ao_link'), location.origin + R.link('admit') + '?s=' + sc.pubCode, 'oa') + '<div class="fld full"><small>' + t('ao_hint') + '</small></div>' +
         '<div class="fld full"><a class="btn sm ghost" target="_blank" rel="noopener" href="' + esc(link) + '">' + t('on_open') + ' ↗</a></div></div>' : '<p class="muted" style="color:#6b7280;margin-bottom:0">' + t('on_off') + '</p>') +
       '</div>' +
       '<div class="card" style="margin-top:16px"><h3 style="margin-top:0">' + t('on_exams') + '</h3>' +
       table([t('m_exams'), ''], B.exams.map(function (e) {
         var sch = e.pub && e.pubAt && e.pubAt > nowDhaka();
-        return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + (e.pub ? (sch ? ' <span class="badge wait">' + t('on_sched') + ': ' + esc(fmtAt(e.pubAt)) + '</span>' : ' <span class="badge ok">' + t('on_pub') + '</span>') : '') + '</td><td style="white-space:nowrap"><button class="btn sm ' + (e.pub && !sch ? 'sec' : '') + '" data-p="' + esc(e.id) + '" data-v="' + (e.pub && !sch ? '0' : '1') + '">' + (e.pub && !sch ? t('on_hide') : (sch ? t('on_now') : t('on_unpub'))) + '</button>' + (sch ? ' <button class="btn sm sec" data-p="' + esc(e.id) + '" data-v="0">' + t('on_hide') + '</button>' : '') + '</td></tr>';
+        return '<tr><td>' + esc(e.name + ' (' + e.year + ')') + (e.admitOn ? ' <span class="badge ok">' + t('ao_badge') + '</span>' : '') + (e.pub ? (sch ? ' <span class="badge wait">' + t('on_sched') + ': ' + esc(fmtAt(e.pubAt)) + '</span>' : ' <span class="badge ok">' + t('on_pub') + '</span>') : '') + '</td><td style="white-space:nowrap"><button class="btn sm ' + (e.pub && !sch ? 'sec' : '') + '" data-p="' + esc(e.id) + '" data-v="' + (e.pub && !sch ? '0' : '1') + '">' + (e.pub && !sch ? t('on_hide') : (sch ? t('on_now') : t('on_unpub'))) + '</button>' + (sch ? ' <button class="btn sm sec" data-p="' + esc(e.id) + '" data-v="0">' + t('on_hide') + '</button>' : '') + ' <button class="btn sm ' + (e.admitOn ? 'sec' : 'ghost') + '" data-ad="' + esc(e.id) + '" data-v="' + (e.admitOn ? '0' : '1') + '">' + (e.admitOn ? t('ao_off') : t('ao_on')) + '</button></td></tr>';
       }).join('')) + '<p style="color:#6b7280;font-size:14px">' + t('on_note') + '</p></div>' +
       '<div id="smsbox"></div>';
     $('#os', box).onclick = function () {
@@ -200,6 +200,11 @@
     $$('[data-p]', box).forEach(function (b) {
       b.onclick = function () {
         R.run(R.api('setExamPub', { examId: b.getAttribute('data-p'), pub: b.getAttribute('data-v') === '1' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
+      };
+    });
+    $$('[data-ad]', box).forEach(function (b) {
+      b.onclick = function () {
+        R.run(R.api('setAdmitOnline', { examId: b.getAttribute('data-ad'), on: b.getAttribute('data-v') === '1' }, 'school'), t('on_saved')).then(function () { reload(function () { SEC.online(box); }); });
       };
     });
     smsCard($('#smsbox', box));
@@ -223,7 +228,8 @@
         '<form class="form cols" id="sf">' +
         fld(t('sm_exam'), '<select name="examId">' + B.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('') + '</select>') +
         fld(t('sm_classes'), B.classes.map(function (c) { return '<label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><input type="checkbox" name="cls" value="' + esc(c.id) + '"> ' + esc(c.name) + '</label>'; }).join(''), true) +
-        fld(t('sm_style'), ['short', 'mid', 'full'].map(function (k) { return '<label style="display:flex;gap:6px;align-items:flex-start;margin:4px 0"><input type="radio" name="style" value="' + k + '"' + (k === 'mid' ? ' checked' : '') + '> <span>' + t('sm_style_' + k) + '</span></label>'; }).join(''), true) +
+        fld(t('sm_type'), ['result', 'admit'].map(function (k) { return '<label style="display:inline-flex;gap:6px;align-items:center;margin-right:16px"><input type="radio" name="stype" value="' + k + '"' + (k === 'result' ? ' checked' : '') + '> ' + t('sm_type_' + k) + '</label>'; }).join(''), true) +
+        '<div id="stw" style="display:contents">' + fld(t('sm_style'), ['short', 'mid', 'full'].map(function (k) { return '<label style="display:flex;gap:6px;align-items:flex-start;margin:4px 0"><input type="radio" name="style" value="' + k + '"' + (k === 'mid' ? ' checked' : '') + '> <span>' + t('sm_style_' + k) + '</span></label>'; }).join(''), true) + '</div>' +
         '<div class="fld full"><button type="button" class="btn sec" id="sp">' + t('sm_prev') + '</button></div></form>' +
         (sc.online ? '' : '<div class="alert" style="margin-top:8px">' + t('sm_need_online') + '</div>') +
         '<div id="spv"></div>';
@@ -243,7 +249,9 @@
       });
       $$('[data-sc]', el).forEach(function (b) { b.onclick = function () { R.run(R.api('smsCancel', { id: b.getAttribute('data-sc') }, 'school'), t('sm_cancel_ok')).then(function () { smsCard(el); }); }; });
       var sf = $('#sf', el); if (!sf) return;
-      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); var st = $('input[name=style]:checked', sf); return { examId: sf.examId.value, classIds: cl, style: st ? st.value : 'mid' }; }
+      function params() { var cl = []; $$('input[name=cls]:checked', sf).forEach(function (x) { cl.push(x.value); }); var st = $('input[name=style]:checked', sf), ty = $('input[name=stype]:checked', sf); return { examId: sf.examId.value, classIds: cl, style: st ? st.value : 'mid', type: ty ? ty.value : 'result' }; }
+      function stw() { var ty = $('input[name=stype]:checked', sf); $('#stw', el).style.display = ty && ty.value === 'admit' ? 'none' : 'contents'; }
+      $$('input[name=stype]', sf).forEach(function (x) { x.addEventListener('change', stw); });
       $$('select,input', sf).forEach(function (x) { x.addEventListener('change', function () { $('#spv', el).innerHTML = ''; last = null; }); });
       $('#sp', el).onclick = function () {
         var p = params(); if (!p.classIds.length) { R.toast(t('sm_pickcls'), 'no'); return; }
@@ -602,7 +610,7 @@
         var o = $('#o', box);
         if (!D.students.length) { o.innerHTML = '<div class="alert">' + t('ad_empty') + '</div>'; return; }
         var defRules = TL.ADMIT_RULES[lang].rules.join('\n');
-        o.innerHTML = '<div class="card"><div class="form cols"><div class="fld full row" style="gap:14px"><label><input type="checkbox" id="op" style="width:auto" checked> ' + t('ad_photo') + '</label><label><input type="checkbox" id="os" style="width:auto" checked> ' + t('ad_subj') + '</label><label><input type="checkbox" id="og" style="width:auto" checked> ' + t('ad_guard') + '</label></div>' +
+        o.innerHTML = '<div class="card"><div class="form cols"><div class="fld full row" style="gap:14px"><label><input type="checkbox" id="op" style="width:auto"> ' + t('ad_photo') + '</label><label><input type="checkbox" id="os" style="width:auto"> ' + t('ad_subj') + '</label><label><input type="checkbox" id="og" style="width:auto"> ' + t('ad_guard') + '</label></div>' +
           '<div class="fld full"><label>' + t('ad_rules') + ' <a href="#" id="rr" style="font-size:13px">(' + t('ad_reset') + ')</a></label><textarea id="ru" rows="5" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">' + esc(defRules) + '</textarea></div></div></div>' +
           '<div class="row" style="margin:12px 0"><button class="btn sec" id="ps">' + t('ad_print_sel') + '</button><button class="btn sec" id="pa">' + t('ad_print_all') + '</button><button class="btn" id="ds">' + t('ad_pdf_sel') + '</button><button class="btn" id="da">' + t('ad_pdf_all') + '</button><span class="sp"></span><button class="btn sm sec" id="ca">' + t('ad_all') + '</button><button class="btn sm sec" id="cn">' + t('ad_none') + '</button></div>' +
           '<div class="rv"><div class="card rvl">' + D.students.map(function (s) { return '<div class="it"><input type="checkbox" data-k="' + esc(s.id) + '" ' + (checked[s.id] ? 'checked' : '') + '><span class="sp">' + TL.N(s.roll, R.lang) + '. ' + esc(R.lang === 'en' ? (s.nameEn || s.nameBn) : (s.nameBn || s.nameEn)) + '</span></div>'; }).join('') + '</div><div id="pv"></div></div>';

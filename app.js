@@ -413,6 +413,68 @@
     }, function (e) { msg(R.errMsg(e), 'no'); });
   };
 
+  /* ---------- অনলাইনে এডমিট কার্ড (অভিভাবক/শিক্ষার্থী) ---------- */
+  P.admit = function (el) {
+    var qs = new URLSearchParams(location.search);
+    var code = String(qs.get('s') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var TL = R.TemplateLib;
+    var X = {
+      bn: { title: 'এডমিট কার্ড দেখুন', exam: 'পরীক্ষা', cls: 'শ্রেণি', roll: 'রোল নম্বর', go: 'এডমিট কার্ড দেখুন', none: 'এখনো কোনো পরীক্ষার এডমিট কার্ড অনলাইনে চালু হয়নি। স্কুলের সঙ্গে যোগাযোগ করুন।', pick: '— বাছুন —', print: 'প্রিন্ট', pdf: 'PDF ডাউনলোড', code: 'স্কুল কোড', codeGo: 'এগিয়ে যান', codeH: 'স্কুল থেকে পাওয়া কোড লিখুন', rtn: 'পরীক্ষার রুটিন', note: 'এটি স্কুলের দেওয়া এডমিট কার্ডের অনলাইন কপি। কোনো ভুল থাকলে স্কুলের সঙ্গে যোগাযোগ করুন।', pw: 'প্রস্তুত করা হচ্ছে...' },
+      en: { title: 'View Admit Card', exam: 'Examination', cls: 'Class', roll: 'Roll number', go: 'View Admit Card', none: 'No admit card is online yet. Please contact the school.', pick: '— select —', print: 'Print', pdf: 'Download PDF', code: 'School code', codeGo: 'Continue', codeH: 'Enter the code given by your school', rtn: 'Exam routine', note: 'This is an online copy of the admit card issued by the school. Contact the school if you find any mistake.', pw: 'Preparing...' }
+    };
+    var L = X.bn;
+    function draw(body) { mount(el, 'admit', '<div class="mk-phead"><div class="wrap"><h1>' + L.title + '</h1></div></div><div class="wrap page rs-wrap">' + body + '</div>'); }
+    function msg(t, cls) { draw('<div class="card rs-card"><div class="alert ' + (cls || '') + '" style="margin:0">' + esc(t) + '</div></div>'); }
+    if (!code) {
+      draw('<div class="card rs-card"><form class="form" id="cf"><div class="fld"><label>' + L.code + '</label><input name="c" required maxlength="12" autocomplete="off" style="text-transform:uppercase" placeholder="' + L.codeH + '"></div><button class="btn">' + L.codeGo + '</button></form></div>');
+      $('#cf', el).onsubmit = function (ev) { ev.preventDefault(); location.href = location.pathname + '?s=' + encodeURIComponent(ev.target.c.value.trim().toUpperCase()); };
+      return;
+    }
+    R.api('publicAdmitInfo', { code: code }, null, true).then(function (info) {
+      L = X[info.school.lang === 'en' ? 'en' : 'bn'];
+      var sn = info.school.lang === 'en' ? (info.school.nameEn || info.school.nameBn) : (info.school.nameBn || info.school.nameEn);
+      var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2></div>';
+      if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
+      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('');
+      var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+      draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
+        '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +
+        '<div class="fld"><label>' + L.cls + '</label><select name="classId" required><option value="">' + L.pick + '</option>' + co + '</select></div>' +
+        '<div class="fld"><label>' + L.roll + '</label><input name="roll" required inputmode="numeric" maxlength="6" autocomplete="off"></div>' +
+        '<button class="btn">' + L.go + '</button></form></div><div id="rr"></div>');
+      $('#rf', el).onsubmit = function (ev) {
+        ev.preventDefault();
+        var d = R.formData(ev.target); d.code = code;
+        d.roll = String(d.roll || '').replace(/[০-৯]/g, function (c) { return '০১২৩৪৫৬৭৮৯'.indexOf(c); });
+        $('#re', el).innerHTML = ''; $('#rr', el).innerHTML = '';
+        R.api('publicAdmitGet', d).then(show, function (e) { $('#re', el).innerHTML = '<div class="err">' + esc(R.errMsg(e)) + '</div>'; });
+      };
+      function show(data) {
+        var lg = data.school.lang === 'en' ? 'en' : 'bn';
+        TL.loadFonts();
+        R.getTemplates().then(function (list) {
+          var tp = list.filter(function (x) { return x.id === data.school.templateId; })[0] || list[0];
+          var adm = TL.renderAdmit(tp.config, data.school, { exam: data.exam, cls: data.cls, subjects: data.subjects, students: [data.student] }, { photo: false, subjects: true, guardian: false }, lg)[0];
+          var rt = data.routine && data.routine.rows.length ? TL.renderRoutine(tp.config, data.school, { exam: data.exam, classes: [{ name: data.cls.name, rows: data.routine.rows, note: data.routine.note }] }, {}, lg)[0] : '';
+          var fn = String(data.cls.name + '-' + data.exam.name + '-' + data.student.roll).replace(/[^\w\u0980-\u09FF -]/g, '');
+          function box(html, id, title) { return '<div class="card rs-card" style="padding:10px">' + (title ? '<h3 style="margin:4px 6px 8px">' + title + '</h3>' : '') + TL.scaled(html) + '<div class="row" style="margin:10px 6px 4px;gap:10px"><button class="btn" data-pr="' + id + '">🖨 ' + L.print + '</button><button class="btn ghost" data-pd="' + id + '">⬇ ' + L.pdf + '</button></div></div>'; }
+          var out = $('#rr', el);
+          out.innerHTML = box(adm, 'a', '') + (rt ? box(rt, 'r', L.rtn) : '') + '<p class="mk-pn" style="margin:10px 0 0">' + L.note + '</p>';
+          TL.fit(out); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var H = { a: adm, r: rt };
+          $$('[data-pr]', out).forEach(function (b) { b.onclick = function () { TL.print(H[b.getAttribute('data-pr')]); }; });
+          $$('[data-pd]', out).forEach(function (b) {
+            b.onclick = function () {
+              var k = b.getAttribute('data-pd'), old = b.textContent; b.disabled = true; b.textContent = L.pw;
+              TL.pdf([H[k]], fn + (k === 'r' ? '-routine' : '-admit') + '.pdf', function () { })
+                .then(function () { b.disabled = false; b.textContent = old; }, function (e) { b.disabled = false; b.textContent = old; $('#re', el).innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+            };
+          });
+        });
+      }
+    }, function (e) { msg(R.errMsg(e), 'no'); });
+  };
+
   P.login = function (el) {
     mount(el, 'login', '<div class="wrap"><div class="auth2">' + authSide('আবার স্বাগতম', ['নম্বর এন্ট্রি ও রেজাল্ট তৈরি', 'ক্লাসভিত্তিক তালিকা, প্রত্যয়নপত্র ও ছাড়পত্র', 'PDF ও প্রিন্ট — মোবাইল বা কম্পিউটারে']) + '<div class="card authbox"><h2>স্কুল লগইন</h2><div id="e"></div><form class="form" id="f"><div class="fld"><label>ইউজারনেম</label><input name="username" required autocomplete="username"></div><div class="fld"><label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn">লগইন</button></form><p style="margin:14px 0 0"><a href="#" id="fg">পাসওয়ার্ড ভুলে গেছেন?</a></p><div id="fgbox" style="display:none;margin-top:12px"></div><p style="margin-top:14px">অ্যাকাউন্ট নেই? <a href="' + R.link('register') + '">রেজিস্ট্রেশন করুন</a></p></div></div></div>');
     $('#f', el).onsubmit = function (ev) {
