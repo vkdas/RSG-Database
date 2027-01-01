@@ -21,7 +21,8 @@
       lang_title: 'ভাষা নির্বাচন', lang_note: 'শুধু প্রদর্শনের ভাষা বদলাবে; আপনার কোনো তথ্য পরিবর্তন হবে না।',
       s_nameBn: 'নাম (বাংলা)', s_nameEn: 'নাম (ইংরেজি)', s_photo: 'ছবি', s_sec: 'শাখা', s_roll: 'রোল', s_guard: 'অভিভাবকের নাম', s_extra: 'অন্যান্য তথ্য',
       en_missing: 'ইংরেজি নাম নেই',
-      bn_sfx: '(বাংলা)', en_nm: 'ইংরেজি নাম (ইংরেজি সংস্করণে ছাপা হবে)', en_nm_hint: 'ইংরেজিতে লিখুন। ফাঁকা থাকলে সাধারণ নামগুলো নিজে অনুবাদ হবে, না চিনলে বাংলাই ছাপা হবে।',
+      en_sfx: '(ইংরেজি)',
+      bn_sfx: '(বাংলা)',
       sj_name: 'বিষয়ের নাম', sj_full: 'পূর্ণমান', sj_pass: 'পাস নম্বর', sj_opt: 'ঐচ্ছিক বিষয়', sj_exam: 'পরীক্ষা (খালি = সব পরীক্ষা)', sj_order: 'ক্রম', sj_allexams: 'সব পরীক্ষা',
       mk_load: 'লোড করুন', mk_hint: 'নম্বর ফাঁকা রাখলে "অনুপস্থিত" ধরা হবে।', mk_total: 'মোট',
       r_gen: 'রেজাল্ট তৈরি করুন', r_view: 'সংরক্ষিত রেজাল্ট দেখুন', r_save: 'রেজাল্ট সংরক্ষণ', r_print_sel: 'নির্বাচিত প্রিন্ট', r_print_all: 'সব প্রিন্ট', r_pdf_one: 'এই শিক্ষার্থীর PDF', r_pdf_sel: 'নির্বাচিতদের PDF', r_pdf_all: 'পুরো শ্রেণির PDF', r_design: 'ডিজাইন', r_comment: 'মন্তব্য', r_nostu: 'এই শ্রেণিতে কোনো শিক্ষার্থী নেই', r_prog: 'PDF তৈরি হচ্ছে', r_saved: 'রেজাল্ট সংরক্ষিত হয়েছে',
@@ -46,7 +47,8 @@
       lang_title: 'Language', lang_note: 'Only the display language changes; none of your data is modified.',
       s_nameBn: 'Name (Bangla)', s_nameEn: 'Name (English)', s_photo: 'Photo', s_sec: 'Section', s_roll: 'Roll', s_guard: "Guardian's name", s_extra: 'Other info',
       en_missing: 'No English name',
-      bn_sfx: '(Bangla)', en_nm: 'English name (printed on the English version)', en_nm_hint: 'Write in English. If blank, common names are translated automatically; otherwise the Bangla name is printed.',
+      en_sfx: '(English)',
+      bn_sfx: '(Bangla)',
       sj_name: 'Subject name', sj_full: 'Full marks', sj_pass: 'Pass marks', sj_opt: 'Optional subject', sj_exam: 'Exam (blank = all exams)', sj_order: 'Order', sj_allexams: 'All exams',
       mk_load: 'Load', mk_hint: 'Blank marks are treated as absent.', mk_total: 'Total',
       r_gen: 'Generate Results', r_view: 'View Saved Results', r_save: 'Save Results', r_print_sel: 'Print Selected', r_print_all: 'Print All', r_pdf_one: 'PDF (this student)', r_pdf_sel: 'PDF (selected)', r_pdf_all: 'PDF (whole class)', r_design: 'Design', r_comment: 'Remarks', r_nostu: 'No students in this class', r_prog: 'Creating PDF', r_saved: 'Results saved',
@@ -163,7 +165,7 @@
   function table(head, body) { return '<div class="tblw"><table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + (body || '<tr><td colspan="' + head.length + '">' + t('none') + '</td></tr>') + '</tbody></table></div>'; }
   function year() { return String(new Date().getFullYear()); }
   /** ইংরেজি সংস্করণে বাংলা থেকে যাবে কিনা: নাম ছাড়া/না-চেনা হলে ছোট ট্যাগ */
-  function enWarn(o) { return /[\u0980-\u09FF]/.test(TL.enOf(o.nameEn, o.name)) ? ' <span class="badge wait" title="' + esc(t('en_nm_hint')) + '">' + t('en_missing') + '</span>' : ''; }
+  function enWarn(o) { return /[\u0980-\u09FF]/.test(TL.enOf(o.nameEn, o.name)) ? ' <span class="badge wait">' + t('en_missing') + '</span>' : ''; }
   function clsName(id) { var c = B.classes.filter(function (x) { return x.id === id; })[0]; return c ? c.name : ''; }
   function examName(id) { var c = B.exams.filter(function (x) { return x.id === id; })[0]; return c ? c.name + ' (' + c.year + ')' : (id ? '?' : t('sj_allexams')); }
   function needSetup(box, what) { box.innerHTML = '<div class="alert">' + what + '</div>'; }
@@ -340,7 +342,7 @@
       $$('[data-d]', box).forEach(function (b) { b.onclick = function () { R.confirm(t('sure')).then(function (y) { if (y) R.run(R.api('deleteClass', { id: b.getAttribute('data-d') }, 'school'), t('ok_saved')).then(function () { return reload(draw); }); }); }; });
     }
     function form(c) {
-      ask(t('m_classes'), fld(t('name') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(c ? c.name : '') + '">') + fld(t('en_nm'), '<input name="nameEn" placeholder="Play / Nursery / One / Six" value="' + esc(c ? c.nameEn || '' : '') + '"><small style="color:#6b7280">' + t('en_nm_hint') + '</small>') + fld(t('sj_order'), '<input name="order" type="number" min="1" value="' + (c ? c.order : B.classes.length + 1) + '">'), function (d) {
+      ask(t('m_classes'), fld(t('name') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(c ? c.name : '') + '">') + fld(t('name') + ' ' + t('en_sfx'), '<input name="nameEn" placeholder="Play / Nursery / One / Six" value="' + esc(c ? c.nameEn || '' : '') + '">') + fld(t('sj_order'), '<input name="order" type="number" min="1" value="' + (c ? c.order : B.classes.length + 1) + '">'), function (d) {
         d.id = c ? c.id : ''; return R.run(R.api('saveClass', d, 'school'), t('ok_saved')).then(function () { return reload(draw); });
       });
     }
@@ -398,7 +400,7 @@
     }
     function copyForm(e) {
       var ny = /^\d{4}$/.test(e.year) ? String(+e.year + 1) : year();
-      ask(t('cp_title'), fld(t('exam') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(e.name) + '">') + fld(t('en_nm'), '<input name="nameEn" value="' + esc(e.nameEn || '') + '">') + fld(t('year'), '<input name="year" required value="' + esc(ny) + '">'), function (d) {
+      ask(t('cp_title'), fld(t('exam') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(e.name) + '">') + fld(t('exam') + ' ' + t('en_sfx'), '<input name="nameEn" value="' + esc(e.nameEn || '') + '">') + fld(t('year'), '<input name="year" required value="' + esc(ny) + '">'), function (d) {
         d.fromExamId = e.id; return R.run(R.api('copyExam', d, 'school'), t('cp_done')).then(function () { return reload(draw); });
       });
     }
@@ -414,7 +416,7 @@
       return out ? '<div class="fld full"><label><b>' + t('ex_subj') + '</b></label><small style="color:#6b7280">' + t('ex_subj_hint') + '</small>' + out + '</div>' : '';
     }
     function form(e) {
-      ask(t('m_exams'), fld(t('exam') + ' ' + t('bn_sfx'), '<input name="name" list="dl" required value="' + esc(e ? e.name : '') + '"><datalist id="dl">' + EXAMS[R.lang].concat(EXAMS[R.lang === 'bn' ? 'en' : 'bn']).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') + fld(t('en_nm'), '<input name="nameEn" list="dle" placeholder="Monthly Examination, February" value="' + esc(e ? e.nameEn || '' : '') + '"><datalist id="dle">' + EXAMS.en.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist><small style="color:#6b7280">' + t('en_nm_hint') + '</small>') + fld(t('year'), '<input name="year" required value="' + esc(e ? e.year : year()) + '">') + fld(t('ex_full'), '<input name="fullMk" type="number" min="1" max="1000" step="1" value="' + (e && e.fullMk ? e.fullMk : '') + '"><small style="color:#6b7280">' + t('ex_full_hint') + '</small>', true) + subjPick(e), function (d) {
+      ask(t('m_exams'), fld(t('exam') + ' ' + t('bn_sfx'), '<input name="name" list="dl" required value="' + esc(e ? e.name : '') + '"><datalist id="dl">' + EXAMS[R.lang].concat(EXAMS[R.lang === 'bn' ? 'en' : 'bn']).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') + fld(t('exam') + ' ' + t('en_sfx'), '<input name="nameEn" list="dle" placeholder="Monthly Examination, February" value="' + esc(e ? e.nameEn || '' : '') + '"><datalist id="dle">' + EXAMS.en.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') + fld(t('year'), '<input name="year" required value="' + esc(e ? e.year : year()) + '">') + fld(t('ex_full'), '<input name="fullMk" type="number" min="1" max="1000" step="1" value="' + (e && e.fullMk ? e.fullMk : '') + '"><small style="color:#6b7280">' + t('ex_full_hint') + '</small>', true) + subjPick(e), function (d) {
         d.id = e ? e.id : '';
         d.exSubj = []; Object.keys(d).forEach(function (k) { if (k.indexOf('sj_') === 0) { if (d[k] === false) d.exSubj.push(k.slice(3)); delete d[k]; } });
         return R.run(R.api('saveExam', d, 'school'), t('ok_saved')).then(function () { return reload(draw); });
@@ -565,7 +567,7 @@
     function form(s) {
       s = s || {};
       ask(t('m_subjects') + ' — ' + clsName(cid),
-        fld(t('sj_name') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(s.name || '') + '">', true) + fld(t('en_nm'), '<input name="nameEn" placeholder="Bangla / English / Mathematics" value="' + esc(s.nameEn || '') + '"><small style="color:#6b7280">' + t('en_nm_hint') + '</small>', true) + fld(t('sj_full'), '<input name="full" type="number" min="1" step="any" required value="' + (s.full || 100) + '">') + fld(t('sj_pass'), '<input name="pass" type="number" min="0" step="any" required value="' + (s.pass === undefined ? 33 : s.pass) + '">') +
+        fld(t('sj_name') + ' ' + t('bn_sfx'), '<input name="name" required value="' + esc(s.name || '') + '">', true) + fld(t('sj_name') + ' ' + t('en_sfx'), '<input name="nameEn" placeholder="Bangla / English / Mathematics" value="' + esc(s.nameEn || '') + '">', true) + fld(t('sj_full'), '<input name="full" type="number" min="1" step="any" required value="' + (s.full || 100) + '">') + fld(t('sj_pass'), '<input name="pass" type="number" min="0" step="any" required value="' + (s.pass === undefined ? 33 : s.pass) + '">') +
         fld(t('sj_exam'), '<select name="examId">' + opts(B.exams, s.examId || '', t('sj_allexams')) + '</select>') + fld(t('sj_order'), '<input name="order" type="number" min="1" value="' + (s.order || B.subjects.filter(function (x) { return x.classId === cid; }).length + 1) + '">') +
         '<div class="fld full"><label><input type="checkbox" name="optional" style="width:auto" ' + (s.optional ? 'checked' : '') + '> ' + t('sj_opt') + '</label></div>',
         function (d) { d.id = s.id || ''; d.classId = cid; return R.run(R.api('saveSubject', d, 'school'), t('ok_saved')).then(function () { return reload(draw); }); });
