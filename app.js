@@ -399,8 +399,9 @@
       var sn = info.school.lang === 'en' ? (info.school.nameEn || info.school.nameBn) : (info.school.nameBn || info.school.nameEn);
       var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2>' + '' + '</div>';
       if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
-      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')' + (e.soon && e.at ? ' — ' + e.at + ' থেকে' : '')) + '</option>'; }).join('');
-      var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+      var en = info.school.lang === 'en', nm = function (o) { return en ? R.TemplateLib.enOf(o.nameEn, o.name) : o.name; };
+      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(nm(e) + ' (' + e.year + ')' + (e.soon && e.at ? (en ? ' — scheduled' : ' — ' + e.at + ' থেকে') : '')) + '</option>'; }).join('');
+      var co = info.classes.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(nm(c)) + '</option>'; }).join('');
       draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
         '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +
         '<div class="fld"><label>' + L.cls + '</label><select name="classId" required><option value="">' + L.pick + '</option>' + co + '</select></div>' +
@@ -461,8 +462,9 @@
       var sn = info.school.lang === 'en' ? (info.school.nameEn || info.school.nameBn) : (info.school.nameBn || info.school.nameEn);
       var head = '<div class="rs-head">' + (info.school.logo ? '<img src="' + esc(info.school.logo) + '" alt="">' : '') + '<h2>' + esc(sn) + '</h2></div>';
       if (!info.exams.length) { draw('<div class="card rs-card">' + head + '<div class="alert" style="margin:0">' + L.none + '</div></div>'); return; }
-      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' (' + e.year + ')') + '</option>'; }).join('');
-      function classOpts(id) { var e = info.exams.filter(function (x) { return x.id === id; })[0]; return '<option value="">' + L.pick + '</option>' + (e ? e.classes : []).map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join(''); }
+      var en = info.school.lang === 'en', nm = function (o) { return en ? R.TemplateLib.enOf(o.nameEn, o.name) : o.name; };
+      var eo = info.exams.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(nm(e) + ' (' + e.year + ')') + '</option>'; }).join('');
+      function classOpts(id) { var e = info.exams.filter(function (x) { return x.id === id; })[0]; return '<option value="">' + L.pick + '</option>' + (e ? e.classes : []).map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(nm(c)) + '</option>'; }).join(''); }
       draw('<div class="card rs-card">' + head + '<div id="re"></div><form class="form" id="rf">' +
         '<div class="fld"><label>' + L.exam + '</label><select name="examId" required>' + (info.exams.length > 1 ? '<option value="">' + L.pick + '</option>' : '') + eo + '</select></div>' +
         '<div class="fld"><label>' + L.cls + '</label><select name="classId" required>' + classOpts(info.exams.length === 1 ? info.exams[0].id : '') + '</select></div>' +
