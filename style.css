@@ -334,7 +334,7 @@ table.dt input.mk{width:84px;padding:7px;min-height:40px;border:1.5px solid #d5d
 .mk-cmp .good li:before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:800}
 .mk-cmp .good{border-color:#86efac;background:linear-gradient(180deg,#f0fdf4,#fff)}.mk-cmp .bad{background:#fffafa}
 .mk-band{background:linear-gradient(180deg,#eef2ff,#f6f7fb);margin-top:64px;padding:54px 0 60px}
-.mk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mk-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .mk-step{text-align:center}
 .mk-step .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--acc));color:#fff;font-weight:800;font-size:20px;align-items:center;justify-content:center;margin-bottom:8px}
 .mk-lead{text-align:center;color:var(--mut);max-width:700px;margin:-8px auto 22px}
