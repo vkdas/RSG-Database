@@ -63,7 +63,9 @@
     return /[\u0980-\u09FF]/.test(r) ? s : r; /* কিছু চেনা না গেলে বাংলাই থাকবে */
   }
   function trSec(s) {
-    s = String(s == null ? '' : s).trim(); if (!/[\u0980-\u09FF]/.test(s)) return s;
+    s = String(s == null ? '' : s).replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim(); if (!/[\u0980-\u09FF]/.test(s)) return s;
+    s = s.normalize ? s.normalize('NFC') : s;
+    if (s.indexOf('প্রযোজ') === 0 || /^N\/?A$/i.test(s)) return 'N/A';
     var m = { 'প্রযোজ্য নয়': 'N/A', 'ক': 'A', 'খ': 'B', 'গ': 'C', 'ঘ': 'D', 'ঙ': 'E' };
     return m[s] || s;
   }
