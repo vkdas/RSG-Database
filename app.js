@@ -482,7 +482,7 @@
         R.getTemplates().then(function (list) {
           var tp = list.filter(function (x) { return x.id === data.school.templateId; })[0] || list[0];
           var adm = TL.renderAdmit(tp.config, data.school, { exam: data.exam, cls: data.cls, subjects: data.subjects, students: [data.student] }, { photo: false, subjects: !!data.showSubj, guardian: false, rules: data.rules || [] }, lg)[0];
-          var rt = data.routine && data.routine.rows.length ? TL.renderRoutine(tp.config, data.school, { exam: data.exam, classes: [{ name: data.cls.name, rows: data.routine.rows, note: data.routine.note }] }, {}, lg)[0] : '';
+          var rt = data.routine && data.routine.rows.length ? TL.renderRoutine(tp.config, data.school, { exam: data.exam, classes: [{ name: data.cls.name, nameEn: data.cls.nameEn || '', rows: data.routine.rows, note: data.routine.note }] }, {}, lg)[0] : '';
           var fn = String(data.cls.name + '-' + data.exam.name + '-' + data.student.roll).replace(/[^\w\u0980-\u09FF -]/g, '');
           function box(html, id, title) { return '<div class="card rs-card" style="padding:10px">' + (title ? '<h3 style="margin:4px 6px 8px">' + title + '</h3>' : '') + TL.scaled(html) + '<div class="row" style="margin:10px 6px 4px;gap:10px"><button class="btn" data-pr="' + id + '">🖨 ' + L.print + '</button><button class="btn ghost" data-pd="' + id + '">⬇ ' + L.pdf + '</button></div></div>'; }
           var out = $('#rr', el);

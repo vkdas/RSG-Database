@@ -38,6 +38,54 @@
   function adr(sc, lang) { return lang === 'en' ? (sc.addressEn || sc.address || '') : (sc.address || sc.addressEn || ''); }
   function hdn(sc, lang) { return lang === 'en' ? (sc.headEn || sc.head || '') : (sc.head || sc.headEn || ''); }
   function pick(bn, en, lang) { return lang === 'en' ? (en || bn || '') : (bn || en || ''); }
+  /* ---------- ইংরেজি সংস্করণে বাংলা নাম ঠিক করা ---------- */
+  var TR_PH = [
+    ['প্রাক-প্রাথমিক', 'Pre-Primary'], ['প্রাক প্রাথমিক', 'Pre-Primary'], ['প্রাক-নির্বাচনী', 'Pre-Test'], ['প্রাক নির্বাচনী', 'Pre-Test'], ['নির্বাচনী', 'Test'],
+    ['অর্ধবার্ষিক', 'Half Yearly'], ['বার্ষিক', 'Annual'], ['মাসিক', 'Monthly'], ['সাপ্তাহিক', 'Weekly'], ['দৈনিক', 'Daily'], ['সাময়িক', 'Terminal'],
+    ['ইউনিট টেস্ট', 'Unit Test'], ['ক্লাস টেস্ট', 'Class Test'], ['মডেল টেস্ট', 'Model Test'], ['মূল্যায়ন', 'Assessment'], ['পরীক্ষা', 'Examination'], ['মৌখিক', 'Oral'], ['ব্যবহারিক', 'Practical'],
+    ['প্রথম পত্র', '1st Paper'], ['দ্বিতীয় পত্র', '2nd Paper'], ['১ম পত্র', '1st Paper'], ['২য় পত্র', '2nd Paper'], ['প্রথম', 'First'], ['দ্বিতীয়', 'Second'], ['তৃতীয়', 'Third'], ['চতুর্থ', 'Fourth'], ['পঞ্চম', 'Fifth'],
+    ['ষষ্ঠ', 'Sixth'], ['সপ্তম', 'Seventh'], ['অষ্টম', 'Eighth'], ['নবম', 'Ninth'], ['দশম', 'Tenth'],
+    ['জানুয়ারি', 'January'], ['ফেব্রুয়ারি', 'February'], ['মার্চ', 'March'], ['এপ্রিল', 'April'], ['জুন', 'June'], ['জুলাই', 'July'], ['আগস্ট', 'August'], ['সেপ্টেম্বর', 'September'], ['অক্টোবর', 'October'], ['নভেম্বর', 'November'], ['ডিসেম্বর', 'December'], ['মে', 'May'],
+    ['ইসলাম ও নৈতিক শিক্ষা', 'Islam and Moral Education'], ['ধর্ম ও নৈতিক শিক্ষা', 'Religion and Moral Education'], ['ইসলাম শিক্ষা', 'Islam Education'], ['ইসলাম ধর্ম', 'Islam'], ['হিন্দুধর্ম', 'Hinduism'], ['হিন্দু ধর্ম', 'Hinduism'], ['বৌদ্ধ ধর্ম', 'Buddhism'], ['খ্রিস্ট ধর্ম', 'Christianity'],
+    ['বাংলাদেশ ও বিশ্বপরিচয়', 'Bangladesh and Global Studies'], ['বাংলাদেশ ও বিশ্ব পরিচয়', 'Bangladesh and Global Studies'], ['প্রাথমিক বিজ্ঞান', 'Primary Science'], ['সমাজ বিজ্ঞান', 'Social Science'], ['বিজ্ঞান', 'Science'],
+    ['তথ্য ও যোগাযোগ প্রযুক্তি', 'ICT'], ['আইসিটি', 'ICT'], ['কম্পিউটার', 'Computer'], ['চারু ও কারুকলা', 'Arts and Crafts'], ['শারীরিক শিক্ষা', 'Physical Education'], ['কৃষি শিক্ষা', 'Agriculture Education'],
+    ['উচ্চতর গণিত', 'Higher Mathematics'], ['সাধারণ জ্ঞান', 'General Knowledge'], ['হাতের লেখা', 'Handwriting'], ['আমার বাংলা বই', 'Amar Bangla Boi'],
+    ['বাংলা', 'Bangla'], ['ইংরেজি', 'English'], ['গণিত', 'Mathematics'], ['গনিত', 'Mathematics'], ['ধর্ম', 'Religion'], ['সমাজ', 'Social Studies'], ['অংকন', 'Drawing'], ['অঙ্কন', 'Drawing'], ['আরবি', 'Arabic'], ['ছড়া', 'Rhymes'],
+    ['পদার্থবিজ্ঞান', 'Physics'], ['রসায়ন', 'Chemistry'], ['জীববিজ্ঞান', 'Biology'], ['ভূগোল', 'Geography'], ['ইতিহাস', 'History'], ['অর্থনীতি', 'Economics'], ['হিসাববিজ্ঞান', 'Accounting'], ['পৌরনীতি', 'Civics'],
+    ['প্লে', 'Play'], ['নার্সারি', 'Nursery'], ['কেজি', 'KG'], ['শিশু', 'Shishu'], ['শ্রেণি', ''], ['শ্রেণী', ''], ['ক্লাস', '']
+  ];
+  function bnDigits(s) { return s.replace(/[০-৯]/g, function (c) { return '০১২৩৪৫৬৭৮৯'.indexOf(c); }); }
+  function trText(s) {
+    s = String(s == null ? '' : s).trim(); if (!s || !/[\u0980-\u09FF]/.test(s)) return s;
+    var r = bnDigits(s);
+    TR_PH.forEach(function (p) { if (r.indexOf(p[0]) >= 0) r = r.split(p[0]).join(' ' + p[1] + ' '); });
+    r = r.replace(/\s+/g, ' ').replace(/\s+([,.:;–—-])/g, '$1').trim();
+    return /[\u0980-\u09FF]/.test(r) ? s : r; /* কিছু চেনা না গেলে বাংলাই থাকবে */
+  }
+  function trSec(s) {
+    s = String(s == null ? '' : s).trim(); if (!/[\u0980-\u09FF]/.test(s)) return s;
+    var m = { 'প্রযোজ্য নয়': 'N/A', 'ক': 'A', 'খ': 'B', 'গ': 'C', 'ঘ': 'D', 'ঙ': 'E' };
+    return m[s] || s;
+  }
+  function enOf(en, bn) { en = String(en || '').trim().replace(/^class\s+/i, ''); return en || trText(bn); }
+  var LOCC = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function loc(o, lang) {
+    if (lang !== 'en' || !o || typeof o !== 'object') return o;
+    if (LOCC && LOCC.has(o)) return LOCC.get(o);
+    var r;
+    if (Array.isArray(o)) r = o.map(function (x) { return x && typeof x === 'object' ? loc(x, lang) : x; });
+    else {
+      r = {};
+      Object.keys(o).forEach(function (k) { var v = o[k]; r[k] = v && typeof v === 'object' ? loc(v, lang) : v; });
+      if (typeof o.name === 'string' && o.nameEn !== undefined && o.nameBn === undefined) r.name = enOf(o.nameEn, o.name);
+      if (typeof o.className === 'string') r.className = enOf(o.classNameEn, o.className);
+      if (typeof o.examName === 'string') r.examName = enOf(o.examNameEn, o.examName);
+      if (typeof o.section === 'string') r.section = trSec(o.section);
+      if (typeof o.cls === 'string' && o.clsEn !== undefined) r.cls = enOf(o.clsEn, o.cls);
+    }
+    if (LOCC) LOCC.set(o, r);
+    return r;
+  }
 
   /* ---------------- ১০০ ডিজাইন জেনারেটর ---------------- */
   var CATS = [
@@ -122,6 +170,7 @@
   var PHL = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/><path d="M50 22l8 18h20l-16 12 6 20-18-12-18 12 6-20-16-12h20z" fill="#9ca3af"/></svg>');
 
   function render(cfg, d, st, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang); st = loc(st, lang);
     lang = lang === 'en' ? 'en' : 'bn';
     cfg = cfg || {};
     var L = LB[lang], pal = cfg.pal || {};
@@ -187,6 +236,7 @@
   }
   /** o = { sort:'roll'|'merit', orient:'landscape'|'portrait', detail:'marks'|'summary', date:'' } → পৃষ্ঠার HTML-এর তালিকা */
   function renderShort(cfg, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang);
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
     var S = SH[lang], sc = d.school;
     var land = o.orient !== 'portrait', marks = o.detail !== 'summary';
@@ -353,7 +403,7 @@
   /** c = { type:'TS'|'TC', serial, issueDate, data:{...} } → একটি A4 পৃষ্ঠার HTML */
   function renderCert(cfg, sc, c, lang) {
     cfg = cfg || {}; lang = (c.data && c.data.lang === 'en') || lang === 'en' ? 'en' : 'bn';
-    var T = CT[lang], d = c.data || {}, ts = c.type === 'TS';
+    var T = CT[lang], d = loc(c.data || {}, lang), ts = c.type === 'TS';
     var logo = sc.logo || PHL, schoolName = pick(sc.nameBn, sc.nameEn, lang);
     var nm = pick(d.nameBn, d.nameEn, lang);
     function b(v) { return '<b class="rt-fill">' + esc(v) + '</b>'; }
@@ -422,6 +472,7 @@
 
   /** d = { exam, cls, subjects:[{name}], students:[...] }, o = { photo, subjects, guardian, rules:[...] } → A4 পৃষ্ঠার তালিকা (প্রতি পৃষ্ঠায় ২টি কার্ড) */
   function renderAdmit(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang);
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
     var T = AD[lang], logo = sc.logo || PHL;
     var rules = (o.rules && o.rules.length ? o.rules : T.rules);
@@ -466,6 +517,7 @@
   }
   /** d = { exam, classes:[{ name, rows:[{name,date,from,to}], note }] } → প্রতি A4 পৃষ্ঠায় ২টি শ্রেণির রুটিন (বেশি বিষয় থাকলে পুরো পৃষ্ঠা) */
   function renderRoutine(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang);
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {};
     var T = AD[lang], logo = sc.logo || PHL, MAXH = 8;
     function block(c, full) {
@@ -497,6 +549,7 @@
 
   /** সিট স্টিকার: প্রতি শিক্ষার্থীর জন্য — লোগো, স্কুলের নাম, শিক্ষার্থীর নাম, শ্রেণি ও রোল এবং আসন নম্বর; o = { per: 10|12 } */
   function renderStickers(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang);
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {}; o = o || {};
     var T = AD[lang], per = +o.per === 10 ? 10 : 12, pages = [], logo = sc.logo || PHL;
     d.rooms.forEach(function (r) {
@@ -521,6 +574,7 @@
   }
   /** d = { exam, rooms:[{ name, seats:[{no, cls, roll, name}] }] } → সারসংক্ষেপ পৃষ্ঠা + প্রতি কক্ষের পৃষ্ঠা */
   function renderSeat(cfg, sc, d, o, lang) {
+    lang = lang === 'en' ? 'en' : 'bn'; d = loc(d, lang);
     lang = lang === 'en' ? 'en' : 'bn'; cfg = cfg || {};
     var T = AD[lang], logo = sc.logo || PHL, pages = [];
     function open(title, sub) {
@@ -557,6 +611,6 @@
 
   R.TemplateLib = {
     defaults: defaults, sample: sample, render: render, renderShort: renderShort, renderCert: renderCert, renderAdmit: renderAdmit, renderRoutine: renderRoutine, renderSeat: renderSeat, renderStickers: renderStickers, ADMIT_RULES: AD, scaled: scaled, fit: fit,
-    print: doPrint, pdf: makePdf, autofit: autofit, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
+    print: doPrint, pdf: makePdf, autofit: autofit, enOf: enOf, loadFonts: loadFonts, CATS: CATS, esc: esc, N: N
   };
 })();
